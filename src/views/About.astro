@@ -3,6 +3,7 @@ import PageHero from '../components/PageHero.astro';
 import CycleBlock from '../components/CycleBlock.astro';
 import DirectionsGrid from '../components/DirectionsGrid.astro';
 import CtaCards from '../components/CtaCards.astro';
+import ExportMap from '../components/ExportMap.astro';
 import { getDict, img, type Lang } from '../data/site';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -21,7 +22,7 @@ const scaleImgs = [39, 40, 38];
         <h2 class="h2">{a.export.title}</h2>
         <p class="lead">{a.export.text}</p>
       </div>
-      <div class="map"><img src={img(33)} alt={a.export.mapAlt} loading="lazy" /></div>
+      <div class="map"><ExportMap lang={lang} /></div>
     </div>
   </div>
 </section>
@@ -63,7 +64,6 @@ const scaleImgs = [39, 40, 38];
 
 <style>
   .map { background: #fff; border-radius: var(--r-l); }
-  .map img { width: 100%; height: auto; }
   .lead--light { color: rgba(255,255,255,0.85); }
   .eyebrow--light { color: #fff; }
   .vid { border-radius: var(--r-l); }

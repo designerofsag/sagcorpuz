@@ -1,0 +1,168 @@
+---
+import { geoNaturalEarth1, geoPath } from 'd3-geo';
+import { feature, merge } from 'topojson-client';
+import world from 'world-atlas/countries-110m.json';
+import { getDict, type Lang } from '../data/site';
+interface Props { lang: Lang; uid?: string; }
+const { lang, uid = 'xm' } = Astro.props;
+const m = getDict(lang).shared.exportMap;
+
+/** Samarkand is the hub; every route starts there. */
+const hub: [number, number] = [66.97, 39.65];
+/** iso = ISO 3166 numeric id in world-atlas; at = where the route lands (capital; Pamir for Tajikistan, whose capital sits on top of the hub); label offset in map units. */
+const dests = [
+  { key: 'usa', iso: '840', at: [-74.0, 40.7], dx: 0, dy: 22, anchor: 'middle' },
+  { key: 'germany', iso: '276', at: [13.4, 52.5], dx: -10, dy: 4, anchor: 'end' },
+  { key: 'ukraine', iso: '804', at: [30.5, 50.45], dx: -8, dy: 18, anchor: 'end' },
+  { key: 'russia', iso: '643', at: [37.6, 55.75], dx: 0, dy: -12, anchor: 'middle' },
+  { key: 'azerbaijan', iso: '031', at: [49.87, 40.4], dx: -10, dy: 4, anchor: 'end' },
+  { key: 'turkmenistan', iso: '795', at: [58.38, 37.95], dx: 4, dy: 20, anchor: 'end' },
+  { key: 'afghanistan', iso: '004', at: [69.2, 34.55], dx: 0, dy: 18, anchor: 'middle' },
+  { key: 'tajikistan', iso: '762', at: [71.6, 38.6], dx: 9, dy: 9, anchor: 'start' },
+  { key: 'kyrgyzstan', iso: '417', at: [74.6, 42.87], dx: 8, dy: -7, anchor: 'start' },
+  { key: 'kazakhstan', iso: '398', at: [71.45, 51.17], dx: 0, dy: -12, anchor: 'middle' },
+  { key: 'china', iso: '156', at: [116.4, 39.9], dx: 0, dy: -12, anchor: 'middle' },
+] as const;
+const homeIso = '860';
+
+const topo = world as any;
+const geoms = topo.objects.countries.geometries.filter((g: any) => g.id !== '010'); // no Antarctica
+const land = merge(topo, geoms);
+const W = 1000;
+// Rotated east so Samarkand sits near the middle while the whole USA stays in one piece.
+const proj = geoNaturalEarth1().rotate([-54, 0]).fitWidth(W, land);
+const path = geoPath(proj).digits(1);
+const [[, y0], [, y1]] = path.bounds(land);
+const H = Math.ceil(y1 - y0);
+proj.translate([proj.translate()[0], proj.translate()[1] - y0]);
+
+const isoSet = new Set<string>(dests.map((d) => d.iso));
+const countries = geoms.map((g: any) => ({ id: g.id as string, d: path(feature(topo, g) as any)! }));
+const marked = countries.filter((c: any) => isoSet.has(c.id));
+const home = countries.find((c: any) => c.id === homeIso)!;
+
+const [hx, hy] = proj(hub)!;
+const routes = dests.map((d, i) => {
+  const [x, y] = proj(d.at as [number, number])!;
+  const len = Math.hypot(x - hx, y - hy);
+  // Bow every arc upward; long hauls bow more.
+  let nx = -(y - hy) / len, ny = (x - hx) / len;
+  if (ny > 0) { nx = -nx; ny = -ny; }
+  const lift = Math.min(len * 0.32, 140);
+  const cx = (hx + x) / 2 + nx * lift, cy = (hy + y) / 2 + ny * lift;
+  return {
+    ...d, i, x, y,
+    name: (m.countries as Record<string, string>)[d.key],
+    d: `M${hx.toFixed(1)} ${hy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`,
+    dur: (1.6 + len / 110).toFixed(2),
+    delay: (i * 0.35).toFixed(2),
+  };
+});
+---
+<figure class="xmap" data-xmap>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t`}>
+    <title id={`${uid}-t`}>{m.label}: {m.hub} → {routes.map((r) => r.name).join(', ')}</title>
+    <defs>
+      <pattern id={`${uid}-dots`} width="5" height="5" patternUnits="userSpaceOnUse">
+        <circle cx="2.5" cy="2.5" r="1.15" fill="#c9ccd4" />
+      </pattern>
+    </defs>
+
+    <path class="xmap__land" d={path(land)} fill={`url(#${uid}-dots)`} />
+    {marked.map((c: any) => <path class="xmap__on" d={c.d} />)}
+    <path class="xmap__home" d={home.d} />
+
+    <g class="xmap__routes">
+      {routes.map((r) => (
+        <path id={`${uid}-r${r.i}`} class="xmap__route" d={r.d} pathLength="1" style={`--d:${r.delay}s`} />
+      ))}
+    </g>
+
+    <g class="xmap__pins">
+      {routes.map((r) => (
+        <g class="xmap__pin" style={`--d:${(+r.delay + +r.dur * 0.6).toFixed(2)}s`}>
+          <circle cx={r.x.toFixed(1)} cy={r.y.toFixed(1)} r="4" />
+          <text x={(r.x + r.dx).toFixed(1)} y={(r.y + r.dy).toFixed(1)} text-anchor={r.anchor}>{r.name}</text>
+        </g>
+      ))}
+    </g>
+
+    <g class="xmap__planes" aria-hidden="true">
+      <animate id={`${uid}-go`} attributeName="opacity" to="1" dur="0.01s" begin="indefinite" fill="freeze" />
+      {routes.map((r) => (
+        <g class="xmap__plane" opacity="0">
+          <path d="M9 0 3-2.4-4-8.5h-2.2L.6-1.7H-5.4L-7.8-4.6H-9.6L-8.2 0-9.6 4.6H-7.8L-5.4 1.7H.6L-6.2 8.5H-4L3 2.4Z" />
+          <animateMotion dur={`${r.dur}s`} begin={`${uid}-go.begin+${r.delay}s`} repeatCount="indefinite" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.45 0 0.4 1">
+            <mpath href={`#${uid}-r${r.i}`} />
+          </animateMotion>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur={`${r.dur}s`} begin={`${uid}-go.begin+${r.delay}s`} repeatCount="indefinite" />
+        </g>
+      ))}
+    </g>
+
+    <g class="xmap__hub">
+      <circle class="xmap__ring" cx={hx.toFixed(1)} cy={hy.toFixed(1)} r="7" />
+      <circle class="xmap__ring xmap__ring--2" cx={hx.toFixed(1)} cy={hy.toFixed(1)} r="7" />
+      <circle cx={hx.toFixed(1)} cy={hy.toFixed(1)} r="6.5" />
+      <text x={(hx - 6).toFixed(1)} y={(hy - 14).toFixed(1)} text-anchor="end">{m.hub}</text>
+    </g>
+  </svg>
+
+  <figcaption class="xmap__list">
+    <span class="xmap__chip xmap__chip--hub">{m.hub}</span>
+    {routes.map((r) => <span class="xmap__chip">{r.name}</span>)}
+  </figcaption>
+</figure>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-xmap]').forEach((el) => {
+    if (reduce) return;
+    el.classList.add('is-armed');
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      el.classList.add('is-live');
+      el.querySelector<SVGAnimationElement>('animate[begin="indefinite"]')?.beginElement();
+    }, { threshold: 0.3 });
+    io.observe(el);
+  });
+</script>
+
+<style>
+  .xmap { margin: 0; }
+  .xmap svg { width: 100%; height: auto; overflow: visible; }
+  .xmap__on { fill: var(--blue-soft); stroke: #fff; stroke-width: 0.8; }
+  .xmap__home { fill: var(--coral-soft); stroke: var(--coral); stroke-width: 1; }
+
+  .xmap__route { fill: none; stroke: var(--blue); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0.55; }
+  .xmap__pin circle { fill: #fff; stroke: var(--blue); stroke-width: 2.2; }
+  .xmap__plane path { fill: var(--blue); }
+
+  .xmap text {
+    font-size: 13px; font-weight: 600; letter-spacing: -0.01em; fill: var(--ink-2);
+    paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round;
+  }
+  .xmap__hub circle { fill: var(--coral); stroke: #fff; stroke-width: 2.5; }
+  .xmap__hub text { font-size: 15px; fill: var(--coral-deep); }
+  .xmap__hub .xmap__ring { fill: none; stroke: var(--coral); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: xmap-ring 2.8s var(--ease) infinite; }
+  .xmap__hub .xmap__ring--2 { animation-delay: 1.4s; }
+  @keyframes xmap-ring { from { transform: scale(1); opacity: 0.8; } to { transform: scale(4.5); opacity: 0; } }
+
+  /* Routes draw out of Samarkand, then each destination lights up. */
+  .is-armed .xmap__route { stroke-dashoffset: 1; }
+  .is-armed .xmap__pin { opacity: 0; transform: translateY(4px); }
+  .is-live .xmap__route { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease) var(--d); }
+  .is-live .xmap__pin { opacity: 1; transform: none; transition: opacity 0.5s ease var(--d), transform 0.5s var(--ease) var(--d); }
+
+  .xmap__list { display: none; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .xmap__chip { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-deep); }
+  .xmap__chip--hub { background: var(--coral-soft); color: var(--coral-deep); font-weight: 600; }
+
+  /* Labels get too small on phones: the chips below the map take over. */
+  @media (max-width: 639px) {
+    .xmap text { display: none; }
+    .xmap__list { display: flex; }
+  }
+  @media (prefers-reduced-motion: reduce) { .xmap__ring, .xmap__planes { display: none; } }
+</style>

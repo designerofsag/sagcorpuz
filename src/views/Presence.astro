@@ -1,6 +1,7 @@
 ---
 import PageHero from '../components/PageHero.astro';
 import CtaCards from '../components/CtaCards.astro';
+import ExportMap from '../components/ExportMap.astro';
 import { getDict, img, type Lang } from '../data/site';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -23,7 +24,7 @@ const pr = t.presence;
         <p class="lead">{pr.mapText}</p>
       </div>
     </div>
-    <div class="pr-map"><img src={img(33)} alt={pr.mapAlt} loading="lazy" /></div>
+    <div class="pr-map"><ExportMap lang={lang} /></div>
     <div class="grid g3 pr-facts">
       {pr.facts.map((f, i) => (
         <article class="card">
@@ -44,7 +45,6 @@ const pr = t.presence;
   .pr-pics { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
   .pr-pics .media { border-radius: var(--r-l); height: clamp(300px, 34vw, 480px); }
   .pr-map { border: 1px solid var(--line); border-radius: var(--r-l); padding: clamp(16px, 3vw, 48px); background: #fff; }
-  .pr-map img { width: 100%; height: auto; }
   .pr-facts { margin-top: 24px; }
   .pr-n { font-weight: 600; color: var(--coral); font-size: 14px; }
   @media (max-width: 767px) { .pr-pics { grid-template-columns: 1fr; } .pr-pics .media { height: auto; aspect-ratio: 16 / 10; } }

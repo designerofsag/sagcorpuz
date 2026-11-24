@@ -54,6 +54,7 @@
     "sag-gardens": { "menu": "SAG Gardens", "alt": "SAG Gardens", "desc": "Agrobiznes guruhi: bog'lar va yong'oqchilik. O‘zbekiston qishloq xo‘jaligining eksport salohiyati amalda." }
   },
   "shared": {
+    "exportMap": { "label": "Eksport geografiyasi", "hub": "Samarqand", "countries": { "usa": "AQSh", "russia": "Rossiya", "ukraine": "Ukraina", "germany": "Germaniya", "azerbaijan": "Ozarbayjon", "kazakhstan": "Qozog‘iston", "kyrgyzstan": "Qirg‘iziston", "tajikistan": "Tojikiston", "turkmenistan": "Turkmaniston", "afghanistan": "Afg‘oniston", "china": "Xitoy" } },
     "directionsBlock": {
       "title": "Yo'nalishlar",
       "text": "Olti yo'nalish - bitta mantiq. Ularning har biri boshqalarni mustahkamlaydi va sinergiya har qanday individual biznesga qaraganda kuchliroq ishlaydigan ekotizimni yaratadi."

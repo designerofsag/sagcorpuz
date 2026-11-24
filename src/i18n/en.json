@@ -54,6 +54,7 @@
     "sag-gardens": { "menu": "SAG Gardens", "alt": "SAG Gardens", "desc": "Agribusiness group: orchards and nut production. The export potential of the Uzbek agricultural sector in action." }
   },
   "shared": {
+    "exportMap": { "label": "Export geography", "hub": "Samarkand", "countries": { "usa": "USA", "russia": "Russia", "ukraine": "Ukraine", "germany": "Germany", "azerbaijan": "Azerbaijan", "kazakhstan": "Kazakhstan", "kyrgyzstan": "Kyrgyzstan", "tajikistan": "Tajikistan", "turkmenistan": "Turkmenistan", "afghanistan": "Afghanistan", "china": "China" } },
     "directionsBlock": {
       "title": "Directions",
       "text": "Six directions - one logic. Each strengthens the others, creating an ecosystem where synergies work stronger than any individual business."
