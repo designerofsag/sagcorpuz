@@ -1,0 +1,142 @@
+---
+import Stats from '../components/Stats.astro';
+import DirectionsGrid from '../components/DirectionsGrid.astro';
+import CompanyCard from '../components/CompanyCard.astro';
+import CtaCards from '../components/CtaCards.astro';
+import { getDict, href, img, companyIds, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const h = t.home;
+const L = (p: string) => href(lang, p);
+const susIcons = ['/images/home/development-eco.svg', '/images/home/development-social.svg', '/images/home/development-governance.svg'];
+---
+<section class="hero" data-hero>
+  <div class="hero__stage" data-hero-stage>
+    <div class="hero__frame" data-hero-frame>
+      <img class="hero__img" src={img(575)} alt={h.heroAlt} fetchpriority="high" data-hero-img />
+      <div class="hero__shade"></div>
+    </div>
+    <div class="wrap hero__in" data-hero-content>
+      <span class="eyebrow eyebrow--light" data-hero-eyebrow>{h.heroEyebrow}</span>
+      <h1 class="h1 hero__title" data-hero-title>{h.heroTitle}</h1>
+      <div class="btn-row" data-hero-actions>
+        <a class="btn btn--light" href={L('about')}>{h.heroBtnAbout}</a>
+        <a class="btn btn--coral" href={L('directions')}>{h.heroBtnDirections}<span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="hero__cue" aria-hidden="true" data-hero-cue><span></span></div>
+  </div>
+</section>
+
+<section class="section statement">
+  <div class="wrap">
+    <p class="statement__text" data-scrub-words>{h.about.p1}</p>
+  </div>
+</section>
+
+<section class="section about">
+  <div class="wrap">
+    <div class="split split--center">
+      <div class="stack">
+        <h2 class="h2">{h.about.title}</h2>
+        <p class="lead">{h.about.p2}</p>
+        <a class="link" href={L('about')}>{t.ui.more}<span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <a href={L('about')} class="media about__media" aria-label={h.about.title} data-parallax>
+        <img src={img(39)} alt="" loading="lazy" />
+      </a>
+    </div>
+    <div class="about__stats"><Stats items={h.about.stats} /></div>
+  </div>
+</section>
+
+<DirectionsGrid lang={lang} surface />
+
+<section class="section">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">{t.shared.companiesBlock.title}</h2>
+        <p class="lead">{t.shared.companiesBlock.text}</p>
+      </div>
+      <a class="btn btn--ghost" href={L('companies')}>{t.ui.all}<span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="grid g4">
+      {companyIds.map((id) => <CompanyCard lang={lang} id={id} variant="home" />)}
+    </div>
+  </div>
+</section>
+
+<section class="infra" data-expand>
+  <div class="infra__frame" data-expand-frame><img class="infra__img" src="/images/home/v2/production.webp" alt="" loading="lazy" data-expand-img /><div class="infra__shade"></div></div>
+  <div class="wrap infra__in">
+    <div class="infra__box">
+      <h2 class="h2">{h.infrastructure.title}</h2>
+      <p>{h.infrastructure.text}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">{h.sustainability.title}</h2>
+        <p class="lead">{h.sustainability.text}</p>
+      </div>
+    </div>
+    <div class="grid g3">
+      {h.sustainability.items.map((it, i) => (
+        <article class="card sus">
+          <div class="card__body">
+            <span class="icon-tile"><img src={susIcons[i]} alt="" width="34" height="34" loading="lazy" /></span>
+            <h3 class="h3">{it.title}</h3>
+            <p>{it.text}</p>
+            {'link' in it && it.link && <a class="link" href={L('development')}>{it.link}<span class="arr" aria-hidden="true">→</span></a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CtaCards lang={lang} newsHeading />
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero { position: relative; height: 100svh; min-height: 640px; color: #fff; }
+  .hero__stage { position: relative; height: 100%; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+  .hero__frame { position: absolute; inset: 0; z-index: -1; overflow: hidden; will-change: clip-path; }
+  .hero__img { position: absolute; inset: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; object-position: 50% 40%; will-change: transform; }
+  .hero__shade { position: absolute; inset: 0; background:
+      radial-gradient(120% 80% at 20% 100%, rgba(4,12,36,0.85) 0%, rgba(4,12,36,0.35) 45%, rgba(4,12,36,0) 70%),
+      linear-gradient(180deg, rgba(4,12,36,0.45) 0%, rgba(4,12,36,0) 22%); }
+  .hero__in { padding-bottom: clamp(56px, 10vh, 112px); display: flex; flex-direction: column; gap: 28px; }
+  .eyebrow--light { color: rgba(255,255,255,0.9); }
+  .hero__title { max-width: 1100px; font-size: clamp(48px, 8.4vw, 132px); letter-spacing: -0.045em; line-height: 0.98; }
+  .hero__cue { position: absolute; right: var(--gutter); bottom: clamp(56px, 10vh, 112px); width: 26px; height: 42px; border: 1.5px solid rgba(255,255,255,0.6); border-radius: 14px; }
+  .hero__cue span { position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: #fff; animation: cue 1.8s var(--ease) infinite; }
+  @keyframes cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+  @media (max-width: 639px) { .hero__cue { display: none; } }
+
+  /* ---------- Statement (Apple-style word scrub) ---------- */
+  .statement { padding-bottom: calc(var(--sec-pad) * 0.4) !important; }
+  .statement__text { font-size: clamp(30px, 4.4vw, 68px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 600; max-width: 1240px; }
+  .statement__text .w { color: var(--ink); }
+
+  .about__media { aspect-ratio: 4 / 3; border-radius: var(--r-l); }
+  .about__media img { height: 116%; margin-top: -8%; }
+  .about__stats { margin-top: clamp(56px, 6vw, 88px); }
+  .sus .card__body { padding: 32px; gap: 16px; }
+
+  /* ---------- Infrastructure: frame expands to full bleed ---------- */
+  .infra { position: relative; min-height: 100svh; display: flex; align-items: flex-end; isolation: isolate; overflow: hidden; color: #fff; }
+  .infra__frame { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .infra__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .infra__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,24,70,0.88) 0%, rgba(6,24,70,0.45) 55%, rgba(6,24,70,0) 100%); }
+  .infra__in { padding-block: var(--sec-pad); }
+  .infra__box { max-width: 640px; display: flex; flex-direction: column; gap: 24px; }
+  .infra__box p { font-size: clamp(18px, 1.4vw, 21px); line-height: 1.55; color: rgba(255,255,255,0.88); }
+  @media (max-width: 767px) { .infra__shade { background: linear-gradient(180deg, rgba(6,24,70,0.1) 0%, rgba(6,24,70,0.9) 60%); } }
+</style>

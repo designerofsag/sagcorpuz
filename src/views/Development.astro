@@ -1,0 +1,113 @@
+---
+import PageHero from '../components/PageHero.astro';
+import CtaCards from '../components/CtaCards.astro';
+import { getDict, href, img, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const d = t.development;
+const leadImgs = [68, 74, 69];
+const ecoImgs = [71, 72, 73];
+---
+<PageHero lang={lang} title={d.title} lead={d.text} crumbs={[{ label: t.nav.development, path: 'development' }]} image="/images/optimized/61c642bf2156bc2d1694-2560.webp" position="50% 35%" />
+
+<section class="section section--surface">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">{d.leadership.title}</h2>
+        <p class="lead">{d.leadership.text}</p>
+      </div>
+    </div>
+    <div class="grid g3">
+      {d.leadership.items.map((it, i) => (
+        <article class="card">
+          <div class="media ar-4x3 is-zoom"><img src={img(leadImgs[i])} alt="" loading="lazy" /></div>
+          <div class="card__body"><h3 class="h3">{it.title}</h3><p>{it.text}</p></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head"><div><h2 class="h2">{d.eco.title}</h2></div></div>
+    <div class="grid g3">
+      {d.eco.items.map((it, i) => (
+        <article class="card">
+          <div class="media ar-4x3 is-zoom"><img src={img(ecoImgs[i])} alt="" loading="lazy" /></div>
+          <div class="card__body"><h3 class="h3">{it.title}</h3><p>{it.text}</p></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--blue">
+  <div class="wrap dv-people">
+    <div class="dv-people__num">
+      <span class="dv-people__v">{d.people.value}</span>
+      <span class="dv-people__l">{d.people.label}</span>
+    </div>
+    <p class="dv-people__t">{d.people.text}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split split--even dv-two">
+      <div class="stack">
+        <h2 class="h2">{d.safety.title}</h2>
+        <p class="lead">{d.safety.text}</p>
+      </div>
+      <div class="stack">
+        <h2 class="h2">{d.regions.title}</h2>
+        <p class="lead">{d.regions.text}</p>
+      </div>
+    </div>
+    <div class="dv-pics">
+      <div class="media is-zoom"><img src="/images/optimized/a1256779d6457c2852a9-683.webp" alt="" loading="lazy" /></div>
+      <div class="media is-zoom"><img src={img(27)} alt="" loading="lazy" /></div>
+      <div class="media is-zoom"><img src={img(31)} alt="" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="wrap">
+    <div class="head"><div><h2 class="h2">{t.nav.policies}</h2></div></div>
+    <div class="dv-pol">
+      {t.shared.policies.map((p) => (
+        <a class="dv-pol__a" href={href(lang, 'about/policies')}>
+          <img src="/images/about/audit/information.svg" alt="" width="22" height="22" loading="lazy" />
+          <span>{p}</span>
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CtaCards lang={lang} />
+
+<style>
+  .dv-people { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .dv-people__num { display: flex; flex-direction: column; }
+  .dv-people__v { font-size: clamp(72px, 12vw, 180px); font-weight: 600; letter-spacing: -0.05em; line-height: 0.9; }
+  .dv-people__l { font-size: clamp(20px, 2vw, 28px); color: var(--coral); font-weight: 500; margin-top: 12px; }
+  .dv-people__t { font-size: clamp(20px, 2vw, 30px); line-height: 1.35; max-width: 640px; color: rgba(255,255,255,0.9); }
+  .dv-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(48px, 6vw, 80px); }
+  .dv-pics .media { aspect-ratio: 3 / 4; }
+  .dv-pol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .dv-pol__a { display: flex; align-items: center; gap: 14px; padding: 22px 24px; background: #fff; border-radius: var(--r-m); font-weight: 500; transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease), color var(--t-fast); }
+  .dv-pol__a .arr { margin-left: auto; color: var(--blue); transition: transform var(--t-fast) var(--ease); }
+  .dv-pol__a:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(29,29,29,0.35); color: var(--blue); }
+  .dv-pol__a:hover .arr { transform: translateX(3px); }
+  @media (max-width: 767px) {
+    .dv-people { grid-template-columns: 1fr; }
+    .dv-pics { grid-template-columns: 1fr 1fr; }
+    .dv-pics .media:last-child { display: none; }
+    .dv-pol { grid-template-columns: 1fr; }
+  }
+</style>

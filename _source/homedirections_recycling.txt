@@ -1,0 +1,166 @@
+Materiallarni qayta ishlash | SAG Group
+[IMG /images/brand/sag-logo.svg alt=SAG]
+Guruh haqida
+[IMG /images/ui/chevron-down.svg alt=]
+Tarix
+Missiya
+Jamoa
+Faoliyat geografiyasi
+Siyosatlar
+Yo'nalishlar
+[IMG /images/ui/chevron-down.svg alt=]
+Zamin qoplamalari
+To'qimachilik
+Materiallarni qayta ishlash
+Logistika va infratuzilma
+Tibbiyot va texnologiya
+Agrosanoat
+Kompaniyalar
+[IMG /images/ui/chevron-down.svg alt=]
+SAG
+[IMG /api/cms-media/60 alt=]
+SAG Flooring
+[IMG /api/cms-media/58 alt=]
+SET
+[IMG /api/cms-media/61 alt=]
+LELIT
+[IMG /api/cms-media/56 alt=]
+Bionur Med
+[IMG /api/cms-media/52 alt=]
+SIS
+[IMG /api/cms-media/62 alt=]
+XIVA
+[IMG /api/cms-media/63 alt=]
+JSEA
+[IMG /api/cms-media/55 alt=]
+Maroqand Sifat
+[IMG /api/cms-media/57 alt=]
+SAG Logistics
+[IMG /api/cms-media/53 alt=]
+SAG Eco Fiber
+[IMG /api/cms-media/54 alt=]
+SAG Gardens
+[IMG /api/cms-media/59 alt=]
+Rivojlanish
+Karyera
+Kontaktlar
+Yangiliklar
+SAG25
+[IMG /images/menu-05.svg alt=]
+Guruh haqida
+[IMG /images/ui/chevron-down.svg alt=]
+Yo'nalishlar
+[IMG /images/ui/chevron-down.svg alt=]
+Zamin qoplamalari
+To'qimachilik
+Materiallarni qayta ishlash
+Logistika va infratuzilma
+Tibbiyot va texnologiya
+Agrosanoat
+Kompaniyalar
+[IMG /images/ui/chevron-down.svg alt=]
+Rivojlanish
+Karyera
+Kontaktlar
+Yangiliklar
+SAG25
+uz
+ru
+en
+uz
+ru
+en
+
+#1 
+Materiallarni qayta ishlash
+Yakuniy tarkib tasdiqlangandan so'ng, manzil tavsifi qo'shiladi. Blok Figma shablonidan foydalangan holda tizimli to'ldiruvchi sifatida saqlanadi.
+[IMG /api/cms-media/570 alt=Materiallarni qayta ishlash SAG guruhi]
+
+#2 
+Yo'nalishga jalb qilingan
+[IMG /api/cms-media/54 alt=Jarkurgan Plastic Recycling]
+Sanoat miqyosida plastmassani qayta ishlash. Yiliga 10+ million kg - SAG Eco Fiber uchun xom ashyo sifatida.
+Veb-sayt
+[IMG /images/ui/company-site-arrow.svg alt=]
+
+#2 
+Mahsulotlar
+[IMG /api/cms-media/570 alt=]
+
+#3 
+Section 1
+Blok tavsifi kontent tasdiqlangandan keyin qo'shiladi.
+[IMG /images/ui/product-card-arrow.svg alt=]
+[IMG /api/cms-media/570 alt=]
+
+#3 
+Section 2
+Bu erda mahsulot, xizmat yoki yo'nalishning qisqacha tavsifi paydo bo'ladi.
+[IMG /images/ui/product-card-arrow.svg alt=]
+[IMG /api/cms-media/570 alt=]
+
+#3 
+Section 3
+Karta tuzilishini saqlash uchun vaqtinchalik matn.
+[IMG /images/ui/product-card-arrow.svg alt=]
+[IMG /api/cms-media/570 alt=]
+
+#3 
+Section 4
+Tarkib va tasvir yakuniy materiallar bilan almashtiriladi.
+[IMG /images/ui/product-card-arrow.svg alt=]
+[IMG /images/brand/sag-logo.svg alt=SAG]
+SAG darajasi - bu bizni o'rab turgan barcha narsalar bilan munosabatlarning sifati.
+Guruh haqida
+Show subsections:
+Guruh haqida
+Tarix
+Missiya
+Jamoa
+Faoliyat geografiyasi
+Siyosatlar
+Yo'nalishlar
+Show subsections:
+Yo'nalishlar
+Zamin qoplamalari
+To'qimachilik
+Materiallarni qayta ishlash
+Logistika va infratuzilma
+Tibbiyot va texnologiya
+Agrosanoat
+SAG25
+Rivojlanish
+Karyera
+Yangiliklar
+Kontaktlar
+Barcha huquqlar himoyalangan
+uz
+ru
+en
+KELAJAK
+[IMG /images/brand/sag-logo.svg alt=SAG]
+SAG darajasi - bu bizni o'rab turgan barcha narsalar bilan munosabatlarning sifati.
+Guruh haqida
+Tarix
+Missiya
+Jamoa
+Faoliyat geografiyasi
+Siyosatlar
+Yo'nalishlar
+Zamin qoplamalari
+To'qimachilik
+Materiallarni qayta ishlash
+Logistika va infratuzilma
+Tibbiyot va texnologiya
+Agrosanoat
+SAG25
+Rivojlanish
+Karyera
+Yangiliklar
+Kontaktlar
+[IMG /images/footer/sag25-badge.svg alt=]
+Barcha huquqlar himoyalangan
+uz
+ru
+en
+KELAJAK

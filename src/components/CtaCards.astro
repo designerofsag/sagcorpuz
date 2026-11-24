@@ -1,0 +1,66 @@
+---
+import { getDict, href, type Lang } from '../data/site';
+interface Props { lang: Lang; newsHeading?: boolean; }
+const { lang, newsHeading = false } = Astro.props;
+const t = getDict(lang);
+const s = t.shared;
+---
+<section class="section ctas">
+  <div class="wrap">
+    {newsHeading && (
+      <div class="head">
+        <div>
+          <h2 class="h2">{s.newsBlock.title}</h2>
+          <p class="lead">{s.newsBlock.text}</p>
+        </div>
+      </div>
+    )}
+    <div class="ctas__grid">
+      <a href={href(lang, 'sag25')} class="cta cta--sag25">
+        <img class="cta__bg" src="/images/optimized/dc7ea400aa028c250aa3-2560.webp" alt="" loading="lazy" />
+        <div class="cta__body">
+          <span class="pill">{s.sag25Card.tag}</span>
+          <h3 class="h2">{s.sag25Card.title}</h3>
+          <p>{s.sag25Card.text}</p>
+          <span class="link">{s.sag25Card.link}<span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <div class="cta cta--career">
+        <img class="cta__bg" src="/images/optimized/9f5da1c3e5108b90c267-1376.webp" alt="" loading="lazy" />
+        <div class="cta__shade"></div>
+        <div class="cta__body">
+          <h3 class="h2">{s.careerCard.title}</h3>
+          <p>{s.careerCard.text}</p>
+          <p class="cta__strong">{s.careerCard.text2}</p>
+          <div><a class="btn btn--coral" href={href(lang, 'career')}>{s.careerCard.button}<span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ctas__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; }
+  .cta { position: relative; overflow: hidden; border-radius: var(--r-l); min-height: 600px; display: flex; isolation: isolate; }
+  .cta__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform var(--t-slow) var(--ease); }
+  .cta:hover .cta__bg { transform: scale(1.03); }
+  .cta__body { display: flex; flex-direction: column; gap: 18px; padding: clamp(28px, 3.4vw, 48px); max-width: 560px; }
+  .cta--sag25 { background: #f3f3f3; flex-direction: column; }
+  .cta--sag25 .cta__bg { inset: auto 0 0 0; height: 50%; object-position: 62% 62%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%); mask-image: linear-gradient(180deg, transparent 0%, #000 28%); }
+  .cta--sag25 .cta__body { justify-content: flex-start; }
+  .cta .pill { align-self: flex-start; background: #fff; }
+  .cta--sag25 p { color: var(--ink-2); }
+  .cta--sag25 .h2 { color: var(--blue); }
+  .cta--sag25:hover .link { background-size: 100% 1px; }
+  .cta--career { color: #fff; align-items: flex-end; }
+  .cta__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,20,45,0.05) 20%, rgba(10,20,45,0.85) 100%); }
+  .cta--career p { color: rgba(255,255,255,0.85); }
+  .cta__strong { color: #fff !important; font-weight: 500; }
+  @media (max-width: 899px) {
+    .ctas__grid { grid-template-columns: 1fr; }
+    .cta { min-height: 520px; }
+    .cta--sag25 { min-height: 0; }
+    .cta--sag25 .cta__bg { position: relative; order: 2; height: 240px; inset: auto; margin-top: -40px; }
+    .cta__shade { background: linear-gradient(180deg, rgba(10,20,45,0.25) 0%, rgba(10,20,45,0.92) 55%); }
+  }
+</style>

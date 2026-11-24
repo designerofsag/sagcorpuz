@@ -1,0 +1,70 @@
+---
+import PageHero from '../components/PageHero.astro';
+import CycleBlock from '../components/CycleBlock.astro';
+import DirectionsGrid from '../components/DirectionsGrid.astro';
+import CtaCards from '../components/CtaCards.astro';
+import { getDict, img, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const a = t.about;
+const scaleImgs = [39, 40, 38];
+---
+<PageHero lang={lang} title={a.title} lead={a.p1} lead2={a.p2} crumbs={[{ label: t.nav.about, path: 'about' }]} image={img(34)} imageAlt={a.heroAlt} ratio="3231 / 1078" />
+
+<CycleBlock lang={lang} />
+
+<section class="section">
+  <div class="wrap">
+    <div class="split split--center">
+      <div class="stack">
+        <h2 class="h2">{a.export.title}</h2>
+        <p class="lead">{a.export.text}</p>
+      </div>
+      <div class="map"><img src={img(33)} alt={a.export.mapAlt} loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<DirectionsGrid lang={lang} surface />
+
+<section class="section">
+  <div class="wrap">
+    <div class="head"><div><h2 class="h2">{a.scale.title}</h2></div></div>
+    <div class="grid g3">
+      {a.scale.items.map((it, i) => (
+        <article class="card">
+          <div class="media ar-4x3 is-zoom"><img src={img(scaleImgs[i])} alt={it.alt} loading="lazy" /></div>
+          <div class="card__body">
+            <h3 class="h3">{it.title}</h3>
+            <p>{it.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--blue">
+  <div class="wrap">
+    <div class="split split--center">
+      <div class="stack">
+        <span class="eyebrow eyebrow--light">{a.video.subtitle}</span>
+        <h2 class="h2">{a.video.title}</h2>
+        <p class="lead lead--light">{a.video.text}</p>
+      </div>
+      <!-- Video "Zavod 1.7" fayli asl saytda yo'q: video tayyor bo'lganda shu rasmni <video poster> bilan almashtiring -->
+      <div class="media ar-16x10 vid"><img src={img(22)} alt={a.video.alt} loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<CtaCards lang={lang} />
+
+<style>
+  .map { background: #fff; border-radius: var(--r-l); }
+  .map img { width: 100%; height: auto; }
+  .lead--light { color: rgba(255,255,255,0.85); }
+  .eyebrow--light { color: #fff; }
+  .vid { border-radius: var(--r-l); }
+</style>

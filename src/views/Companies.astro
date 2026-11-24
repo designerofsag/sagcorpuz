@@ -1,0 +1,26 @@
+---
+import PageHero from '../components/PageHero.astro';
+import CompanyCard from '../components/CompanyCard.astro';
+import CtaCards from '../components/CtaCards.astro';
+import { getDict, img, companyIds, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+<PageHero lang={lang} title={t.companiesPage.title} lead={t.companiesPage.text} crumbs={[{ label: t.nav.companies, path: 'companies' }]} image={img(109)} imageAlt="SAG Group" position="50% 40%" />
+
+<section class="section section--surface">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">{t.shared.companiesBlock.title}</h2>
+        <p class="lead">{t.shared.companiesBlock.text}</p>
+      </div>
+    </div>
+    <div class="grid g3">
+      {companyIds.map((id) => <CompanyCard lang={lang} id={id} anchor />)}
+    </div>
+  </div>
+</section>
+
+<CtaCards lang={lang} />

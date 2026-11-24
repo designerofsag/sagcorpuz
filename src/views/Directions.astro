@@ -1,0 +1,12 @@
+---
+import PageHero from '../components/PageHero.astro';
+import DirectionsGrid from '../components/DirectionsGrid.astro';
+import CtaCards from '../components/CtaCards.astro';
+import { getDict, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+<PageHero lang={lang} title={t.directionsPage.title} lead={t.directionsPage.text} crumbs={[{ label: t.nav.directions, path: 'directions' }]} image="/images/optimized/76be15e1e48431ef2cc7-2560.webp" />
+<DirectionsGrid lang={lang} surface />
+<CtaCards lang={lang} />

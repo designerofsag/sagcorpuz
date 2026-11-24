@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Home from '../views/Home.astro';
+import About from '../views/About.astro';
+import History from '../views/History.astro';
+import Mission from '../views/Mission.astro';
+import Team from '../views/Team.astro';
+import Presence from '../views/Presence.astro';
+import Policies from '../views/Policies.astro';
+import Directions from '../views/Directions.astro';
+import Direction from '../views/Direction.astro';
+import Companies from '../views/Companies.astro';
+import Development from '../views/Development.astro';
+import Career from '../views/Career.astro';
+import Contacts from '../views/Contacts.astro';
+import News from '../views/News.astro';
+import Sag25 from '../views/Sag25.astro';
+import { getDict, langs, routes, img, type Lang, type DirectionSlug, directions } from '../data/site';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) =>
+    routes.map((path) => ({
+      params: { slug: [lang === 'uz' ? '' : lang, path].filter(Boolean).join('/') || undefined },
+      props: { lang, path },
+    })),
+  );
+}
+
+const { lang, path } = Astro.props as { lang: Lang; path: string };
+const t = getDict(lang);
+const dirSlug = path.startsWith('directions/') ? (path.split('/')[1] as DirectionSlug) : null;
+
+const titles: Record<string, string> = {
+  about: t.nav.about, 'about/history': t.nav.history, 'about/mission': t.nav.mission, 'about/team': t.nav.team,
+  'about/presence': t.nav.presence, 'about/policies': t.nav.policies, directions: t.nav.directions,
+  companies: t.nav.companies, development: t.nav.development, career: t.nav.career, contacts: t.nav.contacts,
+  news: t.nav.news, sag25: t.nav.sag25,
+};
+const title = dirSlug ? t.directionNames[dirSlug] : titles[path];
+const ogImage: Record<string, string> = {
+  about: img(34), 'about/team': img(16), companies: img(109), sag25: img(569),
+};
+const image = dirSlug ? directions[dirSlug].hero : ogImage[path];
+---
+<Layout lang={lang} path={path} title={title} image={image}>
+  {path === '' && <Home lang={lang} />}
+  {path === 'about' && <About lang={lang} />}
+  {path === 'about/history' && <History lang={lang} />}
+  {path === 'about/mission' && <Mission lang={lang} />}
+  {path === 'about/team' && <Team lang={lang} />}
+  {path === 'about/presence' && <Presence lang={lang} />}
+  {path === 'about/policies' && <Policies lang={lang} />}
+  {path === 'directions' && <Directions lang={lang} />}
+  {dirSlug && <Direction lang={lang} slug={dirSlug} />}
+  {path === 'companies' && <Companies lang={lang} />}
+  {path === 'development' && <Development lang={lang} />}
+  {path === 'career' && <Career lang={lang} />}
+  {path === 'contacts' && <Contacts lang={lang} />}
+  {path === 'news' && <News lang={lang} />}
+  {path === 'sag25' && <Sag25 lang={lang} />}
+</Layout>

@@ -1,0 +1,66 @@
+---
+import PageHero from '../components/PageHero.astro';
+import CtaCards from '../components/CtaCards.astro';
+import { getDict, img, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const m = t.mission;
+const p = t.presenceIntro;
+const valueImgs = [32, 30, 27, 31, 10, 28];
+---
+<PageHero lang={lang} eyebrow={p.label} title={p.title} lead={p.text} crumbs={[{ label: t.nav.about, path: 'about' }, { label: t.nav.mission, path: 'about/mission' }]} />
+
+<section class="mis-pics wrap">
+  <div class="media"><img src={img(13)} alt={p.alt} fetchpriority="high" /></div>
+  <div class="media"><img src={img(29)} alt={m.heroAlt} loading="lazy" style="object-position:50% 30%" /></div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">{m.title}</h2>
+        <p class="lead">{m.subtitle}</p>
+      </div>
+    </div>
+    <div class="grid g3 vals">
+      {m.values.map((v, i) => (
+        <article class="val">
+          <img src={img(valueImgs[i])} alt={v.alt} loading="lazy" />
+          <div class="val__shade"></div>
+          <div class="val__body">
+            <span class="val__n">0{i + 1}</span>
+            <h3 class="h3">{v.title}</h3>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--blue mis-st">
+  <div class="wrap">
+    <img src="/images/brand/sag-logo.svg" alt="SAG" width="120" height="40" loading="lazy" class="mis-st__logo" />
+    <span class="eyebrow eyebrow--light">{m.statementLabel}</span>
+    <p class="mis-st__text">{m.statement}</p>
+  </div>
+</section>
+
+<CtaCards lang={lang} />
+
+<style>
+  .mis-pics { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+  .mis-pics .media { border-radius: var(--r-l); height: clamp(300px, 34vw, 480px); }
+  .val { position: relative; overflow: hidden; border-radius: var(--r-m); aspect-ratio: 4 / 5; color: #fff; isolation: isolate; }
+  .val img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform var(--t-slow) var(--ease); }
+  .val:hover img { transform: scale(1.03); }
+  .val__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5,14,40,0) 35%, rgba(5,14,40,0.82) 100%); }
+  .val__body { position: absolute; inset: auto 0 0 0; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .val__n { font-size: 14px; font-weight: 600; color: var(--coral); }
+  .mis-st .wrap { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .mis-st__logo { height: 40px; width: auto; filter: brightness(0) invert(1); }
+  .mis-st__text { font-size: clamp(26px, 3.2vw, 46px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 500; max-width: 1150px; }
+  .eyebrow--light { color: #fff; }
+  @media (max-width: 899px) { .mis-pics { grid-template-columns: 1fr; } .mis-pics .media { height: auto; aspect-ratio: 16 / 10; } }
+</style>

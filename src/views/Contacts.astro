@@ -1,0 +1,94 @@
+---
+import CtaCards from '../components/CtaCards.astro';
+import { getDict, href, img, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const c = t.contacts;
+const first = c.cities[0];
+const firstOffice = first.offices[0];
+---
+<section class="ct">
+  <div class="wrap">
+    <nav class="phero__crumbs" aria-label="Breadcrumb">
+      <a href={href(lang, '')}>{t.ui.home}</a><span aria-hidden="true">/</span><a href={href(lang, 'contacts')}>{t.nav.contacts}</a>
+    </nav>
+    <h1 class="h1">{t.nav.contacts}</h1>
+    <div class="ct__grid">
+      <div class="ct__list">
+        {c.cities.map((city, ci) => (
+          city.offices.length === 0 ? (
+            <div class="city city--empty"><span class="h4">{city.name}</span></div>
+          ) : (
+          <details class="city" open={ci === 0}>
+            <summary>
+              <span class="h4">{city.name}</span>
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </summary>
+            {(
+              <ul class="offices">
+                {city.offices.map((o, oi) => (
+                  <li>
+                    <button type="button" class:list={['office', { 'is-on': ci === 0 && oi === 0 }]} data-addr={o.address} data-city={city.name}>
+                      <span class="office__name">{o.name}</span>
+                      <span class="office__addr">{o.address}</span>
+                      <span class="arr" aria-hidden="true">→</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </details>
+          )
+        ))}
+      </div>
+      <div class="ct__map">
+        <div class="media"><img src={img(64)} alt={c.mapAlt} fetchpriority="high" /></div>
+        <p class="ct__sel" aria-live="polite">
+          <span class="muted">{c.selectedLabel}</span>
+          <strong data-sel>{firstOffice.address}, {first.name}.</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<CtaCards lang={lang} />
+
+<style>
+  .ct { padding-top: calc(var(--header-h) + clamp(48px, 7vw, 96px)); padding-bottom: var(--sec-pad); }
+  .ct .h1 { margin-bottom: clamp(40px, 5vw, 64px); }
+  .ct__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .ct__list { border-top: 1px solid var(--line); }
+  .city { border-bottom: 1px solid var(--line); }
+  .city--empty { padding: 22px 0; color: var(--ink-2); }
+  .city summary { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; cursor: pointer; list-style: none; }
+  .city summary::-webkit-details-marker { display: none; }
+  .city summary svg { width: 16px; height: 16px; transition: transform var(--t-fast) var(--ease); color: var(--muted); }
+  .city[open] summary svg { transform: rotate(180deg); color: var(--blue); }
+  .city summary:hover .h4 { color: var(--blue); }
+  .offices { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+  .office { width: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line); background: #fff; cursor: pointer; transition: border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast) var(--ease); }
+  .office:hover { border-color: #cfd9f3; transform: translateY(-1px); }
+  .office:active { transform: scale(0.99); }
+  .office.is-on { border-color: var(--blue); background: var(--blue-soft); }
+  .office__name { font-weight: 600; }
+  .office__addr { grid-column: 1; color: var(--ink-2); font-size: 15px; }
+  .office .arr { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--blue); transition: transform var(--t-fast) var(--ease); }
+  .office:hover .arr { transform: translateX(3px); }
+  .ct__map { position: sticky; top: calc(var(--header-h) + 24px); }
+  .ct__map .media { aspect-ratio: 3 / 2; border-radius: var(--r-l); border: 1px solid var(--line); }
+  .ct__sel { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 16px; }
+  @media (max-width: 899px) { .ct__grid { grid-template-columns: 1fr; } .ct__map { position: static; order: -1; } }
+</style>
+
+<script>
+  const sel = document.querySelector<HTMLElement>('[data-sel]');
+  document.querySelectorAll<HTMLButtonElement>('.office').forEach((b) => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.office.is-on').forEach((x) => x.classList.remove('is-on'));
+      b.classList.add('is-on');
+      if (sel) sel.textContent = `${b.dataset.addr}, ${b.dataset.city}.`;
+    });
+  });
+</script>

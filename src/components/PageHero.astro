@@ -1,0 +1,52 @@
+---
+import { getDict, href, type Lang } from '../data/site';
+interface Crumb { label: string; path: string; }
+interface Props {
+  lang: Lang;
+  title: string;
+  lead?: string;
+  lead2?: string;
+  eyebrow?: string;
+  crumbs?: Crumb[];
+  image?: string;
+  imageAlt?: string;
+  position?: string;
+  ratio?: string;
+}
+const { lang, title, lead, lead2, eyebrow, crumbs = [], image, imageAlt = '', position = 'center', ratio } = Astro.props;
+const t = getDict(lang);
+---
+<section class="phero">
+  <div class="wrap">
+    <nav class="phero__crumbs" aria-label="Breadcrumb">
+      <a href={href(lang, '')}>{t.ui.home}</a>
+      {crumbs.map((c) => (
+        <>
+          <span aria-hidden="true">/</span>
+          <a href={href(lang, c.path)}>{c.label}</a>
+        </>
+      ))}
+    </nav>
+    <div class="phero__grid">
+      <div class="stack">
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        <h1 class="h1" set:html={title} />
+      </div>
+      {(lead || lead2) && (
+        <div class="stack">
+          {lead && <p class="lead">{lead}</p>}
+          {lead2 && <p class="lead">{lead2}</p>}
+          <slot name="aside" />
+        </div>
+      )}
+    </div>
+    <slot />
+    {image && (
+      <div class="phero__media">
+        <div class="media" style={ratio ? `aspect-ratio:${ratio}` : undefined}>
+          <img src={image} alt={imageAlt} fetchpriority="high" style={`object-position:${position}`} />
+        </div>
+      </div>
+    )}
+  </div>
+</section>

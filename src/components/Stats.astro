@@ -1,0 +1,12 @@
+---
+interface Props { items: { value: string; label: string }[]; cols?: number; }
+const { items, cols = items.length } = Astro.props;
+---
+<div class="stats" style={`--cols:${cols}`}>
+  {items.map((s) => (
+    <div class="stat">
+      <div class="stat__v">{s.value}</div>
+      <div class="stat__l">{s.label}</div>
+    </div>
+  ))}
+</div>
