@@ -1,0 +1,181 @@
+---
+/**
+ * World map with dashed coastlines and animated flight routes from Tashkent.
+ * Geometry is projected at build time (d3-geo + world-atlas), so the page
+ * ships a plain inline SVG plus a tiny script that flies the planes.
+ */
+import { geoPath } from 'd3-geo';
+import { geoMiller } from 'd3-geo-projection';
+import { feature } from 'topojson-client';
+import land110 from 'world-atlas/land-110m.json';
+import type { Lang } from '../data/site';
+
+interface Props { lang: Lang; label?: string; }
+const { lang, label } = Astro.props;
+
+const W = 1600;
+
+// Land without Antarctica.
+const landFc = feature(land110 as any, (land110 as any).objects.land) as any;
+const polys = landFc.features.flatMap((f: any) =>
+  f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates],
+);
+const kept = polys.filter((rings: number[][][]) => Math.max(...rings[0].map((c) => c[1])) > -55);
+const landGeo = { type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: kept } } as any;
+
+const projection = geoMiller().fitWidth(W, landGeo);
+const path = geoPath(projection).digits(1);
+const [[, y0], [, y1]] = path.bounds(landGeo);
+const H = Math.ceil(y1 - y0) + 24;
+projection.translate([projection.translate()[0], projection.translate()[1] - y0 + 12]);
+const landD = path(landGeo) ?? '';
+
+type City = { id: string; ll: [number, number]; name: Record<Lang, string> };
+const hub: City = { id: 'tas', ll: [69.24, 41.31], name: { uz: 'Toshkent', ru: 'Ташкент', en: 'Tashkent' } };
+const cities: City[] = [
+  { id: 'usa', ll: [-74.0, 40.71], name: { uz: 'AQSh', ru: 'США', en: 'USA' } },
+  { id: 'rus', ll: [37.62, 55.75], name: { uz: 'Rossiya', ru: 'Россия', en: 'Russia' } },
+  { id: 'jpn', ll: [139.69, 35.69], name: { uz: 'Yaponiya', ru: 'Япония', en: 'Japan' } },
+  { id: 'kaz', ll: [71.43, 51.13], name: { uz: 'Qozog‘iston', ru: 'Казахстан', en: 'Kazakhstan' } },
+  { id: 'kgz', ll: [74.59, 42.87], name: { uz: 'Qirg‘iziston', ru: 'Кыргызстан', en: 'Kyrgyzstan' } },
+  { id: 'tjk', ll: [68.79, 38.56], name: { uz: 'Tojikiston', ru: 'Таджикистан', en: 'Tajikistan' } },
+  { id: 'tkm', ll: [58.38, 37.95], name: { uz: 'Turkmaniston', ru: 'Туркменистан', en: 'Turkmenistan' } },
+];
+
+const r1 = (n: number) => Math.round(n * 10) / 10;
+const [hx, hy] = projection(hub.ll)!;
+
+const routes = cities.map((c) => {
+  const [x, y] = projection(c.ll)!;
+  const dx = x - hx, dy = y - hy;
+  const dist = Math.hypot(dx, dy);
+  // Perpendicular bowed "upwards" (or to the left when the route is vertical).
+  let nx = -dy / dist, ny = dx / dist;
+  if (ny > 0 || (Math.abs(ny) < 0.15 && nx > 0)) { nx = -nx; ny = -ny; }
+  const bow = dist * (dist < 80 ? 0.45 : 0.28);
+  const cx = (hx + x) / 2 + nx * bow, cy = (hy + y) / 2 + ny * bow;
+  return {
+    ...c,
+    x: r1(x), y: r1(y),
+    short: dist < 80,
+    d: `M${r1(hx)} ${r1(hy)}Q${r1(cx)} ${r1(cy)} ${r1(x)} ${r1(y)}`,
+  };
+});
+
+const heading = label ?? { uz: 'SAG Group yetkazib berish yo‘nalishlari', ru: 'Направления поставок SAG Group', en: 'SAG Group delivery routes' }[lang];
+---
+<figure class="rmap" data-route-map>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="rmap-t">
+    <title id="rmap-t">{heading}: {hub.name[lang]} → {cities.map((c) => c.name[lang]).join(', ')}</title>
+    <defs>
+      <linearGradient id="rmap-fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0.7" stop-color="#fff" stop-opacity="0" />
+        <stop offset="1" stop-color="#fff" stop-opacity="0.9" />
+      </linearGradient>
+      <symbol id="rmap-plane" viewBox="-12 -12 24 24" overflow="visible">
+        <path d="M11 0c0-1.1-.9-1.6-2-1.6H3.6L-2.6-10H-5L-1.6-1.6H-6.4L-8.8-4.6H-10.6L-9 0-10.6 4.6H-8.8L-6.4 1.6H-1.6L-5 10H-2.6L3.6 1.6H9c1.1 0 2-.5 2-1.6Z" />
+      </symbol>
+    </defs>
+
+    <path class="rmap__land" d={landD} />
+    <rect x="0" y="0" width={W} height={H} fill="url(#rmap-fade)" />
+
+    <g class="rmap__routes">
+      {routes.map((r) => <path class="rmap__route" d={r.d} data-route={r.id} />)}
+    </g>
+
+    <g class="rmap__dots">
+      {routes.map((r) => (
+        <g transform={`translate(${r.x} ${r.y})`}>
+          <circle class="rmap__halo" r={r.short ? 6 : 11} />
+          <circle class="rmap__dot" r={r.short ? 3 : 4.6} />
+        </g>
+      ))}
+      <g class="rmap__hub" transform={`translate(${r1(hx)} ${r1(hy)})`}>
+        <circle class="rmap__pulse" r="6" />
+        <circle class="rmap__halo rmap__halo--hub" r="9" />
+        <circle class="rmap__dot rmap__dot--hub" r="4.6" />
+      </g>
+    </g>
+
+    <g class="rmap__planes">
+      {routes.map((r) => (
+        <g class="rmap__plane" data-plane={r.id} data-short={r.short ? '' : undefined} opacity="0">
+          <use href="#rmap-plane" x={r.short ? -6 : -10} y={r.short ? -6 : -10} width={r.short ? 12 : 20} height={r.short ? 12 : 20} />
+        </g>
+      ))}
+    </g>
+  </svg>
+  <figcaption class="sr-only">
+    {heading}: {routes.map((r) => `${hub.name[lang]} → ${r.name[lang]}`).join('; ')}
+  </figcaption>
+</figure>
+
+<style>
+  .rmap { position: relative; margin: 0; }
+  .rmap svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .rmap__land { fill: #fbfbfc; stroke: #c4c7cc; stroke-width: 1; stroke-dasharray: 4 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .rmap__route { fill: none; stroke: #b9bcc2; stroke-width: 1.3; stroke-dasharray: 6 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .rmap__halo { fill: rgba(9, 66, 195, 0.1); }
+  .rmap__dot { fill: #3f8df0; }
+  .rmap__halo--hub { fill: rgba(9, 66, 195, 0.14); }
+  .rmap__dot--hub { fill: var(--blue); }
+  .rmap__pulse { fill: none; stroke: var(--blue); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: rmap-pulse 2.4s var(--ease) infinite; }
+  .rmap__plane use { fill: var(--blue); }
+  @keyframes rmap-pulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(3.2); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .rmap__pulse { animation: none; opacity: 0; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-route-map]').forEach((root) => {
+    const flights = [...root.querySelectorAll<SVGGElement>('[data-plane]')].map((plane, i) => {
+      const route = root.querySelector<SVGPathElement>(`[data-route="${plane.dataset.plane}"]`)!;
+      const len = route.getTotalLength();
+      // Long-haul flights take longer; short regional hops stay readable.
+      const dur = Math.max(3200, 2400 + len * 7);
+      const gap = 700;
+      return { plane, route, len, dur, period: dur + gap, offset: (i * 1370) % (dur + gap) };
+    });
+
+    const place = (f: (typeof flights)[number], p: number) => {
+      const at = Math.min(f.len, Math.max(0, p * f.len));
+      const a = f.route.getPointAtLength(Math.max(0, at - 0.5));
+      const b = f.route.getPointAtLength(Math.min(f.len, at + 0.5));
+      const pt = f.route.getPointAtLength(at);
+      const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+      f.plane.setAttribute('transform', `translate(${pt.x.toFixed(2)} ${pt.y.toFixed(2)}) rotate(${deg.toFixed(1)})`);
+    };
+
+    if (reduce) {
+      flights.forEach((f) => { place(f, 0.55); f.plane.setAttribute('opacity', '1'); });
+      return;
+    }
+
+    let raf = 0;
+    let start = 0;
+    const tick = (now: number) => {
+      if (!start) start = now;
+      const t = now - start;
+      for (const f of flights) {
+        const local = (t + f.offset) % f.period;
+        if (local > f.dur) { f.plane.setAttribute('opacity', '0'); continue; }
+        const p = local / f.dur;
+        const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const prog = 0.35 * p + 0.65 * eased; // gentle take-off and landing
+        const op = p < 0.1 ? p / 0.1 : p > 0.75 ? Math.max(0, (1 - p) / 0.25) : 1;
+        place(f, prog);
+        f.plane.setAttribute('opacity', op.toFixed(3));
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      if (entry.isIntersecting) raf = requestAnimationFrame(tick);
+    }, { rootMargin: '120px' });
+    io.observe(root);
+  });
+</script>
