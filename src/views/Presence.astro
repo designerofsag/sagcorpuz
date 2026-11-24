@@ -1,0 +1,51 @@
+---
+import PageHero from '../components/PageHero.astro';
+import CtaCards from '../components/CtaCards.astro';
+import { getDict, img, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const p = t.presenceIntro;
+const pr = t.presence;
+---
+<PageHero lang={lang} eyebrow={p.label} title={p.title} lead={p.text} crumbs={[{ label: t.nav.about, path: 'about' }, { label: t.nav.presence, path: 'about/presence' }]} />
+
+<section class="pr-pics wrap">
+  <div class="media"><img src={img(37)} alt={p.alt} fetchpriority="high" /></div>
+  <div class="media pr-pics__wide"><img src={img(13)} alt={p.alt} loading="lazy" /></div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">{pr.mapTitle}</h2>
+        <p class="lead">{pr.mapText}</p>
+      </div>
+    </div>
+    <div class="pr-map"><img src={img(33)} alt={pr.mapAlt} loading="lazy" /></div>
+    <div class="grid g3 pr-facts">
+      {pr.facts.map((f, i) => (
+        <article class="card">
+          <div class="card__body">
+            <span class="pr-n">0{i + 1}</span>
+            <h3 class="h3">{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CtaCards lang={lang} newsHeading />
+
+<style>
+  .pr-pics { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+  .pr-pics .media { border-radius: var(--r-l); height: clamp(300px, 34vw, 480px); }
+  .pr-map { border: 1px solid var(--line); border-radius: var(--r-l); padding: clamp(16px, 3vw, 48px); background: #fff; }
+  .pr-map img { width: 100%; height: auto; }
+  .pr-facts { margin-top: 24px; }
+  .pr-n { font-weight: 600; color: var(--coral); font-size: 14px; }
+  @media (max-width: 767px) { .pr-pics { grid-template-columns: 1fr; } .pr-pics .media { height: auto; aspect-ratio: 16 / 10; } }
+</style>

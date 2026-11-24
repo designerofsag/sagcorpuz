@@ -1,0 +1,71 @@
+---
+import { getDict, href, langs, directionSlugs, type Lang } from '../data/site';
+interface Props { lang: Lang; path: string; }
+const { lang, path } = Astro.props;
+const t = getDict(lang);
+const L = (p: string) => href(lang, p);
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <img src="/images/brand/sag-logo.svg" alt="SAG" width="110" height="36" loading="lazy" />
+        <p>{t.ui.footerTagline}</p>
+      </div>
+      <nav class="ftr__cols" aria-label="Footer">
+        <div class="ftr__col">
+          <a class="ftr__h" href={L('about')}>{t.nav.about}</a>
+          <a href={L('about/history')}>{t.nav.history}</a>
+          <a href={L('about/mission')}>{t.nav.mission}</a>
+          <a href={L('about/team')}>{t.nav.team}</a>
+          <a href={L('about/presence')}>{t.nav.presence}</a>
+          <a href={L('about/policies')}>{t.nav.policies}</a>
+        </div>
+        <div class="ftr__col">
+          <a class="ftr__h" href={L('directions')}>{t.nav.directions}</a>
+          {directionSlugs.map((d) => <a href={L(`directions/${d}`)}>{t.directionNames[d]}</a>)}
+        </div>
+        <div class="ftr__col">
+          <a class="ftr__h" href={L('sag25')}>{t.nav.sag25}</a>
+          <a href={L('companies')}>{t.nav.companies}</a>
+          <a href={L('development')}>{t.nav.development}</a>
+          <a href={L('career')}>{t.nav.career}</a>
+          <a href={L('news')}>{t.nav.news}</a>
+          <a href={L('contacts')}>{t.nav.contacts}</a>
+        </div>
+      </nav>
+    </div>
+    <div class="ftr__bot">
+      <span>© {year} SAG Group. {t.ui.rights}</span>
+      <img class="ftr__badge" src="/images/footer/sag25-badge.svg" alt="" width="56" height="40" loading="lazy" />
+      <div class="ftr__lang">
+        {langs.map((l) => <a href={href(l, path)} hreflang={l} class:list={{ 'is-on': l === lang }}>{l}</a>)}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--ink); color: rgba(255,255,255,0.72); padding-top: clamp(72px, 8vw, 112px); overflow: hidden; }
+  .ftr__top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
+  .ftr__brand img { height: 36px; width: auto; filter: brightness(0) invert(1); }
+  .ftr__brand p { margin-top: 24px; max-width: 340px; font-size: 18px; line-height: 1.5; color: #fff; }
+  .ftr__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .ftr__col { display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+  .ftr__col a { width: fit-content; transition: color var(--t-fast); }
+  .ftr__col a:hover { color: #fff; }
+  .ftr__h { color: #fff; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+  .ftr__bot { margin-top: clamp(56px, 7vw, 96px); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0 32px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 14px; }
+  .ftr__badge { height: 36px; width: auto; opacity: 0.9; }
+  .ftr__lang { display: flex; gap: 4px; }
+  .ftr__lang a { padding: 6px 10px; border-radius: 8px; text-transform: uppercase; font-weight: 600; font-size: 13px; transition: color var(--t-fast), background-color var(--t-fast); }
+  .ftr__lang a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  .ftr__lang a.is-on { color: #fff; background: rgba(255,255,255,0.12); }
+  @media (max-width: 899px) { .ftr__top { grid-template-columns: 1fr; } }
+  @media (max-width: 639px) {
+    .ftr__cols { grid-template-columns: 1fr 1fr; }
+    .ftr__bot { flex-wrap: wrap; }
+    .ftr__badge { display: none; }
+  }
+</style>

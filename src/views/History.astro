@@ -1,0 +1,60 @@
+---
+import PageHero from '../components/PageHero.astro';
+import CtaCards from '../components/CtaCards.astro';
+import { getDict, img, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const h = t.history;
+const itemImgs = [24, 25, 23, 17, 21, 26, 22];
+---
+<PageHero lang={lang} title={h.title} lead={h.p1} lead2={h.p2} crumbs={[{ label: t.nav.about, path: 'about' }, { label: t.nav.history, path: 'about/history' }]}>
+  <p slot="aside" class="h4 hl">{h.p3}</p>
+</PageHero>
+
+<section class="hist-pics wrap">
+  <div class="media"><img src={img(18)} alt={h.heroAlt} fetchpriority="high" /></div>
+  <div class="media"><img src={img(6)} alt={h.heroAlt} loading="lazy" /></div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">{h.timelineTitle}</h2>
+        <p class="lead">{h.timelineText}</p>
+      </div>
+    </div>
+    <ol class="tl">
+      {h.items.map((it, i) => (
+        <li class="tl__item">
+          <div class="tl__mark"><span>{String(i + 1).padStart(2, '0')}</span></div>
+          <div class="tl__text">
+            <h3 class="h3">{it.title}</h3>
+            <p class="lead">{it.text}</p>
+          </div>
+          <div class="media ar-16x10 is-zoom"><img src={img(itemImgs[i])} alt={it.alt} loading="lazy" /></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<CtaCards lang={lang} />
+
+<style>
+  .hist-pics { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; }
+  .hist-pics .media { aspect-ratio: 16 / 10; border-radius: var(--r-l); }
+  .hist-pics .media:last-child { aspect-ratio: auto; }
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl__item { display: grid; grid-template-columns: 80px minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); padding: clamp(32px, 4vw, 48px) 0; border-top: 1px solid var(--line); align-items: start; }
+  .tl__item:last-child { border-bottom: 1px solid var(--line); }
+  .tl__mark span { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-weight: 600; }
+  .tl__text { display: flex; flex-direction: column; gap: 14px; }
+  @media (max-width: 899px) {
+    .hist-pics { grid-template-columns: 1fr; }
+    .hist-pics .media:last-child { display: none; }
+    .tl__item { grid-template-columns: 56px 1fr; }
+    .tl__item .media { grid-column: 2; }
+  }
+</style>

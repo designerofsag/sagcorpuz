@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "siteTitle": "SAG Group",
+    "description": "An industrial group building the economy of the future",
+    "htmlLang": "en"
+  },
+  "ui": {
+    "more": "More details",
+    "website": "Website",
+    "all": "All",
+    "showSubsections": "Show subsections:",
+    "rights": "All rights reserved",
+    "futureWord": "FUTURE",
+    "footerTagline": "The SAG level is the quality of relationships with everything that surrounds us.",
+    "menu": "Menu",
+    "close": "Close",
+    "home": "Home"
+  },
+  "nav": {
+    "about": "About the group",
+    "history": "History",
+    "mission": "Mission",
+    "team": "Team",
+    "presence": "Presence",
+    "policies": "Policies",
+    "directions": "Directions",
+    "companies": "Companies",
+    "development": "Development",
+    "career": "Career",
+    "contacts": "Contacts",
+    "news": "News",
+    "sag25": "SAG25"
+  },
+  "directionNames": {
+    "flooring": "Floor coverings",
+    "textile": "Textiles",
+    "recycling": "Materials recycling",
+    "logistics": "Logistics and infrastructure",
+    "medicine": "Medicine and technology",
+    "agriculture": "Agro-industry"
+  },
+  "companies": {
+    "sag": { "menu": "SAG", "alt": "SAG", "desc": "Carpets of our own production. Full cycle - from thread to finished product throughout Uzbekistan and abroad.", "homeDesc": "Our own full-cycle carpet manufacturing: from yarn to the finished product.\n\nWe supply products throughout Uzbekistan and export abroad." },
+    "sag-flooring": { "menu": "SAG Flooring", "alt": "SAG Flooring", "desc": "Carpet, tufted flooring and artificial turf - solutions for home, office and sports facilities." },
+    "set": { "menu": "SET", "alt": "SET", "desc": "Full cycle textile production. From cotton processing to finished fabrics and products." },
+    "lelit": { "menu": "LELIT", "alt": "LELIT Bedlinen", "desc": "Premium line of home textiles. SET quality in a separate brand for the discerning buyer." },
+    "bionur-med": { "menu": "Bionur Med", "alt": "Bionur Med", "desc": "Medical direction of the group. Modern solutions in healthcare based on SAG quality standards." },
+    "sis": { "menu": "SIS", "alt": "SIS Sam Irrigation System", "desc": "Irrigation systems for the agricultural sector. Irrigation technologies that work in Central Asia." },
+    "xiva": { "menu": "XIVA", "alt": "XIVA Gilamlari", "desc": "Carpet production from the heart of Uzbek carpet weaving. The traditions of Khiva are in every product." },
+    "jsea": { "menu": "JSEA", "alt": "JSEA", "desc": "Elevator equipment and vertical transport. Solutions for residential, commercial and industrial facilities." },
+    "maroqand-sifat": { "menu": "Maroqand Sifat", "alt": "Maroqand Klaster", "desc": "Production cluster: cotton processing and thread production. The basis for vertical integration of the entire group." },
+    "sag-logistics": { "menu": "SAG Logistics", "alt": "CASVA", "desc": "Logistics IT company of the group. Delivery from factories to stores. Freight transportation for business and private clients." },
+    "sag-eco-fiber": { "menu": "SAG Eco Fiber", "alt": "Jarkurgan Plastic Recycling", "desc": "Plastic recycling on an industrial scale. 10+ million kg per year - as raw material for SAG Eco Fiber." },
+    "sag-gardens": { "menu": "SAG Gardens", "alt": "SAG Gardens", "desc": "Agribusiness group: orchards and nut production. The export potential of the Uzbek agricultural sector in action." }
+  },
+  "shared": {
+    "directionsBlock": {
+      "title": "Directions",
+      "text": "Six directions - one logic. Each strengthens the others, creating an ecosystem where synergies work stronger than any individual business."
+    },
+    "companiesBlock": {
+      "title": "Companies",
+      "text": "Behind every brand are real production facilities, a strong team and a quality product. Twelve companies work as one system, combining resources, expertise and infrastructure."
+    },
+    "newsBlock": {
+      "title": "News",
+      "text": "How we build, implement and scale - in real time."
+    },
+    "sag25Card": {
+      "title": "SAG25",
+      "text": "SAG Group brings together specialists from various fields, creating opportunities for professional growth, development and implementation of new ideas.",
+      "tag": "Directions",
+      "link": "More details"
+    },
+    "careerCard": {
+      "title": "Career at SAG Group",
+      "text": "SAG Group employs engineers, technologists, marketers, logisticians, agronomists and doctors. It's not the industry that unites us, it's the standard that unites us.",
+      "text2": "If you want to build something real, this is the place for you.",
+      "button": "View vacancies"
+    },
+    "cycleBlock": {
+      "quote": "For 25 years, [[SAG Group]] has built a full production cycle - from [[Uzbek raw materials]] to [[world markets]].",
+      "p1": "The group's companies operate on a full production cycle model - from raw materials and processing to finished products and logistics.",
+      "p2": "Own logistics, waste processing, irrigation technologies and medical areas - the group develops where it sees a real market need.",
+      "stats": [
+        { "value": "25+", "label": "Years building the future" },
+        { "value": "10k+", "label": "Specialists" },
+        { "value": "5", "label": "Factories and industrial complexes" },
+        { "value": "Export", "label": "In 10+ countries around the world" },
+        { "value": "1 million m²", "label": "Production areas" },
+        { "value": "Cycle", "label": "From raw materials to finished product" }
+      ]
+    },
+    "policies": [
+      "Quality Policy",
+      "Code of Conduct",
+      "ESG policy",
+      "Environmental policy",
+      "Sustainability Policy",
+      "Occupational safety policy",
+      "Data protection policy"
+    ]
+  },
+  "home": {
+    "heroEyebrow": "An industrial group building the economy of the future",
+    "heroTitle": "Next generation ecosystem",
+    "heroAlt": "SAG Hero",
+    "heroBtnAbout": "About the group",
+    "heroBtnDirections": "Business areas",
+    "about": {
+      "title": "About the group",
+      "p1": "SAG Group is an industrial group of companies bringing together manufacturing, infrastructure and technology.",
+      "p2": "The Group’s companies develop textiles, flooring, recycling, logistics, medicine and agriculture, creating a unified ecosystem of production and development.",
+      "stats": [
+        { "value": "25+", "label": "Years building the future" },
+        { "value": "10k+", "label": "Specialists" },
+        { "value": "12", "label": "Companies in the ecosystem" },
+        { "value": "6", "label": "Industries" }
+      ]
+    },
+    "infrastructure": {
+      "title": "Production infrastructure",
+      "text": "Over 650,000 m² of production space. Factories in Samarkand, Khiva and other regions of Uzbekistan. Since 2017, the SAP ERP system has coordinated operations, while our own eight-module AI infrastructure optimises everything from logistics to shop-floor operations."
+    },
+    "sustainability": {
+      "title": "Sustainable development",
+      "text": "Environmental responsibility, community development and modern management standards are part of the SAG Group strategy.",
+      "items": [
+        { "title": "Ecology", "text": "In 2024, the Group recycled over 10 million kg of plastic. Waste becomes raw material: SAG Eco Fiber brings materials back into use, protecting the environment from pollution." },
+        { "title": "Social development", "text": "10,000+ jobs across Uzbekistan. Training, career growth and internal development programmes — because the SAG standard starts with people.", "link": "More details" },
+        { "title": "Management", "text": "Transparent management standards, ISO 9001 certification and two-time SAP International Award winner." }
+      ]
+    }
+  },
+  "about": {
+    "heroAlt": "SAG Group Head Office",
+    "title": "About SAG Group",
+    "p1": "SAG Group is a full-cycle industrial holding with a 25-year history. We unite 12 companies in 6 industries: textiles, flooring, logistics, processing, medicine and agribusiness.",
+    "p2": "Vertical integration - from raw materials to the finished product - allows us to control quality at every stage and operate at a global level.",
+    "export": {
+      "title": "SAG Group products are present in the markets of 10+ countries",
+      "mapAlt": "SAG Group export presence map",
+      "text": "SAG Group products are present in the markets of 10+ countries - from Central Asia and Russia to China, Germany and the USA. Casva's own logistics and network of international partners ensure deliveries without delays or loss of quality."
+    },
+    "scale": {
+      "title": "Scale of production",
+      "items": [
+        { "alt": "SAG Group production complex", "title": "7 factories and production complexes", "text": "From Samarkand to Khiva, SAG Group production operates throughout Uzbekistan, ensuring the sustainability of the supply chain." },
+        { "alt": "SAG Group production facilities", "title": "More than 1,000,000 m² of production space", "text": "This is more than 140 football fields. A scale that ensures uninterrupted production of products for the domestic market and export." },
+        { "alt": "Automated lines SAG Group", "title": "Automation and AI at every stage", "text": "SAP ERP since 2017. AI infrastructure of 8 modules from 2022. Two-time winner of the international SAP award for transparency and management efficiency." }
+      ]
+    },
+    "video": {
+      "alt": "Video Factory 1.7",
+      "title": "Video “Plant 1.7”",
+      "subtitle": "Full cycle - from raw materials to finished product",
+      "text": "SAG Group controls every step within the group. Cotton and oil - Maroqand Sifat, the thread becomes a carpet at SAG factories, delivery is undertaken by CASVA - to stores and for export to 10+ countries. No intermediaries. Only quality is under control."
+    }
+  },
+  "history": {
+    "title": "From one factory to an industrial ecosystem",
+    "p1": "In 2000, a small weaving workshop opened in Samarkand. Nobody called it a holding company — it was simply a workshop making carpets.",
+    "p2": "Today, SAG Group brings together 12 companies, six industries, over 10,000 employees and exports to more than 10 countries. What matters is the journey: every stage of SAG Group’s growth reflects a timely decision and a carefully considered investment.",
+    "p3": "This is our story.",
+    "heroAlt": "History of SAG Group",
+    "timelineTitle": "Our development history",
+    "timelineText": "SAG Group has grown from textile and carpet manufacturing into a diversified industrial holding. Over 25 years, the Group has launched seven production complexes, its own logistics, materials recycling, agricultural and medical projects, creating an ecosystem where every part works towards a shared result.",
+    "items": [
+      { "alt": "First weaving workshop of SAG Group", "title": "2000 - First workshop. First carpet.", "text": "Samarkand. A small weaving factory - and a big idea." },
+      { "alt": "Expansion of SAG Group production", "title": "Full production - the market notices SAG", "text": "Expansion of lines, European equipment, first large orders." },
+      { "alt": "Textile production SAG Group", "title": "Textiles as a basis - the birth of vertical integration", "text": "With its own thread production and cotton processing, the group ceases to depend on suppliers." },
+      { "alt": "SAG Group production facilities", "title": "New factories - new scale", "text": "More than 650,000 m² of production space. The largest carpet production in the CIS." },
+      { "alt": "Logistics infrastructure SAG Group", "title": "Casva - logistics under group control", "text": "Own delivery from the factory to the client. No intermediaries, no delays." },
+      { "alt": "Implementation of SAP ERP in SAG Group", "title": "2017 - SAP ERP. Management like world leaders", "text": "Two-time winner of the international SAP award. Transparency and accuracy at every level." },
+      { "alt": "Automated production line SAG Group", "title": "2022 - Artificial intelligence enters production", "text": "8 AI modules. From warehouse management to quality forecasting. SAG sets a new standard." }
+    ]
+  },
+  "presenceIntro": {
+    "title": "Global presence",
+    "label": "Products",
+    "text": "SAG Group products are supplied to over 10 countries. Brand stores operate in the USA. The Group participates in international Domotex exhibitions in Turkey, presenting Uzbekistan as a new centre of global manufacturing.",
+    "alt": "Global presence of SAG Group"
+  },
+  "mission": {
+    "heroAlt": "SAG Group Mission",
+    "title": "We are building an ecosystem that works",
+    "subtitle": "Production, logistics, technology and people - in a single system under one quality standard.",
+    "values": [
+      { "title": "Technology as a competitive advantage", "alt": "SAG Group technologies" },
+      { "title": "Quality without compromise - every step of the way", "alt": "Quality control SAG Group" },
+      { "title": "Ecology is part of the business model, not reporting", "alt": "Ecology SAG Group" },
+      { "title": "Resources are used - not spent", "alt": "Rational use of SAG Group resources" },
+      { "title": "People are the foundation of the SAG level", "alt": "SAG Group People" },
+      { "title": "Global ambitions - Uzbek roots", "alt": "Uzbek roots SAG Group" }
+    ],
+    "statementLabel": "Mission",
+    "statement": "SAG Group - develop the industrial potential of Uzbekistan, producing world-class products and improving the quality of life of people through production, technology and infrastructure."
+  },
+  "presence": {
+    "mapTitle": "SAG Group products are present in the markets of 10+ countries",
+    "mapAlt": "SAG Group International Presence Map",
+    "mapText": "SAG Group products are present in over 10 countries, from Central Asia and Russia to China and the USA. Our Casva logistics company and network of international partners ensure deliveries without delays or loss of quality.",
+    "facts": [
+      { "title": "10+ countries. Real export", "text": "USA, Russia, China and over 17 other markets." },
+      { "title": "4 factories throughout Uzbekistan", "text": "Samarkand, Khiva, Tashkent - SAG Group's production facilities cover key regions of the country. SAG, SAG Flooring, Xiva and LSEA form the group's factory base." },
+      { "title": "Casva - delivery under group control", "text": "From factory to store and to the open market - freight transport for business and private customers." }
+    ]
+  },
+  "team": {
+    "title": "Team SAG Group",
+    "text": "There are people behind every SAG Group decision. Engineers, technologists, managers, logisticians, agronomists and doctors - more than 10,000 specialists who build the group from the inside every day.",
+    "heroAlt": "SAG Group Team",
+    "introP1": "SAG Group is an industrial group of companies bringing together manufacturing, infrastructure and technology.",
+    "introP2": "The Group’s companies work in textiles, flooring, recycling, logistics, medicine and agriculture, forming a unified ecosystem of development and production.",
+    "leadersTitle": "Guide",
+    "people": [
+      { "name": "Abdulloev Kamol Talatovich", "role": "General Director", "text": "Manages the strategic development of SAG Group. Under his leadership, the group has grown into a diversified holding of 12 companies, uniting 6 industries and exporting products to 10+ countries." },
+      { "name": "Safarov Shukur", "role": "Financial Director", "text": "Responsible for the financial stability and investment strategy of the group. Ensures transparency of financial processes and long-term development planning for all 12 companies." },
+      { "name": "Abdurasulova Parvina", "role": "HR Director", "text": "Builds the group's HR ecosystem: recruiting, developing and retaining more than 10,000 specialists. Develops a culture within the company where the SAG level starts with the people." },
+      { "name": "Volkov Andrey", "role": "Director of SAG Home Design", "text": "Heads the group's flagship retail business. Develops a network of SAG branded boutiques throughout Uzbekistan and abroad, creating a standard of customer experience in the category." },
+      { "name": "Nasrullaev Jakhongir", "role": "Director of SAG Flooring", "text": "Heads the production of carpet, tufted coverings and artificial turf. Under his leadership, SAG Flooring is developing as an independent production division of the group." },
+      { "name": "Abdullaev Aminjon", "role": "Director of SET", "text": "Manages the group's textile factory. Provides production of fabrics and textile products within the framework of vertical integration - from cotton processing to the finished product." },
+      { "name": "Amonov Firdavs", "role": "Director of the Khiva Carpet Factory", "text": "Heads production in the heart of Uzbek carpet weaving. Preserves and develops the traditions of Khiva, producing products in which history and quality are inseparable from each other." },
+      { "name": "Mamatov Sanat", "role": "Director of UZNUTS", "text": "Heads the agribusiness direction of the group. Develops nut production and horticulture with an eye to the export potential of the Uzbek agricultural sector." }
+    ]
+  },
+  "policiesPage": {
+    "title": "Corporate Policies",
+    "noPdf": "PDF unavailable"
+  },
+  "directionsPage": {
+    "title": "Products and directions",
+    "text": "From cotton to finished carpet, from plastic processing to freight transport, SAG Group builds a full production cycle in 6 industries."
+  },
+  "direction": {
+    "involved": "Involved in the direction",
+    "involvedTextile": "Involved companies",
+    "products": "Products",
+    "placeholderText": "A description of the destination will be added once the final content is approved. The block is saved as a structural placeholder using the Figma template.",
+    "placeholderProducts": [
+      { "title": "Section 1", "text": "The block description will be added after the content is approved." },
+      { "title": "Section 2", "text": "A brief description of the product, service or direction will appear here." },
+      { "title": "Section 3", "text": "Temporary text to save the card structure." },
+      { "title": "Section 4", "text": "The content and image will be replaced with the final materials." }
+    ],
+    "heroAlt": {
+      "flooring": "Production of floor coverings SAG Group",
+      "textile": "Textile production SAG Group",
+      "recycling": "Materials recycling SAG Group",
+      "logistics": "Logistics and infrastructure SAG Group",
+      "medicine": "Medicine and technology SAG Group",
+      "agriculture": "Agro-industry SAG Group"
+    },
+    "textile": {
+      "tags": ["Textiles", "Decorative textiles"],
+      "p1": "The textile direction of SAG Group unites two brands - SET and LELIT. Cotton is processed into thread at Maroqand Sifat, thread becomes fabric and finished products at SET Textile Mill. LELIT is a premium line for those who choose above-average quality.",
+      "p2": "Full cycle within the group. Without unnecessary intermediaries - only quality control at every stage.",
+      "products": [
+        { "title": "Bed linen", "text": "Bed linen for home, hotels and corporate clients. Quality that is felt from the first touch." },
+        { "title": "Home textiles", "text": "Towels, blankets, pillows and decor - everything to make your home more comfortable." },
+        { "title": "Clothes", "text": "Casual and corporate clothing. Reliable materials, precise cut, Uzbek production." },
+        { "title": "Fabrics", "text": "Fabrics for sewing enterprises and manufacturers. Wide range - from basic to specialized materials." }
+      ]
+    }
+  },
+  "companiesPage": {
+    "title": "Companies SAG Group",
+    "text": "The group's companies form a unified industrial ecosystem, combining production, technology, logistics and infrastructure."
+  },
+  "development": {
+    "title": "Sustainable development",
+    "text": "We create world-class products by combining innovation, responsible manufacturing and care for the environment, employees and the future of society.",
+    "leadership": {
+      "title": "Responsible Leadership in Action",
+      "text": "SAG Group's strategy combines sustainable economic growth, environmental responsibility and social development in all areas of business - from the textile industry to medicine and agribusiness.",
+      "items": [
+        { "title": "Environment", "text": "We reduce the impact on nature through energy-efficient technologies, the use of renewable energy sources and rational consumption of resources." },
+        { "title": "People development", "text": "We invest in the professional growth of more than 10,000 employees, creating a safe working environment and opportunities for training and development." },
+        { "title": "Effective management", "text": "We develop digital technologies, automate processes and implement modern solutions, ensuring management transparency and sustainable business growth." }
+      ]
+    },
+    "eco": {
+      "title": "Environmental initiatives",
+      "items": [
+        { "title": "Circular economy", "text": "We recycle PET plastic and turn it into high-quality polyester fiber, reducing waste and returning raw materials to the production cycle." },
+        { "title": "Renewable Energy", "text": "We are gradually converting production sites to solar energy, reducing CO₂ emissions and increasing the energy efficiency of enterprises." },
+        { "title": "Rational use of resources", "text": "Modern irrigation systems, efficient water use and greening programs help reduce environmental stress and make agriculture more sustainable." }
+      ]
+    },
+    "people": {
+      "value": "10,000+",
+      "label": "employees",
+      "text": "We create conditions for professional development, safe work and unlocking the potential of each employee."
+    },
+    "safety": {
+      "title": "Safety first",
+      "text": "We comply with international labor safety standards, invest in employee health and constantly improve our industrial safety culture."
+    },
+    "regions": {
+      "title": "Development regions",
+      "text": "We create new jobs, support educational initiatives and invest in projects that contribute to the development of regions and improve the quality of life."
+    }
+  },
+  "career": {
+    "title": "Career at SAG Group",
+    "text": "Join the SAG Group team and grow with one of the region's largest industrial ecosystems.",
+    "valuesTitle": "Our values",
+    "values": [
+      { "title": "Team spirit", "text": "We achieve better results through teamwork, mutual trust and support. Respect for colleagues and a common goal help us develop together." },
+      { "title": "Responsibility", "text": "We take a responsible approach to every stage of work, observing high standards of quality, safety and professional ethics in all processes." },
+      { "title": "Innovation", "text": "We introduce modern technologies, improve production processes and are constantly looking for new solutions for sustainable business development." },
+      { "title": "Engagement", "text": "We create opportunities for professional growth, training and development of employees, creating a strong corporate culture and a team of like-minded people." }
+    ],
+    "whyTitle": "Why us?",
+    "whyText": "SAG Group combines economic growth with concern for the environment and people - from textiles to agribusiness and medicine.",
+    "benefits": [
+      { "title": "Training", "sub": "and professional development" },
+      { "title": "Programs", "sub": "employee development" },
+      { "title": "Modern", "sub": "and comfortable working conditions" },
+      { "title": "Corporate", "sub": "food" },
+      { "title": "Free transport", "sub": "for employees" },
+      { "title": "Corporate events", "sub": "and team building" }
+    ],
+    "vacanciesTitle": "Open vacancies",
+    "vacanciesText": "We are constantly growing and are looking for talented specialists.",
+    "vacanciesText2": "Check out the list of current positions below. Select a suitable vacancy to find out more and take the first step towards a career with SAG Group",
+    "vacancies": [
+      { "title": "Process engineer", "city": "Tashkent", "text": "Optimization of production processes and implementation of technological solutions." },
+      { "title": "Logistics Manager", "city": "Tashkent", "text": "Coordination of supplies, warehouse infrastructure and transport operations." },
+      { "title": "Automation Specialist", "city": "Tashkent", "text": "Development and implementation of solutions for automation of production and business processes." }
+    ],
+    "vacancyDetails": "Job description",
+    "close": "Close",
+    "formTitle": "Didn't find a suitable vacancy?",
+    "formText": "If you haven't found a suitable position among the open vacancies, send us your resume. We will save it in our database and contact you when a suitable vacancy becomes available.",
+    "formHeading": "Fill out the form",
+    "fieldName": "Your Name",
+    "fieldPhone": "Phone",
+    "fieldEmail": "Email",
+    "fieldResume": "Attach your resume",
+    "submit": "Send your resume",
+    "consent": "Резюме в формате PDF, до 5 МБ. Отправляя заявку, вы соглашаетесь на обработку указанных данных для подбора вакансии."
+  },
+  "contacts": {
+    "mapAlt": "Map of office locations in Uzbekistan",
+    "selectedLabel": "Address selected on the map:",
+    "cities": [
+      {
+        "name": "Tashkent",
+        "offices": [
+          { "name": "OOO “KOVRI-IMPORT”", "address": "Yashnabad district, Kuylyuk, 9-33" },
+          { "name": "LLC “TechnoProject”", "address": "Mira Avenue, 12, office 45" },
+          { "name": "CJSC “AlfaStroy”", "address": "Central district, st. Lenina, 24" },
+          { "name": "IP “StroyMaster”", "address": "Shaykhantakhur district, Buyuk Ipak Yuli Ave., 7" },
+          { "name": "EcoTech LLC", "address": "Uchtepinsky district, st. Navoi, 15" },
+          { "name": "LLC \"CityCom\"", "address": "Chilanzar district, st. Zaminsarka, 10" }
+        ]
+      },
+      { "name": "Samarkand", "offices": [] },
+      { "name": "Bukhara", "offices": [] },
+      { "name": "Namangan", "offices": [] },
+      { "name": "Andijan", "offices": [] },
+      { "name": "Kokand", "offices": [] },
+      { "name": "Fergana", "offices": [] }
+    ]
+  },
+  "newsPage": {
+    "title": "News"
+  },
+  "sag25": {
+    "heroAlt": "Anniversary composition of SAG Group for the 25th anniversary",
+    "title": "25 years old Leadership",
+    "text": "Over 25 years, SAG Group has evolved from a local manufacturer to an international industrial group. Our growth story is built on innovation, a strong team and responsibility to society and future generations.",
+    "pillars": [
+      { "title": "People are the main value", "text": "More than 10,000 employees develop the SAG Group every day. Their professionalism, responsibility and involvement are the basis of the company's success." },
+      { "title": "World recognition", "text": "We are expanding our export geography and strengthening our position in the international market, becoming one of the world's leading carpet manufacturers." },
+      { "title": "Modern production", "text": "Seven high-tech production sites with a total area of more than 1 million m² ensure consistent quality and efficiency at every stage of production." },
+      { "title": "Health and care", "text": "Through Binur Med, we invest in the development of medicine and social programs, including free rehabilitation of more than 5,000 children with cerebral palsy." },
+      { "title": "Development of the agricultural sector", "text": "We are developing a full cycle of agricultural production - from growing cotton to managing the largest walnut orchards with an area of more than 6,000 hectares." },
+      { "title": "Eco-responsibility", "text": "We invest in the recycling of PET plastic, the development of solar energy and modern irrigation systems, reducing the impact on the environment." }
+    ],
+    "achievementsTitle": "25 years old achievements",
+    "achievementsText": "Each stage of SAG Group's development is the result of the collaboration of thousands of people, bold decisions and the desire for constant development. These moments became part of our history and laid the foundation for future achievements.",
+    "gallery": [
+      "SAG Group production at the beginning of the company's history",
+      "Expansion of SAG Group production",
+      "Textile yarn at SAG Group production",
+      "Textile products SAG Group",
+      "Working with SAG Group carpet products",
+      "Digitalization of production processes SAG Group",
+      "Textile equipment SAG Group",
+      "Automated lines SAG Group",
+      "SAG Group production complex",
+      "SAG Group production workshop",
+      "Environmental projects SAG Group",
+      "Modern production management SAG Group",
+      "SAG Group Team",
+      "Industrial infrastructure SAG Group",
+      "Welding work at SAG Group production"
+    ],
+    "ecoTitle": "Environmental initiatives",
+    "ecoSubtitle": "Anniversary in the faces of our companies",
+    "ecoGallery": [
+      "Welding work at SAG Group production",
+      "Robotic production line SAG Group",
+      "Employee at a SAG Group industrial site"
+    ],
+    "historyTitle": "History in motion",
+    "historyText": "The SAG Group's 25th anniversary is an occasion to express our gratitude to everyone who has become part of our history. This is a path created by common efforts, trust and desire for development.",
+    "videoSoon": "Video materials will be added later."
+  }
+}

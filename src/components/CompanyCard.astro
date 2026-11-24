@@ -1,0 +1,38 @@
+---
+import { getDict, companyLogos, type CompanyId, type Lang } from '../data/site';
+interface Props { lang: Lang; id: CompanyId; variant?: 'home' | 'default'; anchor?: boolean; }
+const { lang, id, variant = 'default', anchor = false } = Astro.props;
+const t = getDict(lang);
+const c = t.companies[id] as { menu: string; alt: string; desc: string; homeDesc?: string };
+const desc = variant === 'home' && c.homeDesc ? c.homeDesc : c.desc;
+---
+<article class="card co" id={anchor ? id : undefined}>
+  <div class="co__logo">
+    <img src={companyLogos[id]} alt={c.alt} loading="lazy" />
+  </div>
+  <div class="card__body">
+    <h3 class="h4">{c.menu}</h3>
+    {desc.split('\n\n').map((p) => <p>{p}</p>)}
+    <!-- Kompaniya veb-sayti manzili asl saytda ko'rsatilmagan: havola qo'shilganda shu span'ni <a href="..."> bilan almashtiring -->
+    <span class="co__site">{t.ui.website}
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </div>
+</article>
+
+<style>
+  .co { scroll-margin-top: calc(var(--header-h) + 24px); transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease); }
+  .co:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(29,29,29,0.35); }
+  .co__logo { height: 128px; display: grid; place-items: center; padding: 28px 32px; border-bottom: 1px solid var(--line); background: #fff; }
+  .co__logo img { max-height: 64px; max-width: 70%; width: auto; object-fit: contain; transition: transform var(--t-med) var(--ease); }
+  .co:hover .co__logo img { transform: scale(1.04); }
+  .co .card__body { gap: 10px; }
+  .co__site { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: var(--muted); }
+  .co__site svg { width: 16px; height: 16px; }
+  .co:target { box-shadow: 0 0 0 2px var(--blue); }
+  @media (max-width: 639px) {
+    .co__logo { height: 92px; padding: 18px 24px; }
+    .co__logo img { max-height: 52px; }
+    .co .card__body { padding: 20px 22px 22px; }
+  }
+</style>

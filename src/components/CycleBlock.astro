@@ -1,0 +1,24 @@
+---
+import Stats from './Stats.astro';
+import { getDict, rich, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const t = getDict(Astro.props.lang);
+const c = t.shared.cycleBlock;
+---
+<section class="section section--surface cycle">
+  <div class="wrap">
+    <h2 class="h2 cycle__q" set:html={rich(c.quote)} />
+    <div class="cycle__ps">
+      <p class="lead">{c.p1}</p>
+      <p class="lead">{c.p2}</p>
+    </div>
+    <Stats items={c.stats} cols={6} />
+  </div>
+</section>
+
+<style>
+  .cycle__q { max-width: 1100px; }
+  .cycle__ps { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1000px; margin: clamp(32px, 4vw, 48px) 0 clamp(56px, 6vw, 88px); }
+  .cycle :global(.stat__v) { font-size: clamp(30px, 3vw, 44px); }
+  @media (max-width: 767px) { .cycle__ps { grid-template-columns: 1fr; gap: 16px; } }
+</style>

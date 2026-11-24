@@ -1,0 +1,11 @@
+---
+import PageHero from '../components/PageHero.astro';
+import CtaCards from '../components/CtaCards.astro';
+import { getDict, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+<PageHero lang={lang} title={t.newsPage.title} lead={t.shared.newsBlock.text} crumbs={[{ label: t.nav.news, path: 'news' }]} />
+<!-- Asl saytda yangiliklar ro'yxati hozircha bo'sh: yangiliklar qo'shilganda shu yerga kartalar ro'yxati keladi -->
+<CtaCards lang={lang} />

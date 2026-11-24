@@ -1,0 +1,50 @@
+---
+import { getDict, href, directionSlugs, directions, type Lang } from '../data/site';
+interface Props { lang: Lang; heading?: 'h2' | 'h3'; surface?: boolean; }
+const { lang, surface = false } = Astro.props;
+const t = getDict(lang);
+---
+<section class:list={['section', { 'section--surface': surface }]} id="directions">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">{t.shared.directionsBlock.title}</h2>
+        <p class="lead">{t.shared.directionsBlock.text}</p>
+      </div>
+    </div>
+    <div class="grid g3 dirs">
+      {directionSlugs.map((d, i) => (
+        <a href={href(lang, `directions/${d}`)} class="card dir">
+          <div class="card__body">
+            <div class="dir__top">
+              <span class="icon-tile" style={`background:${directions[d].tint}`}>
+                <img src={directions[d].icon} alt="" width="34" height="34" loading="lazy" />
+              </span>
+              <span class="dir__num">0{i + 1}</span>
+            </div>
+            <h3 class="h3">{t.directionNames[d]}</h3>
+            <span class="link dir__more">{t.ui.more}<span class="arr" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .dir .card__body { padding: 32px; gap: 20px; min-height: 260px; }
+  .dir__top { display: flex; justify-content: space-between; align-items: start; }
+  .dir__num { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .dir h3 { margin-top: auto; }
+  .dir__more { align-self: start; }
+  @media (max-width: 639px) {
+    .dirs { gap: 12px; }
+    .dir .card__body { min-height: 0; padding: 18px 20px; flex-direction: row; align-items: center; gap: 16px; }
+    .dir .icon-tile { width: 52px; height: 52px; }
+    .dir__top { flex: none; }
+    .dir__num, .dir__more { display: none; }
+    .dir h3 { margin: 0; font-size: 19px; }
+  }
+  .dir:hover .dir__more { background-size: 100% 1px; }
+  .dir:hover .dir__more .arr { transform: translateX(3px); }
+</style>

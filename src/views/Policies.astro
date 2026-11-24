@@ -1,0 +1,38 @@
+---
+import PageHero from '../components/PageHero.astro';
+import { getDict, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+<PageHero lang={lang} title={t.policiesPage.title} crumbs={[{ label: t.nav.about, path: 'about' }, { label: t.nav.policies, path: 'about/policies' }]} />
+
+<section class="section pol-sec">
+  <div class="wrap">
+    <ul class="pol">
+      {t.shared.policies.map((name, i) => (
+        <li class="pol__row">
+          <span class="pol__n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="pol__icon"><img src="/images/about/audit/information.svg" alt="" width="24" height="24" loading="lazy" /></span>
+          <span class="pol__name h4">{name}</span>
+          <!-- PDF fayllari asl saytda yo'q: fayl qo'shilganda shu qatorni <a href="/docs/....pdf" download> ga aylantiring -->
+          <span class="pol__state">— {t.policiesPage.noPdf}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pol-sec { padding-top: 0 !important; }
+  .pol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .pol__row { display: grid; grid-template-columns: 48px 48px minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .pol__n { color: var(--muted); font-weight: 600; font-size: 14px; }
+  .pol__icon { width: 48px; height: 48px; border-radius: 12px; background: var(--blue-soft); display: grid; place-items: center; }
+  .pol__state { color: var(--muted); font-size: 15px; }
+  @media (max-width: 639px) {
+    .pol__row { grid-template-columns: 48px minmax(0, 1fr); row-gap: 6px; }
+    .pol__n { display: none; }
+    .pol__state { grid-column: 2; }
+  }
+</style>
