@@ -15,7 +15,9 @@ const susIcons = ['/images/home/development-eco.svg', '/images/home/development-
   <div class="hero__stage" data-hero-stage>
     <div class="hero__frame" data-hero-frame>
       <video class="hero__img" poster="/media/video/hero-poster.webp" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label={h.heroAlt} data-hero-img>
+        <source src="/media/video/hero-720-av1.mp4" type='video/mp4; codecs="av01.0.05M.10"' media="(max-width: 1023px)" />
         <source src="/media/video/hero-720.mp4" type="video/mp4" media="(max-width: 1023px)" />
+        <source src="/media/video/hero-1080-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"' />
         <source src="/media/video/hero-1080.mp4" type="video/mp4" />
       </video>
       <div class="hero__shade"></div>
