@@ -5,16 +5,17 @@
     "htmlLang": "uz"
   },
   "ui": {
-    "more": "Batafsil ma'lumot",
+    "more": "Batafsil ma’lumot",
     "website": "Veb-sayt",
     "all": "Barchasi",
-    "showSubsections": "Show subsections:",
+    "showSubsections": "Bo‘limlarni ko‘rsatish:",
     "rights": "Barcha huquqlar himoyalangan",
     "futureWord": "KELAJAK",
-    "footerTagline": "SAG darajasi - bu bizni o'rab turgan barcha narsalar bilan munosabatlarning sifati.",
+    "footerTagline": "SAG darajasi - bu bizni o‘rab turgan barcha narsalar bilan munosabatlarning sifati.",
     "menu": "Menyu",
     "close": "Yopish",
-    "home": "Bosh sahifa"
+    "home": "Bosh sahifa",
+    "loading": "SAG Group ekotizimi ochilmoqda"
   },
   "nav": {
     "about": "Guruh haqida",
@@ -23,7 +24,7 @@
     "team": "Jamoa",
     "presence": "Faoliyat geografiyasi",
     "policies": "Siyosatlar",
-    "directions": "Yo'nalishlar",
+    "directions": "Yo‘nalishlar",
     "companies": "Kompaniyalar",
     "development": "Rivojlanish",
     "career": "Karyera",
@@ -33,30 +34,30 @@
   },
   "directionNames": {
     "flooring": "Zamin qoplamalari",
-    "textile": "To'qimachilik",
+    "textile": "To‘qimachilik",
     "recycling": "Materiallarni qayta ishlash",
     "logistics": "Logistika va infratuzilma",
     "medicine": "Tibbiyot va texnologiya",
     "agriculture": "Agrosanoat"
   },
   "companies": {
-    "sag": { "menu": "SAG", "alt": "SAG", "desc": "O'zimizda ishlab chiqarilgan gilamlar. To'liq tsikl - ipdan tayyor mahsulotgacha butun O'zbekiston va xorijda.", "homeDesc": "Ipdan tayyor mahsulotgacha bo‘lgan to‘liq siklli gilam ishlab chiqarish.\n\nMahsulotlarni butun O‘zbekiston bo‘ylab yetkazib beramiz va eksport qilamiz." },
-    "sag-flooring": { "menu": "SAG Flooring", "alt": "SAG Flooring", "desc": "Gilam, tufted taxta va sun'iy çim - uy, ofis va sport inshootlari uchun echimlar." },
-    "set": { "menu": "SET", "alt": "SET", "desc": "To'liq tsiklli to'qimachilik ishlab chiqarish. Paxtani qayta ishlashdan tayyor mato va mahsulotlargacha." },
-    "lelit": { "menu": "LELIT", "alt": "LELIT Bedlinen", "desc": "Uy to'qimachilik mahsulotlarining premium liniyasi. Aqlli xaridor uchun sifatni alohida brendda SET." },
-    "bionur-med": { "menu": "Bionur Med", "alt": "Bionur Med", "desc": "Guruhning tibbiy yo'nalishi. SAG sifat standartlariga asoslangan sog'liqni saqlash sohasidagi zamonaviy echimlar." },
-    "sis": { "menu": "SIS", "alt": "SIS Sam Irrigation System", "desc": "Qishloq xo'jaligi uchun irrigatsiya tizimlari. Markaziy Osiyoda ishlaydigan irrigatsiya texnologiyalari." },
+    "sag": { "menu": "SAG", "alt": "SAG", "desc": "O‘zimizda ishlab chiqarilgan gilamlar. To‘liq tsikl - ipdan tayyor mahsulotgacha butun O‘zbekiston va xorijda.", "homeDesc": "Ipdan tayyor mahsulotgacha bo‘lgan to‘liq siklli gilam ishlab chiqarish.\n\nMahsulotlarni butun O‘zbekiston bo‘ylab yetkazib beramiz va eksport qilamiz." },
+    "sag-flooring": { "menu": "SAG Flooring", "alt": "SAG Flooring", "desc": "Gilam, taftingli pol qoplamalari va sun’iy maysa — uy, ofis va sport inshootlari uchun yechimlar." },
+    "set": { "menu": "SET", "alt": "SET", "desc": "To‘liq tsiklli to‘qimachilik ishlab chiqarish. Paxtani qayta ishlashdan tayyor mato va mahsulotlargacha." },
+    "lelit": { "menu": "LELIT", "alt": "LELIT Bedlinen", "desc": "Uy to‘qimachilik mahsulotlarining premium liniyasi. Aqlli xaridor uchun sifatni alohida brendda SET." },
+    "bionur-med": { "menu": "Bionur Med", "alt": "Bionur Med", "desc": "Guruhning tibbiy yo‘nalishi. SAG sifat standartlariga asoslangan sog‘liqni saqlash sohasidagi zamonaviy echimlar." },
+    "sis": { "menu": "SIS", "alt": "SIS Sam Irrigation System", "desc": "Qishloq xo‘jaligi uchun irrigatsiya tizimlari. Markaziy Osiyoda ishlaydigan irrigatsiya texnologiyalari." },
     "xiva": { "menu": "XIVA", "alt": "XIVA Gilamlari", "desc": "O‘zbek gilamchiligining yuragidan gilam ishlab chiqarish. Xiva an’analari har bir mahsulotda bor." },
-    "jsea": { "menu": "JSEA", "alt": "JSEA", "desc": "Lift uskunalari va vertikal transport. Turar-joy, savdo va sanoat ob'ektlari uchun echimlar." },
+    "jsea": { "menu": "JSEA", "alt": "JSEA", "desc": "Lift uskunalari va vertikal transport. Turar-joy, savdo va sanoat ob’ektlari uchun echimlar." },
     "maroqand-sifat": { "menu": "Maroqand Sifat", "alt": "Maroqand Klaster", "desc": "Ishlab chiqarish klasteri: paxtani qayta ishlash va ip ishlab chiqarish. Butun guruhning vertikal integratsiyasi uchun asos." },
-    "sag-logistics": { "menu": "SAG Logistics", "alt": "CASVA", "desc": "Guruhning logistika IT kompaniyasi. Zavodlardan do'konlarga yetkazib berish. Biznes va xususiy mijozlar uchun yuk tashish." },
+    "sag-logistics": { "menu": "SAG Logistics", "alt": "CASVA", "desc": "Guruhning logistika IT kompaniyasi. Zavodlardan do‘konlarga yetkazib berish. Biznes va xususiy mijozlar uchun yuk tashish." },
     "sag-eco-fiber": { "menu": "SAG Eco Fiber", "alt": "Jarkurgan Plastic Recycling", "desc": "Sanoat miqyosida plastmassani qayta ishlash. Yiliga 10+ million kg - SAG Eco Fiber uchun xom ashyo sifatida." },
-    "sag-gardens": { "menu": "SAG Gardens", "alt": "SAG Gardens", "desc": "Agrobiznes guruhi: bog'lar va yong'oqchilik. O‘zbekiston qishloq xo‘jaligining eksport salohiyati amalda." }
+    "sag-gardens": { "menu": "SAG Gardens", "alt": "SAG Gardens", "desc": "Agrobiznes guruhi: bog‘lar va yong‘oqchilik. O‘zbekiston qishloq xo‘jaligining eksport salohiyati amalda." }
   },
   "shared": {
     "directionsBlock": {
-      "title": "Yo'nalishlar",
-      "text": "Olti yo'nalish - bitta mantiq. Ularning har biri boshqalarni mustahkamlaydi va sinergiya har qanday individual biznesga qaraganda kuchliroq ishlaydigan ekotizimni yaratadi."
+      "title": "Yo‘nalishlar",
+      "text": "Olti yo‘nalish - bitta mantiq. Ularning har biri boshqalarni mustahkamlaydi va sinergiya har qanday individual biznesga qaraganda kuchliroq ishlaydigan ekotizimni yaratadi."
     },
     "companiesBlock": {
       "title": "Kompaniyalar",
@@ -68,37 +69,37 @@
     },
     "sag25Card": {
       "title": "SAG25",
-      "text": "SAG Group turli sohalardagi mutaxassislarni birlashtirib, kasbiy o'sish, yangi g'oyalarni ishlab chiqish va amalga oshirish uchun imkoniyatlar yaratadi.",
-      "tag": "Yo'nalishlar",
-      "link": "Batafsil ma'lumot"
+      "text": "SAG Group turli sohalardagi mutaxassislarni birlashtirib, kasbiy o‘sish, yangi g‘oyalarni ishlab chiqish va amalga oshirish uchun imkoniyatlar yaratadi.",
+      "tag": "Yo‘nalishlar",
+      "link": "Batafsil ma’lumot"
     },
     "careerCard": {
       "title": "SAG guruhidagi martaba",
       "text": "SAG guruhida muhandislar, texnologlar, marketologlar, logistiklar, agronomlar va shifokorlar ishlaydi. Bizni birlashtiruvchi sanoat emas, bizni standart birlashtiradi.",
-      "text2": "Agar siz haqiqiy narsani qurmoqchi bo'lsangiz, bu siz uchun joy.",
-      "button": "Bo'sh ish o'rinlarini ko'rish"
+      "text2": "Agar siz haqiqiy narsani qurmoqchi bo‘lsangiz, bu siz uchun joy.",
+      "button": "Bo‘sh ish o‘rinlarini ko‘rish"
     },
     "cycleBlock": {
       "quote": "25 yil davomida [[SAG Group]] to‘liq ishlab chiqarish siklini – [[o‘zbek xomashyosidan]] tortib [[jahon bozorlarigacha]] qurdi.",
-      "p1": "Guruh kompaniyalari to'liq ishlab chiqarish tsikli modeli bo'yicha ishlaydi - xom ashyo va qayta ishlashdan tayyor mahsulot va logistika.",
-      "p2": "Own logistics, waste processing, irrigation technologies and medical areas - the group develops where it sees a real market need.",
+      "p1": "Guruh kompaniyalari to‘liq ishlab chiqarish tsikli modeli bo‘yicha ishlaydi - xom ashyo va qayta ishlashdan tayyor mahsulot va logistika.",
+      "p2": "O‘z logistikasi, chiqindilarni qayta ishlash, sug‘orish texnologiyalari va tibbiyot yo‘nalishi — guruh bozorda real ehtiyoj bor joyda rivojlanadi.",
       "stats": [
         { "value": "25+", "label": "Yildan beri kelajakni bunyod etamiz" },
         { "value": "10k+", "label": "Mutaxassislar" },
         { "value": "5", "label": "Zavodlar va sanoat majmualari" },
         { "value": "Eksport", "label": "Dunyoning 10 dan ortiq mamlakatlarida" },
         { "value": "1 million m²", "label": "Ishlab chiqarish hududlar" },
-        { "value": "Velosiped", "label": "Xom ashyodan tayyor mahsulotgacha" }
+        { "value": "To‘liq sikl", "label": "Xom ashyodan tayyor mahsulotgacha" }
       ]
     },
     "policies": [
-      "Quality Policy",
+      "Sifat siyosati",
       "Xulq-atvor kodeksi",
       "ESG siyosati",
       "Atrof-muhit siyosati",
-      "Sustainability Policy",
+      "Barqaror rivojlanish siyosati",
       "Mehnatni muhofaza qilish siyosati",
-      "Data protection policy"
+      "Ma’lumotlarni himoya qilish siyosati"
     ]
   },
   "home": {
@@ -127,7 +128,7 @@
       "text": "Ekologik javobgarlik, jamiyatni rivojlantirish va zamonaviy boshqaruv standartlari SAG Group strategiyasining bir qismidir.",
       "items": [
         { "title": "Ekologiya", "text": "2024-yilda guruh 10 million kg dan ortiq plastikni qayta ishladi. Chiqindilar xomashyoga aylanadi: SAG Eco Fiber materiallarni qayta muomalaga kiritib, atrof-muhitni ifloslanishdan himoya qiladi." },
-        { "title": "Ijtimoiy rivojlanish", "text": "Butun O‘zbekiston bo‘ylab 10 000 dan ortiq ish o‘rni. Ta’lim, martaba o‘sishi va ichki rivojlanish dasturlari — chunki SAG darajasi odamlardan boshlanadi.", "link": "Batafsil ma'lumot" },
+        { "title": "Ijtimoiy rivojlanish", "text": "Butun O‘zbekiston bo‘ylab 10 000 dan ortiq ish o‘rni. Ta’lim, martaba o‘sishi va ichki rivojlanish dasturlari — chunki SAG darajasi odamlardan boshlanadi.", "link": "Batafsil ma’lumot" },
         { "title": "Boshqaruv", "text": "Shaffof boshqaruv standartlari, ISO 9001 sertifikati va ikki karra SAP xalqaro mukofoti sovrindori." }
       ]
     }
@@ -135,26 +136,26 @@
   "about": {
     "heroAlt": "SAG Group bosh ofisi",
     "title": "SAG guruhi haqida",
-    "p1": "SAG Group 25 yillik tarixga ega bo'lgan to'liq tsiklli sanoat xoldingidir. Biz 6 ta sohada 12 ta kompaniyani birlashtirganmiz: to‘qimachilik, pol qoplamalari, logistika, qayta ishlash, tibbiyot va agrobiznes.",
+    "p1": "SAG Group 25 yillik tarixga ega bo‘lgan to‘liq tsiklli sanoat xoldingidir. Biz 6 ta sohada 12 ta kompaniyani birlashtirganmiz: to‘qimachilik, pol qoplamalari, logistika, qayta ishlash, tibbiyot va agrobiznes.",
     "p2": "Vertikal integratsiya - xom ashyodan tayyor mahsulotgacha - har bir bosqichda sifatni nazorat qilish va global darajada ishlash imkonini beradi.",
     "export": {
       "title": "SAG Group mahsulotlari 10 dan ortiq mamlakatlar bozorlarida mavjud",
       "mapAlt": "SAG Group eksport mavjudligi xaritasi",
-      "text": "SAG Group mahsulotlari Markaziy Osiyo va Rossiyadan Xitoy, Germaniya va AQShgacha bo'lgan 10 dan ortiq mamlakatlar bozorlarida mavjud. Casva o'zining logistikasi va xalqaro hamkorlar tarmog'i etkazib berishni kechiktirmasdan yoki sifatni yo'qotmasdan ta'minlaydi."
+      "text": "SAG Group mahsulotlari Markaziy Osiyo va Rossiyadan Xitoy, Germaniya va AQShgacha bo‘lgan 10 dan ortiq mamlakatlar bozorlarida mavjud. Casva o‘zining logistikasi va xalqaro hamkorlar tarmog‘i etkazib berishni kechiktirmasdan yoki sifatni yo‘qotmasdan ta’minlaydi."
     },
     "scale": {
-      "title": "Ishlab chiqarish ko'lami",
+      "title": "Ishlab chiqarish ko‘lami",
       "items": [
         { "alt": "SAG Group ishlab chiqarish majmuasi", "title": "7 ta zavod va ishlab chiqarish majmualari", "text": "Samarqanddan Xivagacha, SAG Group ishlab chiqarish butun O‘zbekiston bo‘ylab faoliyat yuritib, ta’minot zanjiri barqarorligini ta’minlaydi." },
-        { "alt": "SAG Group ishlab chiqarish ob'ektlari", "title": "1 000 000 m² dan ortiq ishlab chiqarish maydoni", "text": "Bu 140 dan ortiq futbol maydoni. Ichki bozor va eksport uchun uzluksiz mahsulot ishlab chiqarishni ta'minlaydigan ko'lam." },
-        { "alt": "SAG Group avtomatlashtirilgan liniyalari", "title": "Har bir bosqichda avtomatlashtirish va AI", "text": "2017 yildan beri SAP ERP. 2022 yildan 8 modulli AI infratuzilmasi. Shaffoflik va boshqaruv samaradorligi uchun xalqaro SAP mukofotining ikki karra g'olibi." }
+        { "alt": "SAG Group ishlab chiqarish ob’ektlari", "title": "1 000 000 m² dan ortiq ishlab chiqarish maydoni", "text": "Bu 140 dan ortiq futbol maydoni. Ichki bozor va eksport uchun uzluksiz mahsulot ishlab chiqarishni ta’minlaydigan ko‘lam." },
+        { "alt": "SAG Group avtomatlashtirilgan liniyalari", "title": "Har bir bosqichda avtomatlashtirish va AI", "text": "2017 yildan beri SAP ERP. 2022 yildan 8 modulli AI infratuzilmasi. Shaffoflik va boshqaruv samaradorligi uchun xalqaro SAP mukofotining ikki karra g‘olibi." }
       ]
     },
     "video": {
       "alt": "Video zavodi 1.7",
-      "title": "Video \"O'simlik 1.7\"",
-      "subtitle": "To'liq tsikl - xom ashyodan tayyor mahsulotgacha",
-      "text": "SAG guruhi guruh ichidagi har bir qadamni nazorat qiladi. Paxta va moy - Maroqand Sifat, ip SAG zavodlarida gilamga aylanadi, yetkazib berish CASVA tomonidan amalga oshiriladi - do'konlarga va 10 dan ortiq mamlakatlarga eksport qilinadi. Vositachilar yo'q. Faqat sifat nazorat ostida."
+      "title": "Video \"O‘simlik 1.7\"",
+      "subtitle": "To‘liq tsikl - xom ashyodan tayyor mahsulotgacha",
+      "text": "SAG guruhi guruh ichidagi har bir qadamni nazorat qiladi. Paxta va moy - Maroqand Sifat, ip SAG zavodlarida gilamga aylanadi, yetkazib berish CASVA tomonidan amalga oshiriladi - do‘konlarga va 10 dan ortiq mamlakatlarga eksport qilinadi. Vositachilar yo‘q. Faqat sifat nazorat ostida."
     }
   },
   "history": {
@@ -166,13 +167,13 @@
     "timelineTitle": "Rivojlanish tarixi",
     "timelineText": "SAG Group to‘qimachilik va gilam ishlab chiqarishdan ko‘p tarmoqli sanoat xoldingigacha bo‘lgan yo‘lni bosib o‘tdi. 25 yil davomida guruh 7 ta ishlab chiqarish majmuasi, o‘z logistikasi, materiallarni qayta ishlash, agrosanoat va tibbiyot loyihalarini ishga tushirib, har bir bo‘g‘in umumiy natija uchun ishlaydigan ekotizimni yaratdi.",
     "items": [
-      { "alt": "SAG guruhining birinchi to'quv ustaxonasi", "title": "2000 yil - Birinchi ustaxona. Birinchi gilam.", "text": "Samarqand. Kichik to'quv fabrikasi - va katta g'oya." },
-      { "alt": "SAG Group ishlab chiqarishni kengaytirish", "title": "To'liq ishlab chiqarish - bozor xabarnomalari SAG", "text": "Chiziqlarni kengaytirish, Evropa uskunalari, birinchi yirik buyurtmalar." },
-      { "alt": "To'qimachilik ishlab chiqarish SAG Group", "title": "To'qimachilik asos sifatida - vertikal integratsiyaning tug'ilishi", "text": "With its own thread production and cotton processing, the group ceases to depend on suppliers." },
-      { "alt": "SAG Group ishlab chiqarish ob'ektlari", "title": "Yangi zavodlar - yangi masshtab", "text": "650 000 m² dan ortiq ishlab chiqarish maydoni. MDHdagi eng yirik gilam ishlab chiqarish." },
-      { "alt": "Logistika infratuzilmasi SAG Group", "title": "Casva - guruh nazorati ostidagi logistika", "text": "Zavoddan mijozga o'z yetkazib berish. Hech qanday vositachilar, kechikishlar yo'q." },
-      { "alt": "SAG guruhida SAP ERP ni joriy qilish", "title": "2017 - SAP ERP. Menejment jahon yetakchilari kabi", "text": "Xalqaro SAP mukofotining ikki karra g'olibi. Har bir darajada shaffoflik va aniqlik." },
-      { "alt": "SAG Group avtomatlashtirilgan ishlab chiqarish liniyasi", "title": "2022 yil - Sun'iy intellekt ishlab chiqarishga kiradi", "text": "8 ta AI moduli. Omborni boshqarishdan sifatni bashorat qilishgacha. SAG yangi standartni o'rnatadi." }
+      { "alt": "SAG guruhining birinchi to‘quv ustaxonasi", "title": "2000 yil - Birinchi ustaxona. Birinchi gilam.", "text": "Samarqand. Kichik to‘quv fabrikasi - va katta g‘oya." },
+      { "alt": "SAG Group ishlab chiqarishni kengaytirish", "title": "To‘liq ishlab chiqarish - bozor xabarnomalari SAG", "text": "Chiziqlarni kengaytirish, Evropa uskunalari, birinchi yirik buyurtmalar." },
+      { "alt": "To‘qimachilik ishlab chiqarish SAG Group", "title": "To‘qimachilik asos sifatida - vertikal integratsiyaning tug‘ilishi", "text": "O‘z ip ishlab chiqarishi va paxtani qayta ishlash tufayli guruh yetkazib beruvchilarga bog‘liq bo‘lmay qoladi." },
+      { "alt": "SAG Group ishlab chiqarish ob’ektlari", "title": "Yangi zavodlar - yangi masshtab", "text": "650 000 m² dan ortiq ishlab chiqarish maydoni. MDHdagi eng yirik gilam ishlab chiqarish." },
+      { "alt": "Logistika infratuzilmasi SAG Group", "title": "Casva - guruh nazorati ostidagi logistika", "text": "Zavoddan mijozga o‘z yetkazib berish. Hech qanday vositachilar, kechikishlar yo‘q." },
+      { "alt": "SAG guruhida SAP ERP ni joriy qilish", "title": "2017 - SAP ERP. Menejment jahon yetakchilari kabi", "text": "Xalqaro SAP mukofotining ikki karra g‘olibi. Har bir darajada shaffoflik va aniqlik." },
+      { "alt": "SAG Group avtomatlashtirilgan ishlab chiqarish liniyasi", "title": "2022 yil - Sun’iy intellekt ishlab chiqarishga kiradi", "text": "8 ta AI moduli. Omborni boshqarishdan sifatni bashorat qilishgacha. SAG yangi standartni o‘rnatadi." }
     ]
   },
   "presenceIntro": {
@@ -191,7 +192,7 @@
       { "title": "Ekologiya biznes modelining bir qismidir, hisobot berish emas", "alt": "Ekologiya SAG guruhi" },
       { "title": "Resurslar ishlatiladi - sarflanmaydi", "alt": "SAG Group resurslaridan oqilona foydalanish" },
       { "title": "Odamlar SAG darajasining asosidir", "alt": "SAG guruhi odamlari" },
-      { "title": "Global ambitsiyalar - O'zbek ildizlari", "alt": "O'zbek ildizlari SAG Group" }
+      { "title": "Global ambitsiyalar - O‘zbek ildizlari", "alt": "O‘zbek ildizlari SAG Group" }
     ],
     "statementLabel": "Missiya",
     "statement": "SAG Group - O‘zbekistonning sanoat salohiyatini rivojlantirish, jahon andozalari darajasidagi mahsulotlar ishlab chiqarish va ishlab chiqarish, texnologiya va infratuzilma orqali odamlarning hayot sifatini yaxshilash."
@@ -202,8 +203,8 @@
     "mapText": "SAG Group mahsulotlari Markaziy Osiyo va Rossiyadan Xitoy hamda AQShgacha bo‘lgan 10 dan ortiq mamlakat bozorlarida mavjud. O‘z Casva logistika kompaniyamiz va xalqaro hamkorlar tarmog‘i mahsulotlarni kechiktirmasdan va sifatini yo‘qotmasdan yetkazib berishni ta’minlaydi.",
     "facts": [
       { "title": "10 dan ortiq mamlakatlar. Haqiqiy eksport", "text": "AQSh, Rossiya, Xitoy va yana 17 dan ortiq bozor." },
-      { "title": "Oʻzbekiston boʻylab 4 ta zavod", "text": "Samarkand, Khiva, Tashkent - SAG Group's production facilities cover key regions of the country. SAG, SAG Flooring, Xiva and LSEA form the group's factory base." },
-      { "title": "Casva - guruh nazorati ostida etkazib berish", "text": "Zavoddan do'konga va ochiq bozorga - biznes va xususiy mijozlar uchun yuk tashish." }
+      { "title": "O‘zbekiston bo‘ylab 4 ta zavod", "text": "Samarqand, Xiva, Toshkent — SAG Group ishlab chiqarish quvvatlari mamlakatning asosiy hududlarini qamrab oladi. SAG, SAG Flooring, Xiva va LSEA guruhning zavod bazasini tashkil etadi." },
+      { "title": "Casva - guruh nazorati ostida etkazib berish", "text": "Zavoddan do‘konga va ochiq bozorga - biznes va xususiy mijozlar uchun yuk tashish." }
     ]
   },
   "team": {
@@ -212,16 +213,16 @@
     "heroAlt": "SAG guruhi jamoasi",
     "introP1": "SAG Group — ishlab chiqarish, infratuzilma va texnologiya yo‘nalishlarini birlashtirgan sanoat kompaniyalari guruhi.",
     "introP2": "Guruh kompaniyalari to‘qimachilik, pol qoplamalari, materiallarni qayta ishlash, logistika, tibbiyot va agrosanoat sohalarida faoliyat yuritib, rivojlanish va ishlab chiqarishning yagona ekotizimini shakllantiradi.",
-    "leadersTitle": "Qoʻllanma",
+    "leadersTitle": "Qo‘llanma",
     "people": [
       { "name": "Abdulloev Kamol Talatovich", "role": "Bosh direktor", "text": "SAG guruhining strategik rivojlanishini boshqaradi. Uning rahbarligida guruh 6 ta sanoatni birlashtirgan va 10 dan ortiq mamlakatlarga mahsulot eksport qiluvchi 12 ta kompaniyadan iborat diversifikatsiyalangan xoldingga aylandi." },
-      { "name": "Safarov Shukur", "role": "Moliyaviy direktor", "text": "Guruhning moliyaviy barqarorligi va investitsiya strategiyasi uchun javobgardir. Barcha 12 kompaniya uchun moliyaviy jarayonlarning shaffofligini va uzoq muddatli rivojlanishni rejalashtirishni ta'minlaydi." },
+      { "name": "Safarov Shukur", "role": "Moliyaviy direktor", "text": "Guruhning moliyaviy barqarorligi va investitsiya strategiyasi uchun javobgardir. Barcha 12 kompaniya uchun moliyaviy jarayonlarning shaffofligini va uzoq muddatli rivojlanishni rejalashtirishni ta’minlaydi." },
       { "name": "Abdurasulova Parvina", "role": "HR direktori", "text": "Guruhning HR ekotizimini quradi: 10 000 dan ortiq mutaxassislarni yollash, rivojlantirish va saqlab qolish. SAG darajasi odamlardan boshlanadigan kompaniya ichida madaniyatni rivojlantiradi." },
-      { "name": "Volkov Andrey", "role": "SAG uy dizayni direktori", "text": "Guruhning eng yirik chakana biznesiga rahbarlik qiladi. Develops a network of SAG branded boutiques throughout Uzbekistan and abroad, creating a standard of customer experience in the category." },
-      { "name": "Nasrullaev Jaxongir", "role": "SAG Flooring direktori", "text": "Gilam, tupli qoplamalar va sun'iy chim ishlab chiqarishga rahbarlik qiladi. Uning rahbarligida SAG Flooring guruhning mustaqil ishlab chiqarish bo'linmasi sifatida rivojlanmoqda." },
-      { "name": "Abdullaev Aminjon", "role": "SET direktori", "text": "Guruhning toʻqimachilik fabrikasini boshqaradi. Vertikal integratsiya doirasida - paxtani qayta ishlashdan tayyor mahsulotgacha bo'lgan gazlama va to'qimachilik mahsulotlari ishlab chiqarishni ta'minlaydi." },
-      { "name": "Omonov Firdavs", "role": "Xiva gilam fabrikasi direktori", "text": "Oʻzbek gilamchiligining yuragida ishlab chiqarishga rahbarlik qiladi. Xiva an’analarini saqlaydi va rivojlantiradi, tarixi va sifati bir-biridan ajralmas mahsulotlar ishlab chiqaradi." },
-      { "name": "Mamatov San'at", "role": "UZNUTS direktori", "text": "Guruhning agrobiznes yo'nalishini boshqaradi. O‘zbekiston qishloq xo‘jaligining eksport salohiyatini hisobga olgan holda yong‘oqchilik va bog‘dorchilikni rivojlantirmoqda." }
+      { "name": "Volkov Andrey", "role": "SAG uy dizayni direktori", "text": "Guruhning eng yirik chakana biznesiga rahbarlik qiladi. O‘zbekiston bo‘ylab va xorijda SAG brendli butiklar tarmog‘ini rivojlantirib, sohada mijozlarga xizmat ko‘rsatish standartini shakllantiradi." },
+      { "name": "Nasrullaev Jaxongir", "role": "SAG Flooring direktori", "text": "Gilam, tupli qoplamalar va sun’iy chim ishlab chiqarishga rahbarlik qiladi. Uning rahbarligida SAG Flooring guruhning mustaqil ishlab chiqarish bo‘linmasi sifatida rivojlanmoqda." },
+      { "name": "Abdullaev Aminjon", "role": "SET direktori", "text": "Guruhning to‘qimachilik fabrikasini boshqaradi. Vertikal integratsiya doirasida - paxtani qayta ishlashdan tayyor mahsulotgacha bo‘lgan gazlama va to‘qimachilik mahsulotlari ishlab chiqarishni ta’minlaydi." },
+      { "name": "Omonov Firdavs", "role": "Xiva gilam fabrikasi direktori", "text": "O‘zbek gilamchiligining yuragida ishlab chiqarishga rahbarlik qiladi. Xiva an’analarini saqlaydi va rivojlantiradi, tarixi va sifati bir-biridan ajralmas mahsulotlar ishlab chiqaradi." },
+      { "name": "Mamatov San’at", "role": "UZNUTS direktori", "text": "Guruhning agrobiznes yo‘nalishini boshqaradi. O‘zbekiston qishloq xo‘jaligining eksport salohiyatini hisobga olgan holda yong‘oqchilik va bog‘dorchilikni rivojlantirmoqda." }
     ]
   },
   "policiesPage": {
@@ -229,36 +230,36 @@
     "noPdf": "PDF mavjud emas"
   },
   "directionsPage": {
-    "title": "Products and directions",
-    "text": "Paxtadan tayyor gilamgacha, plastmassani qayta ishlashdan yuk tashishgacha, SAG Group 6 ta sohada to'liq ishlab chiqarish tsiklini quradi."
+    "title": "Mahsulotlar va yo‘nalishlar",
+    "text": "Paxtadan tayyor gilamgacha, plastmassani qayta ishlashdan yuk tashishgacha, SAG Group 6 ta sohada to‘liq ishlab chiqarish tsiklini quradi."
   },
   "direction": {
-    "involved": "Yo'nalishga jalb qilingan",
+    "involved": "Yo‘nalishga jalb qilingan",
     "involvedTextile": "Jalb qilingan kompaniyalar",
     "products": "Mahsulotlar",
-    "placeholderText": "Yakuniy tarkib tasdiqlangandan so'ng, manzil tavsifi qo'shiladi. Blok Figma shablonidan foydalangan holda tizimli to'ldiruvchi sifatida saqlanadi.",
+    "placeholderText": "Yakuniy tarkib tasdiqlangandan so‘ng, manzil tavsifi qo‘shiladi. Blok Figma shablonidan foydalangan holda tizimli to‘ldiruvchi sifatida saqlanadi.",
     "placeholderProducts": [
-      { "title": "Section 1", "text": "Blok tavsifi kontent tasdiqlangandan keyin qo'shiladi." },
-      { "title": "Section 2", "text": "Bu erda mahsulot, xizmat yoki yo'nalishning qisqacha tavsifi paydo bo'ladi." },
-      { "title": "Section 3", "text": "Karta tuzilishini saqlash uchun vaqtinchalik matn." },
-      { "title": "Section 4", "text": "Tarkib va tasvir yakuniy materiallar bilan almashtiriladi." }
+      { "title": "Bo‘lim 1", "text": "Blok tavsifi kontent tasdiqlangandan keyin qo‘shiladi." },
+      { "title": "Bo‘lim 2", "text": "Bu yerda mahsulot, xizmat yoki yo‘nalishning qisqacha tavsifi paydo bo‘ladi." },
+      { "title": "Bo‘lim 3", "text": "Karta tuzilishini saqlash uchun vaqtinchalik matn." },
+      { "title": "Bo‘lim 4", "text": "Tarkib va tasvir yakuniy materiallar bilan almashtiriladi." }
     ],
     "heroAlt": {
       "flooring": "Zamin qoplamalarini ishlab chiqarish SAG Group",
-      "textile": "To'qimachilik ishlab chiqarish SAG Group",
+      "textile": "To‘qimachilik ishlab chiqarish SAG Group",
       "recycling": "Materiallarni qayta ishlash SAG guruhi",
       "logistics": "Logistika va infratuzilma SAG guruhi",
       "medicine": "Tibbiyot va texnologiya SAG Group",
       "agriculture": "Agrosanoat SAG guruhi"
     },
     "textile": {
-      "tags": ["To'qimachilik", "Dekorativ to'qimachilik"],
-      "p1": "SAG guruhining to'qimachilik yo'nalishi ikkita brendni - SET va LELITni birlashtiradi. Paxta “Maroqand Sifat”da qayta ishlanadi, ip esa “SET” tekstil fabrikasida mato va tayyor mahsulotga aylanadi. LELIT - bu o'rtachadan yuqori sifatni tanlaganlar uchun premium liniya.",
-      "p2": "Guruh ichidagi to'liq tsikl. Keraksiz vositachilarsiz - har bir bosqichda faqat sifat nazorati.",
+      "tags": ["To‘qimachilik", "Dekorativ to‘qimachilik"],
+      "p1": "SAG guruhining to‘qimachilik yo‘nalishi ikkita brendni - SET va LELITni birlashtiradi. Paxta “Maroqand Sifat”da qayta ishlanadi, ip esa “SET” tekstil fabrikasida mato va tayyor mahsulotga aylanadi. LELIT - bu o‘rtachadan yuqori sifatni tanlaganlar uchun premium liniya.",
+      "p2": "Guruh ichidagi to‘liq tsikl. Keraksiz vositachilarsiz - har bir bosqichda faqat sifat nazorati.",
       "products": [
         { "title": "Bed linen", "text": "Uy, mehmonxona va korporativ mijozlar uchun choyshablar. Birinchi teginishdan seziladigan sifat." },
-        { "title": "Uy to'qimachilik", "text": "Sochiqlar, ko'rpa-to'shaklar, yostiqlar va dekoratsiyalar - uyingizni yanada qulay qilish uchun hamma narsa." },
-        { "title": "Kiyimlar", "text": "Kundalik va korporativ kiyimlar. Ishonchli materiallar, aniq kesilgan, o'zbek ishlab chiqarishi." },
+        { "title": "Uy to‘qimachilik", "text": "Sochiqlar, ko‘rpa-to‘shaklar, yostiqlar va dekoratsiyalar - uyingizni yanada qulay qilish uchun hamma narsa." },
+        { "title": "Kiyimlar", "text": "Kundalik va korporativ kiyimlar. Ishonchli materiallar, aniq kesilgan, o‘zbek ishlab chiqarishi." },
         { "title": "Matolar", "text": "Tikuvchilik korxonalari va ishlab chiqaruvchilar uchun matolar. Keng assortiment - asosiy materiallardan ixtisoslashtirilgan materiallargacha." }
       ]
     }
@@ -269,13 +270,13 @@
   },
   "development": {
     "title": "Barqaror rivojlanish",
-    "text": "Biz innovatsiyalar, mas'uliyatli ishlab chiqarish va atrof-muhit, xodimlar va jamiyat kelajagi uchun g'amxo'rlikni uyg'unlashtirib, jahon darajasidagi mahsulotlarni yaratamiz.",
+    "text": "Biz innovatsiyalar, mas’uliyatli ishlab chiqarish va atrof-muhit, xodimlar va jamiyat kelajagi uchun g‘amxo‘rlikni uyg‘unlashtirib, jahon darajasidagi mahsulotlarni yaratamiz.",
     "leadership": {
-      "title": "Harakatdagi mas'uliyatli etakchilik",
+      "title": "Harakatdagi mas’uliyatli etakchilik",
       "text": "SAG Group strategiyasi barqaror iqtisodiy o‘sish, ekologik mas’uliyat va biznesning barcha sohalarida – to‘qimachilik sanoatidan tortib tibbiyot va agrobiznesgacha bo‘lgan ijtimoiy rivojlanishni o‘zida mujassam etgan.",
       "items": [
-        { "title": "Atrof-muhit", "text": "We reduce the impact on nature through energy-efficient technologies, the use of renewable energy sources and rational consumption of resources." },
-        { "title": "People development", "text": "Biz 10 000 dan ortiq xodimlarning kasbiy o'sishiga sarmoya kiritamiz, xavfsiz mehnat muhiti va ta'lim va rivojlanish imkoniyatlarini yaratamiz." },
+        { "title": "Atrof-muhit", "text": "Energiya tejamkor texnologiyalar, qayta tiklanuvchi energiya manbalari va resurslardan oqilona foydalanish orqali tabiatga ta’sirni kamaytiramiz." },
+        { "title": "Xodimlarni rivojlantirish", "text": "Biz 10 000 dan ortiq xodimlarning kasbiy o‘sishiga sarmoya kiritamiz, xavfsiz mehnat muhiti va ta’lim va rivojlanish imkoniyatlarini yaratamiz." },
         { "title": "Samarali boshqaruv", "text": "Biz raqamli texnologiyalarni ishlab chiqamiz, jarayonlarni avtomatlashtiramiz va boshqaruvning shaffofligi va biznesning barqaror rivojlanishini ta’minlagan zamonaviy yechimlarni joriy qilamiz." }
       ]
     },
@@ -284,7 +285,7 @@
       "items": [
         { "title": "Doiraviy iqtisodiyot", "text": "Biz PET plastmassani qayta ishlaymiz va uni yuqori sifatli polyester tolaga aylantiramiz, chiqindilarni kamaytiramiz va xom ashyoni ishlab chiqarish tsikliga qaytaramiz." },
         { "title": "Qayta tiklanadigan energiya", "text": "Biz ishlab chiqarish maydonchalarini asta-sekin quyosh energiyasiga aylantirmoqdamiz, CO₂ chiqindilarini kamaytirmoqdamiz va korxonalarning energiya samaradorligini oshirmoqdamiz." },
-        { "title": "Resurslardan oqilona foydalanish", "text": "Zamonaviy sug'orish tizimlari, suvdan samarali foydalanish va ko'kalamzorlashtirish dasturlari ekologik stressni kamaytirishga va qishloq xo'jaligini yanada barqaror qilishga yordam beradi." }
+        { "title": "Resurslardan oqilona foydalanish", "text": "Zamonaviy sug‘orish tizimlari, suvdan samarali foydalanish va ko‘kalamzorlashtirish dasturlari ekologik stressni kamaytirishga va qishloq xo‘jaligini yanada barqaror qilishga yordam beradi." }
       ]
     },
     "people": {
@@ -294,7 +295,7 @@
     },
     "safety": {
       "title": "Birinchi navbatda xavfsizlik",
-      "text": "We comply with international labor safety standards, invest in employee health and constantly improve our industrial safety culture."
+      "text": "Mehnat xavfsizligining xalqaro standartlariga rioya qilamiz, xodimlar salomatligiga sarmoya kiritamiz va ishlab chiqarish xavfsizligi madaniyatini doimiy takomillashtiramiz."
     },
     "regions": {
       "title": "Rivojlanish regions",
@@ -303,37 +304,37 @@
   },
   "career": {
     "title": "SAG guruhidagi martaba",
-    "text": "SAG Group jamoasiga qoʻshiling va mintaqadagi eng yirik sanoat ekotizimlaridan biri bilan rivojlaning.",
+    "text": "SAG Group jamoasiga qo‘shiling va mintaqadagi eng yirik sanoat ekotizimlaridan biri bilan rivojlaning.",
     "valuesTitle": "Qadriyatlarimiz",
     "values": [
-      { "title": "Jamoa ruhi", "text": "Biz jamoaviy ish, o'zaro ishonch va qo'llab-quvvatlash orqali yaxshi natijalarga erishamiz. Hamkasblarga hurmat va umumiy maqsad birgalikda rivojlanishimizga yordam beradi." },
-      { "title": "Mas'uliyat", "text": "Biz ishning har bir bosqichiga mas'uliyat bilan yondashamiz, barcha jarayonlarda yuqori sifat, xavfsizlik va professional etika standartlariga rioya qilamiz." },
+      { "title": "Jamoa ruhi", "text": "Biz jamoaviy ish, o‘zaro ishonch va qo‘llab-quvvatlash orqali yaxshi natijalarga erishamiz. Hamkasblarga hurmat va umumiy maqsad birgalikda rivojlanishimizga yordam beradi." },
+      { "title": "Mas’uliyat", "text": "Biz ishning har bir bosqichiga mas’uliyat bilan yondashamiz, barcha jarayonlarda yuqori sifat, xavfsizlik va professional etika standartlariga rioya qilamiz." },
       { "title": "Innovatsiya", "text": "Biz zamonaviy texnologiyalarni joriy qilamiz, ishlab chiqarish jarayonlarini takomillashtiramiz va biznesni barqaror rivojlantirish uchun doimiy ravishda yangi yechimlarni qidiramiz." },
-      { "title": "Ishtirok etish", "text": "Biz xodimlarning kasbiy o'sishi, o'qitilishi va rivojlanishi, kuchli korporativ madaniyat va hamfikrlar jamoasini yaratish uchun imkoniyatlar yaratamiz." }
+      { "title": "Ishtirok etish", "text": "Biz xodimlarning kasbiy o‘sishi, o‘qitilishi va rivojlanishi, kuchli korporativ madaniyat va hamfikrlar jamoasini yaratish uchun imkoniyatlar yaratamiz." }
     ],
     "whyTitle": "Why us?",
-    "whyText": "SAG Group iqtisodiy o'sishni atrof-muhit va odamlarga bo'lgan g'amxo'rlik bilan birlashtiradi - to'qimachilikdan agrobiznes va tibbiyotgacha.",
+    "whyText": "SAG Group iqtisodiy o‘sishni atrof-muhit va odamlarga bo‘lgan g‘amxo‘rlik bilan birlashtiradi - to‘qimachilikdan agrobiznes va tibbiyotgacha.",
     "benefits": [
       { "title": "Trening", "sub": "va kasbiy rivojlanish" },
-      { "title": "Dasturlar", "sub": "employee development" },
+      { "title": "Dasturlar", "sub": "xodimlarni rivojlantirish" },
       { "title": "Zamonaviy", "sub": "va qulay ish sharoitlari" },
       { "title": "Korporativ", "sub": "oziq-ovqat" },
       { "title": "Bepul transport", "sub": "xodimlar uchun" },
       { "title": "Korporativ tadbirlar", "sub": "va jamoa qurish" }
     ],
-    "vacanciesTitle": "Ochiq bo'sh ish o'rinlari",
-    "vacanciesText": "Biz doimo o'sib boramiz va iqtidorli mutaxassislarni qidiramiz.",
-    "vacanciesText2": "Quyida joriy lavozimlar roʻyxati bilan tanishing. Qo'shimcha ma'lumot olish va SAG Group bilan martaba sari birinchi qadamni qo'yish uchun mos bo'sh ish o'rnini tanlang",
+    "vacanciesTitle": "Ochiq bo‘sh ish o‘rinlari",
+    "vacanciesText": "Biz doimo o‘sib boramiz va iqtidorli mutaxassislarni qidiramiz.",
+    "vacanciesText2": "Quyida joriy lavozimlar ro‘yxati bilan tanishing. Qo‘shimcha ma’lumot olish va SAG Group bilan martaba sari birinchi qadamni qo‘yish uchun mos bo‘sh ish o‘rnini tanlang",
     "vacancies": [
       { "title": "Jarayon muhandisi", "city": "Toshkent", "text": "Ishlab chiqarish jarayonlarini optimallashtirish va texnologik yechimlarni amalga oshirish." },
-      { "title": "Logistika menejeri", "city": "Toshkent", "text": "Ta'minot, ombor infratuzilmasi va transport operatsiyalarini muvofiqlashtirish." },
-      { "title": "Avtomatlashtirish bo'yicha mutaxassis", "city": "Toshkent", "text": "Ishlab chiqarish va biznes jarayonlarini avtomatlashtirish bo'yicha yechimlarni ishlab chiqish va joriy etish." }
+      { "title": "Logistika menejeri", "city": "Toshkent", "text": "Ta’minot, ombor infratuzilmasi va transport operatsiyalarini muvofiqlashtirish." },
+      { "title": "Avtomatlashtirish bo‘yicha mutaxassis", "city": "Toshkent", "text": "Ishlab chiqarish va biznes jarayonlarini avtomatlashtirish bo‘yicha yechimlarni ishlab chiqish va joriy etish." }
     ],
     "vacancyDetails": "Vakansiya tavsifi",
     "close": "Yopish",
     "formTitle": "Tegishli vakansiya topmadingizmi?",
-    "formText": "Agar siz ochiq bo'sh ish o'rinlari orasidan o'zingizga mos ish topmagan bo'lsangiz, bizga rezyumeingizni yuboring. Biz uni maʼlumotlar bazamizga saqlaymiz va mos boʻsh ish oʻrinlari paydo boʻlganda siz bilan bogʻlanamiz.",
-    "formHeading": "Shaklni to'ldiring",
+    "formText": "Agar siz ochiq bo‘sh ish o‘rinlari orasidan o‘zingizga mos ish topmagan bo‘lsangiz, bizga rezyumeingizni yuboring. Biz uni ma’lumotlar bazamizga saqlaymiz va mos bo‘sh ish o‘rinlari paydo bo‘lganda siz bilan bog‘lanamiz.",
+    "formHeading": "Shaklni to‘ldiring",
     "fieldName": "Sizning ismingiz",
     "fieldPhone": "Telefon",
     "fieldEmail": "Email",
@@ -342,7 +343,7 @@
     "consent": "Резюме в формате PDF, до 5 МБ. Отправляя заявку, вы соглашаетесь на обработку указанных данных для подбора вакансии."
   },
   "contacts": {
-    "mapAlt": "O'zbekistondagi ofislar xaritasi",
+    "mapAlt": "O‘zbekistondagi ofislar xaritasi",
     "selectedLabel": "Xaritada tanlangan manzil:",
     "cities": [
       {
@@ -360,8 +361,8 @@
       { "name": "Buxoro", "offices": [] },
       { "name": "Namangan", "offices": [] },
       { "name": "Andijon", "offices": [] },
-      { "name": "Qo'qon", "offices": [] },
-      { "name": "Farg'ona", "offices": [] }
+      { "name": "Qo‘qon", "offices": [] },
+      { "name": "Farg‘ona", "offices": [] }
     ]
   },
   "newsPage": {
@@ -370,25 +371,25 @@
   "sag25": {
     "heroAlt": "25 yilligi munosabati bilan SAG guruhining yubiley tarkibi",
     "title": "25 yoshda Etakchilik",
-    "text": "25 yil davomida SAG Group mahalliy ishlab chiqaruvchidan xalqaro sanoat guruhiga aylandi. Bizning rivojlanish tariximiz innovatsiyalar, kuchli jamoa va jamiyat va kelajak avlodlar oldidagi mas'uliyatga asoslangan.",
+    "text": "25 yil davomida SAG Group mahalliy ishlab chiqaruvchidan xalqaro sanoat guruhiga aylandi. Bizning rivojlanish tariximiz innovatsiyalar, kuchli jamoa va jamiyat va kelajak avlodlar oldidagi mas’uliyatga asoslangan.",
     "pillars": [
-      { "title": "Inson asosiy qadriyatdir", "text": "Har kuni 10 000 dan ortiq xodimlar SAG guruhini rivojlantiradilar. Ularning professionalligi, mas'uliyati va ishtiroki kompaniya muvaffaqiyatining asosidir." },
+      { "title": "Inson asosiy qadriyatdir", "text": "Har kuni 10 000 dan ortiq xodimlar SAG guruhini rivojlantiradilar. Ularning professionalligi, mas’uliyati va ishtiroki kompaniya muvaffaqiyatining asosidir." },
       { "title": "Jahon tan olinishi", "text": "Biz eksport geografiyamizni kengaytirib, xalqaro bozordagi o‘rnimizni mustahkamlab, jahondagi yetakchi gilam ishlab chiqaruvchilardan biriga aylanmoqdamiz." },
-      { "title": "Zamonaviy ishlab chiqarish", "text": "Umumiy maydoni 1 million m² dan ortiq boʻlgan yettita yuqori texnologiyali ishlab chiqarish maydonchasi ishlab chiqarishning har bir bosqichida barqaror sifat va samaradorlikni taʼminlaydi." },
-      { "title": "Salomatlik va g'amxo'rlik", "text": "Binur Med orqali biz tibbiyot va ijtimoiy dasturlarni rivojlantirishga, jumladan, 5000 dan ortiq miya falajiga chalingan bolalarni bepul reabilitatsiya qilishga sarmoya kiritamiz." },
-      { "title": "Qishloq xo'jaligini rivojlantirish", "text": "Biz qishloq xo‘jaligi ishlab chiqarishining to‘liq tsiklini rivojlantirmoqdamiz - paxta yetishtirishdan tortib, 6 ming gektardan ortiq maydonga ega eng yirik yong‘oqzorlarni boshqarishgacha." },
-      { "title": "Ekologik javobgarlik", "text": "Biz PET plastmassani qayta ishlashga, quyosh energiyasi va zamonaviy sug'orish tizimlarini rivojlantirishga, atrof-muhitga ta'sirini kamaytirishga sarmoya kiritamiz." }
+      { "title": "Zamonaviy ishlab chiqarish", "text": "Umumiy maydoni 1 million m² dan ortiq bo‘lgan yettita yuqori texnologiyali ishlab chiqarish maydonchasi ishlab chiqarishning har bir bosqichida barqaror sifat va samaradorlikni ta’minlaydi." },
+      { "title": "Salomatlik va g‘amxo‘rlik", "text": "Binur Med orqali biz tibbiyot va ijtimoiy dasturlarni rivojlantirishga, jumladan, 5000 dan ortiq miya falajiga chalingan bolalarni bepul reabilitatsiya qilishga sarmoya kiritamiz." },
+      { "title": "Qishloq xo‘jaligini rivojlantirish", "text": "Biz qishloq xo‘jaligi ishlab chiqarishining to‘liq tsiklini rivojlantirmoqdamiz - paxta yetishtirishdan tortib, 6 ming gektardan ortiq maydonga ega eng yirik yong‘oqzorlarni boshqarishgacha." },
+      { "title": "Ekologik javobgarlik", "text": "Biz PET plastmassani qayta ishlashga, quyosh energiyasi va zamonaviy sug‘orish tizimlarini rivojlantirishga, atrof-muhitga ta’sirini kamaytirishga sarmoya kiritamiz." }
     ],
     "achievementsTitle": "25 yoshda yutuqlar",
     "achievementsText": "SAG Group rivojlanishining har bir bosqichi minglab odamlarning hamkorligi, dadil qarorlar va doimiy rivojlanish istagi natijasidir. Bu lahzalar tariximizning bir qismi bo‘lib, kelajakdagi yutuqlarga zamin yaratdi.",
     "gallery": [
       "Kompaniya tarixining boshida SAG Group ishlab chiqarish",
       "SAG Group ishlab chiqarishni kengaytirish",
-      "SAG Group ishlab chiqarishida to'qimachilik iplari",
-      "To'qimachilik mahsulotlari SAG Group",
+      "SAG Group ishlab chiqarishida to‘qimachilik iplari",
+      "To‘qimachilik mahsulotlari SAG Group",
       "SAG Group gilam mahsulotlari bilan ishlash",
       "SAG Group ishlab chiqarish jarayonlarini raqamlashtirish",
-      "To'qimachilik uskunalari SAG Group",
+      "To‘qimachilik uskunalari SAG Group",
       "SAG Group avtomatlashtirilgan liniyalari",
       "SAG Group ishlab chiqarish majmuasi",
       "SAG Group ishlab chiqarish ustaxonasi",
@@ -406,7 +407,7 @@
       "SAG Group sanoat maydonchasi xodimi"
     ],
     "historyTitle": "Tarix harakatda",
-    "historyText": "SAG Groupning 25 yilligi tariximizning bir qismiga aylangan barchaga o'z minnatdorchiligimizni bildirish uchun imkoniyatdir. Bu umumiy sa'y-harakatlar, ishonch va rivojlanish istagi bilan yaratilgan yo'l.",
-    "videoSoon": "Video materiallar keyinroq qo'shiladi."
+    "historyText": "SAG Groupning 25 yilligi tariximizning bir qismiga aylangan barchaga o‘z minnatdorchiligimizni bildirish uchun imkoniyatdir. Bu umumiy sa’y-harakatlar, ishonch va rivojlanish istagi bilan yaratilgan yo‘l.",
+    "videoSoon": "Video materiallar keyinroq qo‘shiladi."
   }
 }

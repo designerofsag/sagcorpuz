@@ -1,0 +1,128 @@
+---
+/**
+ * First-visit loader: a centred 1–100% counter over the live page, which sits
+ * behind a heavy blur that thins out as the count rises. Shown once per browser
+ * session (the <head> script adds `is-loading` to <html>); motion.ts waits on
+ * `window.__sagLoader` before it plays the first-screen intro.
+ */
+interface Props { label: string; dark?: boolean; }
+const { label, dark = false } = Astro.props;
+---
+<div class:list={['ldr', { 'ldr--dark': dark }]} aria-hidden="true" data-ldr>
+  <div class="ldr__in">
+    <div class="ldr__num"><span data-ldr-num>1</span><span class="ldr__pc">%</span></div>
+    <div class="ldr__bar"><span data-ldr-bar></span></div>
+    <p class="ldr__label">{label}</p>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var html = document.documentElement;
+    var el = document.querySelector('[data-ldr]');
+    var resolve;
+    window.__sagLoader = new Promise(function (r) { resolve = r; });
+    if (!el || !html.classList.contains('is-loading')) {
+      if (el) el.remove();
+      html.classList.remove('is-loading');
+      resolve();
+      return;
+    }
+    var num = el.querySelector('[data-ldr-num]');
+    var bar = el.querySelector('[data-ldr-bar]');
+    var MIN = 3000; // the count never runs faster than this
+    var MAX = 8000; // and never waits longer than this for the page
+    var BLUR = 34;
+    var t0 = performance.now();
+    var loaded = document.readyState === 'complete';
+    var shown = 1;
+    if (!loaded) window.addEventListener('load', function () { loaded = true; }, { once: true });
+
+    var ease = function (x) { return -(Math.cos(Math.PI * x) - 1) / 2; };
+
+    function frame(now) {
+      var t = now - t0;
+      var cap = loaded || t > MAX ? 100 : 90; // hold near the end until the page has loaded
+      var goal = Math.max(1, Math.min(100 * ease(Math.min(t / MIN, 1)), cap));
+      shown += (goal - shown) * 0.14;
+      if (goal === 100 && shown > 99.5) shown = 100;
+      var p = shown / 100;
+      num.textContent = String(Math.max(1, Math.round(shown)));
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      el.style.setProperty('--b', (BLUR * Math.pow(1 - p, 1.35)).toFixed(2) + 'px');
+      el.style.setProperty('--a', (1 - p).toFixed(3));
+      if (shown < 100) requestAnimationFrame(frame);
+      else finish();
+    }
+
+    function finish() {
+      try { sessionStorage.setItem('sag-loaded', '1'); } catch (e) {}
+      el.classList.add('is-out');
+      setTimeout(resolve, 260); // the site starts opening as the counter leaves
+      setTimeout(function () {
+        html.classList.remove('is-loading');
+        el.remove();
+      }, 900);
+    }
+
+    requestAnimationFrame(frame);
+  })();
+</script>
+<style is:global>
+  .ldr { display: none; }
+  html.is-loading { overflow: hidden; }
+  html.is-loading .ldr {
+    --b: 34px;
+    --a: 1;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    background: rgb(255 255 255 / calc(0.6 * var(--a)));
+    -webkit-backdrop-filter: blur(var(--b)) saturate(calc(1 + 0.25 * var(--a)));
+    backdrop-filter: blur(var(--b)) saturate(calc(1 + 0.25 * var(--a)));
+    pointer-events: all;
+  }
+  html.is-loading .ldr--dark { color: #fff; background: rgb(4 12 36 / calc(0.5 * var(--a))); }
+
+  .ldr__in {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), filter 0.6s var(--ease);
+  }
+  .ldr.is-out .ldr__in { opacity: 0; transform: translateY(-28px); filter: blur(6px); }
+
+  .ldr__num {
+    display: flex;
+    align-items: flex-start;
+    font-size: clamp(96px, 13vw, 200px);
+    font-weight: 200;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ldr__pc { font-size: 0.24em; font-weight: 300; letter-spacing: 0; margin: 0.32em 0 0 0.12em; opacity: 0.8; }
+
+  .ldr__bar {
+    position: relative;
+    width: clamp(150px, 16vw, 240px);
+    height: 1px;
+    margin-top: clamp(18px, 2vw, 26px);
+    background: color-mix(in srgb, currentColor 22%, transparent);
+    overflow: hidden;
+  }
+  .ldr__bar span { position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left center; }
+
+  .ldr__label {
+    margin-top: 18px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    text-align: center;
+    padding-inline: 24px;
+  }
+</style>

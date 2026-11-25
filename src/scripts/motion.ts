@@ -16,6 +16,10 @@ const GROUPS = '.grid, .gal, .stats, .others, .dv-pol, .pol, .ct__list, .ctas__g
 /** Things that animate as a whole inside a group: skip them in the other passes. */
 const inGroup = (el: Element) => !!el.parentElement?.closest(GROUPS);
 
+/** The first-visit loader (Loader.astro) resolves this when the page should open. */
+const withLoader = root.classList.contains('is-loading');
+const loaderDone: Promise<void> = (window as unknown as { __sagLoader?: Promise<void> }).__sagLoader ?? Promise.resolve();
+
 function release() {
   root.classList.remove('js-motion');
   root.classList.add('motion-ready');
@@ -34,6 +38,10 @@ async function init() {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
+  if (withLoader) {
+    lenis.stop();
+    loaderDone.then(() => lenis.start());
+  }
 
   // Same-page anchors glide instead of jumping.
   document.addEventListener('click', (e) => {
@@ -118,13 +126,17 @@ function homeHero() {
   inner.appendChild(img);
 
   gsap.set(hero, { autoAlpha: 1 });
-  const tl = gsap.timeline({ defaults: { ease: EASE } });
-  tl.fromTo(inner, { clipPath: 'inset(16% 12% 16% 12% round 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.9, ease: 'expo.inOut' })
-    .fromTo(img, { scale: 1.4 }, { scale: 1, duration: 2.6 }, 0)
-    .from(split.words, { yPercent: 115, duration: 1.4, stagger: 0.08 }, 1.05)
-    .from('[data-hero-eyebrow]', { y: 24, autoAlpha: 0, duration: 1.1 }, 1.15)
-    .from($$('[data-hero-actions] > *', hero), { y: 28, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 1.4);
-  if (cue) tl.from(cue, { autoAlpha: 0, y: -10, duration: 1 }, 1.8);
+  // Paused until the loader lets go. Behind the loader the picture is already full-bleed
+  // (blurred), so it only settles from a zoom; without the loader it opens from a framed card.
+  const tl = gsap.timeline({ defaults: { ease: EASE }, paused: true });
+  const t0 = withLoader ? 0.15 : 1.05;
+  if (!withLoader) tl.fromTo(inner, { clipPath: 'inset(16% 12% 16% 12% round 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.9, ease: 'expo.inOut' }, 0);
+  tl.fromTo(img, { scale: withLoader ? 1.22 : 1.4 }, { scale: 1, duration: withLoader ? 2.2 : 2.6 }, 0)
+    .from(split.words, { yPercent: 115, duration: 1.4, stagger: 0.08 }, t0)
+    .from('[data-hero-eyebrow]', { y: 24, autoAlpha: 0, duration: 1.1 }, t0 + 0.1)
+    .from($$('[data-hero-actions] > *', hero), { y: 28, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, t0 + 0.35);
+  if (cue) tl.from(cue, { autoAlpha: 0, y: -10, duration: 1 }, t0 + 0.75);
+  loaderDone.then(() => tl.play());
 
   const mm = gsap.matchMedia();
   mm.add('(min-width: 768px)', () => {
@@ -159,7 +171,8 @@ function pageIntro() {
   if (!first || first.hasAttribute('data-hero')) return;
   gsap.set(first, { autoAlpha: 1 });
   const h1 = $('.h1', first);
-  const tl = gsap.timeline({ defaults: { ease: EASE }, delay: 0.1 });
+  const tl = gsap.timeline({ defaults: { ease: EASE }, delay: 0.1, paused: true });
+  loaderDone.then(() => tl.play());
   const crumbs = $('.phero__crumbs', first);
   if (crumbs) tl.from(crumbs, { y: 16, autoAlpha: 0, duration: 0.9 }, 0);
   if (h1) {
