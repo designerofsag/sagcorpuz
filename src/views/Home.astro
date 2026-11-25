@@ -14,7 +14,10 @@ const susIcons = ['/images/home/development-eco.svg', '/images/home/development-
 <section class="hero" data-hero>
   <div class="hero__stage" data-hero-stage>
     <div class="hero__frame" data-hero-frame>
-      <img class="hero__img" src={img(575)} alt={h.heroAlt} fetchpriority="high" data-hero-img />
+      <video class="hero__img" poster="/media/video/hero-poster.webp" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label={h.heroAlt} data-hero-img>
+        <source src="/media/video/hero-720.mp4" type="video/mp4" media="(max-width: 1023px)" />
+        <source src="/media/video/hero-1080.mp4" type="video/mp4" />
+      </video>
       <div class="hero__shade"></div>
     </div>
     <div class="wrap hero__in" data-hero-content>
@@ -108,7 +111,7 @@ const susIcons = ['/images/home/development-eco.svg', '/images/home/development-
   .hero { position: relative; height: 100svh; min-height: 640px; color: #fff; }
   .hero__stage { position: relative; height: 100%; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
   .hero__frame { position: absolute; inset: 0; z-index: -1; overflow: hidden; will-change: clip-path; }
-  .hero__img { position: absolute; inset: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; object-position: 50% 40%; will-change: transform; }
+  .hero__img { position: absolute; inset: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; object-position: 50% 50%; will-change: transform; }
   .hero__shade { position: absolute; inset: 0; background:
       radial-gradient(120% 80% at 20% 100%, rgba(4,12,36,0.85) 0%, rgba(4,12,36,0.35) 45%, rgba(4,12,36,0) 70%),
       linear-gradient(180deg, rgba(4,12,36,0.45) 0%, rgba(4,12,36,0) 22%); }
