@@ -115,11 +115,6 @@
         "value": "30",
         "label": "yillik ishlab chiqarish quvvati"
       },
-      "fields": {
-        "value": "4 200",
-        "label": "ta futbol maydoni hajmida gilam har yili",
-        "prefix": "≈"
-      },
       "products": [
         "To‘qilgan gilamlar",
         "Kovrolin",
@@ -131,9 +126,7 @@
         {
           "value": "81",
           "unit": "",
-          "label": "dastgoh hozir, 2030-yilga kelib 105 ta",
-          "now": 81,
-          "plan": 105
+          "label": "dastgoh hozir, 2030-yilga kelib 105 ta"
         },
         {
           "value": "500",

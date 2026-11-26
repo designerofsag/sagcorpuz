@@ -5,266 +5,85 @@ const { lang } = Astro.props;
 const p = getDict(lang).home.production;
 // Whole numbers count up on scroll; years and decimals stay as they are.
 const counts = (v: string) => /^\d+\+?$/.test(v) && !/^(19|20)\d\d$/.test(v);
-// Back to front, so the nearest carpet is painted last.
-const fleet = [['suzani-medallion', 'back'], ['ikat', 'mid'], ['suzani-sun', 'front']];
-// Each carpet is cut into strips across its length. Every strip shows its own slice of the same image at full
-// scale, so a wave only moves strips in depth: the cloth ripples, the pattern is never squeezed or stretched.
-const STRIPS = 16;
-const strips = Array.from({ length: STRIPS }, (_, i) => i);
 ---
-<section class="section section--blue prod" data-prod>
-  <!-- Woven ikat edges drift in opposite directions, like a carpet border that never stops. -->
-  <div class="prod__band prod__band--top" aria-hidden="true"><span></span></div>
-  <div class="prod__band prod__band--bottom" aria-hidden="true"><span></span></div>
-
-  <div class="wrap prod__head">
-    <div class="prod__intro">
-      <span class="eyebrow">{p.eyebrow}</span>
-      <h2 class="prod__title">
-        <span class="prod__top">{p.top}</span>
-        <span class="prod__tl">{p.title}</span>
-      </h2>
-      <p class="lead prod__lead">{p.text}</p>
-    </div>
-    <!-- Three national carpets (the "3" of Top 3) glide in and fly like magic carpets: lying flat in the air,
-         bobbing and banking, a slow wave running along the cloth, fringe at both ends. -->
-    <div class="prod__sky" aria-hidden="true" data-prod-in style={`--n:${STRIPS}`}>
-      {fleet.map(([n, pos]) => (
-        <div class={`prod__flyer prod__flyer--${pos}`}>
-          <div class="prod__bob">
-            <div class="prod__rug" style={`--img:url(/images/carpets/${n}.webp)`}>
-              <span class="prod__rshadow"></span>
-              {strips.map((i) => (
-                <span class="prod__strip" style={`--i:${i}`}>
-                  {i === 0 && <span class="prod__fringe prod__fringe--top"></span>}
-                  {i === STRIPS - 1 && <span class="prod__fringe prod__fringe--bottom"></span>}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-
-  <div class="prod__marquee" aria-hidden="true">
-    <div class="prod__track">
-      {[0, 1].map(() => p.products.map((x) => (
-        <span class="prod__item">{x}<svg class="prod__star" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" /></svg></span>
-      )))}
-    </div>
-  </div>
-  <ul class="sr-only">{p.products.map((x) => <li>{x}</li>)}</ul>
-
-  <div class="wrap prod__body" data-prod-in>
-    <div class="prod__cap">
-      <div class="prod__sum">
-        <span class="prod__big" data-count>{p.capacity.value}</span>
-        <span class="prod__unit">{p.unit}</span>
+<!-- Set on the SAG brand guide 2024: Samarkand Blue ground, Sand Beige accents, TT Fors, everything left-aligned. -->
+<section class="section section--blue prod">
+  <div class="wrap">
+    <header class="prod__head">
+      <div>
+        <span class="eyebrow">{p.eyebrow}</span>
+        <h2 class="prod__title">
+          <span class="prod__top">{p.top}</span>
+          <span class="prod__tl">{p.title}</span>
+        </h2>
       </div>
-      <p class="prod__label">{p.capacity.label}</p>
-      <p class="prod__fields">
-        <svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="46" height="30" rx="2" /><path d="M24 1v30" /><circle cx="24" cy="16" r="6" /><path d="M1 9h6v14H1M47 9h-6v14h6" /></svg>
-        <span><b>{p.fields.prefix} <span data-count>{p.fields.value}</span></b> {p.fields.label}</span>
-      </p>
-    </div>
-    <dl class="prod__stats">
-      {p.stats.map((s) => (
-        <div class="prod__stat">
-          <dt>
-            <span data-count={counts(s.value) ? '' : undefined}>{s.value}</span>
-            {s.unit && <small>{s.unit}</small>}
-          </dt>
-          <dd>{s.label}</dd>
-          {'plan' in s && s.plan && (
-            <div class="prod__meter" aria-hidden="true" style={`--now:${(s.now / s.plan).toFixed(3)}`}>
-              <span class="prod__meter-fill"></span>
-              <span class="prod__meter-end">2030 · {s.plan}</span>
-            </div>
-          )}
+      <p class="lead prod__lead">{p.text}</p>
+    </header>
+
+    <div class="prod__body">
+      <div class="prod__cap">
+        <div class="prod__sum">
+          <span class="prod__big" data-count>{p.capacity.value}</span>
+          <span class="prod__unit">{p.unit}</span>
         </div>
-      ))}
-    </dl>
+        <p class="prod__label">{p.capacity.label}</p>
+        <ul class="prod__products">{p.products.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <dl class="prod__stats">
+        {p.stats.map((s) => (
+          <div class="prod__stat">
+            <dt>
+              <span data-count={counts(s.value) ? '' : undefined}>{s.value}</span>
+              {s.unit && <small>{s.unit}</small>}
+            </dt>
+            <dd>{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   </div>
 </section>
 
-<script>
-  // Fan and meter play once when they come into view; without JS or with reduced motion they simply rest open.
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll<HTMLElement>('[data-prod-in]').forEach((el) => {
-    if (reduce) return;
-    el.classList.add('is-armed');
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      el.classList.add('is-in', 'is-opening');
-      setTimeout(() => el.classList.remove('is-opening'), 2400);
-    }, { threshold: 0.35 });
-    io.observe(el);
-  });
-
-  // Scroll progress of the section (-1 entering … 1 leaving) drives the carpets' parallax drift.
-  const sec = document.querySelector<HTMLElement>('[data-prod]');
-  if (sec && !reduce) {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = sec.getBoundingClientRect();
-      const p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2);
-      sec.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(3));
-    };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-    update();
-  }
-</script>
-
 <style>
-  .prod { overflow: hidden; }
-  .prod .eyebrow { color: rgba(255, 255, 255, 0.9); }
+  /* guide palette only: no coral accents inside this section */
+  .prod .eyebrow { color: var(--sand); }
+  .prod .eyebrow::before { background: var(--sand); }
 
-  /* ---- head: Top 3 + fan of carpets ---- */
-  .prod__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
-  .prod__intro { display: grid; gap: 24px; }
-  .prod__title { display: grid; gap: 16px; }
+  .prod__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
+  .prod__title { display: grid; gap: clamp(12px, 1.4vw, 20px); margin-top: 24px; }
   .prod__top {
-    font-size: clamp(104px, 15vw, 232px); font-weight: 700; line-height: 0.8; letter-spacing: -0.055em;
-    color: var(--sand); white-space: nowrap;
+    font-family: var(--font-display); font-size: clamp(104px, 15vw, 232px); font-weight: 700; line-height: 0.8;
+    letter-spacing: -0.04em; color: var(--sand); white-space: nowrap;
   }
-  .prod__tl { max-width: 13em; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.05; letter-spacing: -0.03em; }
-  .prod__lead { max-width: 600px; color: rgba(255, 255, 255, 0.82); }
+  /* guide: headline in TT Fors Medium, line height 110% */
+  .prod__tl { max-width: 13em; font-size: clamp(28px, 3.2vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+  .prod__lead { max-width: 520px; color: rgba(255, 255, 255, 0.85); }
 
-  /* ---- flying carpets ----
-     flyer: where the carpet is and its scroll drift · bob: the glide (rise, sway, bank) ·
-     rug: lies the carpet flat in the air, long side across · strip: the cloth wave */
-  .prod__sky {
-    --w: clamp(118px, 12.5vw, 184px); /* carpet's short side; the long side follows the image ratio */
-    --h: calc(var(--w) * 1137 / 520);
-    position: relative; height: clamp(420px, 44vw, 640px); perspective: 1100px; perspective-origin: 50% 15%;
-  }
-  .prod__flyer {
-    position: absolute; left: var(--fx); top: var(--fy); width: var(--w); aspect-ratio: 520 / 1137;
-    transform-style: preserve-3d;
-    /* --p is the section's scroll progress (-1…1, set below); nearer carpets drift further */
-    transform: translate(-50%, -50%) translate3d(0, calc(var(--p, 0) * var(--depth)), 0) scale(var(--s));
-    transition: transform 0.5s var(--ease), opacity 0.8s ease;
-  }
-  .prod__bob { width: 100%; height: 100%; transform-style: preserve-3d; animation: prod-glide var(--fd) ease-in-out var(--fdelay) infinite; }
-  .prod__rug { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(54deg) rotateZ(-90deg); }
-  /* the image keeps its exact size in every strip; strips overlap by 1px so no seam shows while they move */
-  .prod__strip {
-    position: relative; display: block; height: calc(var(--h) / var(--n) + 1px); margin-bottom: -1px; transform-style: preserve-3d;
-    background: var(--img) no-repeat 0 calc(var(--i) * var(--h) / var(--n) * -1) / var(--w) var(--h);
-    animation: prod-wave 2.8s linear calc(var(--i) * -0.15s) infinite;
-  }
-  .prod__rshadow + .prod__strip { border-radius: 3px 3px 0 0; }
-  .prod__strip:last-child { border-radius: 0 0 3px 3px; }
-  /* shadow cast on the air below the carpet */
-  .prod__rshadow {
-    position: absolute; inset: 6% 10%; border-radius: 10px; background: rgba(2, 10, 40, 0.5);
-    filter: blur(18px); transform: translateZ(-110px);
-  }
-  /* fringe: the outer span flutters on its knot line, the drawing sits in ::before */
-  .prod__fringe {
-    --fh: calc(var(--w) * 0.17);
-    position: absolute; left: 0; right: 0; height: var(--fh); transform-style: preserve-3d;
-    animation: prod-flutter 1.9s ease-in-out calc(var(--i) * -0.15s) infinite alternate;
-  }
-  .prod__fringe::before { content: ''; position: absolute; inset: 0; background: url('/images/carpets/fringe.webp') repeat-x 50% 100% / auto 100%; }
-  .prod__fringe--top { bottom: 100%; transform-origin: 50% 100%; }
-  .prod__fringe--bottom { top: 100%; transform-origin: 50% 0; }
-  .prod__fringe--bottom::before { transform: scaleY(-1); }
-  .prod__fringe--bottom { animation-name: prod-flutter-b; }
-
-  @keyframes prod-glide {
-    0%, 100% { transform: translate3d(0, 0, 0) rotateZ(var(--bank)) rotateY(-4deg); }
-    50% { transform: translate3d(var(--dx), -20px, 0) rotateZ(calc(var(--bank) * -1)) rotateY(4deg); }
-  }
-  /* a travelling sine: height and slope a quarter turn apart, so neighbouring strips meet edge to edge */
-  @keyframes prod-wave {
-    0%, 100% { transform: translateZ(-7px) rotateX(0deg); }
-    25% { transform: translateZ(0) rotateX(6deg); }
-    50% { transform: translateZ(7px) rotateX(0deg); }
-    75% { transform: translateZ(0) rotateX(-6deg); }
-  }
-  @keyframes prod-flutter { from { transform: rotateX(-8deg); } to { transform: rotateX(-34deg); } }
-  @keyframes prod-flutter-b { from { transform: rotateX(8deg); } to { transform: rotateX(34deg); } }
-
-  .prod__flyer--back { --fx: 34%; --fy: 20%; --s: 0.72; --depth: -24px; --fd: 6.6s; --fdelay: -2s; --dx: 14px; --bank: 2deg; --d: 0.25s; }
-  .prod__flyer--mid { --fx: 70%; --fy: 46%; --s: 0.84; --depth: -40px; --fd: 7.4s; --fdelay: -4.5s; --dx: -12px; --bank: -2.5deg; --d: 0.12s; }
-  .prod__flyer--front { --fx: 40%; --fy: 74%; --s: 1; --depth: -64px; --fd: 6s; --fdelay: 0s; --dx: 16px; --bank: 3deg; --d: 0s; }
-  /* they glide in from the right, one after another */
-  .prod__sky.is-armed:not(.is-in) .prod__flyer { opacity: 0; transform: translate(-50%, -50%) translate3d(60vw, -12vh, 0) scale(var(--s)); }
-  .prod__sky.is-in.is-opening .prod__flyer { transition: transform 1.9s var(--ease) var(--d), opacity 0.8s ease var(--d); }
-
-  /* ---- ikat edges ---- */
-  .prod__band { --h: clamp(26px, 2.6vw, 40px); position: absolute; left: 0; right: 0; height: var(--h); overflow: hidden; pointer-events: none; }
-  .prod__band--top { top: 0; }
-  .prod__band--bottom { bottom: 0; }
-  /* the tile is the band image at band height: 2314 x 96 px */
-  .prod__band span {
-    --tile: calc(var(--h) * 2314 / 96);
-    position: absolute; inset: 0 auto 0 0; width: calc(100% + var(--tile) * 2);
-    background: url('/images/carpets/ikat-band.webp') repeat-x 0 0 / auto 100%;
-    animation: prod-band 60s linear infinite;
-  }
-  .prod__band--bottom span { animation-direction: reverse; }
-  @keyframes prod-band { to { transform: translateX(calc(var(--tile) * -1)); } }
-
-  /* ---- products ribbon ---- */
-  .prod__marquee {
-    margin-top: clamp(64px, 8vw, 120px); padding-block: clamp(20px, 2.4vw, 32px); overflow: hidden;
-    border-block: 1px solid rgba(255, 255, 255, 0.18);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-  .prod__track { display: flex; width: max-content; animation: prod-marquee 38s linear infinite; }
-  .prod__marquee:hover .prod__track { animation-play-state: paused; }
-  .prod__item {
-    display: inline-flex; align-items: center; gap: clamp(20px, 2.4vw, 40px); padding-right: clamp(20px, 2.4vw, 40px);
-    font-size: clamp(36px, 5vw, 80px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; white-space: nowrap; color: var(--sand);
-  }
-  .prod__star { width: 0.38em; height: 0.38em; fill: var(--coral); flex: none; }
-  @keyframes prod-marquee { to { transform: translateX(-50%); } }
-
-  /* ---- figures ---- */
   .prod__body {
     display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start;
-    margin-top: clamp(56px, 7vw, 104px);
+    margin-top: clamp(56px, 7vw, 104px); padding-top: clamp(32px, 4vw, 56px); border-top: 1px solid rgba(198, 179, 163, 0.4);
   }
   .prod__sum { display: flex; align-items: baseline; gap: 12px; }
-  .prod__big { font-size: clamp(96px, 12vw, 184px); font-weight: 700; letter-spacing: -0.055em; line-height: 0.85; color: #fff; }
-  .prod__unit { font-size: clamp(26px, 2.8vw, 44px); font-weight: 500; color: var(--sand); }
-  .prod__label { margin-top: 16px; font-size: clamp(18px, 1.5vw, 22px); color: rgba(255, 255, 255, 0.82); }
-  .prod__fields {
-    display: flex; align-items: center; gap: 16px; margin-top: 28px; padding: 16px 20px; max-width: 460px;
-    border-radius: var(--r-m); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
-    font-size: 16px; line-height: 1.4; color: rgba(255, 255, 255, 0.85);
+  .prod__big { font-family: var(--font-display); font-size: clamp(96px, 12vw, 184px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.85; color: var(--sand); }
+  .prod__unit { font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 44px); font-weight: 500; color: var(--sand); }
+  .prod__label { margin-top: 16px; font-size: clamp(18px, 1.5vw, 22px); color: rgba(255, 255, 255, 0.85); }
+  .prod__products { display: grid; margin: 32px 0 0; padding: 0; list-style: none; max-width: 420px; }
+  .prod__products li {
+    padding: 12px 0; border-top: 1px solid rgba(198, 179, 163, 0.4);
+    font-family: var(--font-display); font-size: clamp(17px, 1.4vw, 20px); font-weight: 500;
   }
-  .prod__fields svg { width: 48px; flex: none; fill: none; stroke: var(--sand); stroke-width: 1.6; }
-  .prod__fields b { font-size: 22px; font-weight: 600; color: #fff; white-space: nowrap; }
 
   .prod__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
   .prod__stat { padding: 0 24px 32px 0; }
-  .prod__stat:nth-child(2n) { padding-left: clamp(24px, 3vw, 40px); border-left: 1px solid rgba(255, 255, 255, 0.2); }
-  .prod__stat:nth-child(n + 3) { padding-top: 32px; padding-bottom: 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
-  .prod__stat dt { font-size: clamp(48px, 5vw, 80px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+  .prod__stat:nth-child(2n) { padding-left: clamp(24px, 3vw, 40px); border-left: 1px solid rgba(198, 179, 163, 0.4); }
+  .prod__stat:nth-child(n + 3) { padding-top: 32px; padding-bottom: 0; border-top: 1px solid rgba(198, 179, 163, 0.4); }
+  .prod__stat dt { font-family: var(--font-display); font-size: clamp(48px, 5vw, 80px); font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
   .prod__stat dt small { margin-left: 6px; font-size: 0.4em; font-weight: 500; letter-spacing: 0; color: var(--sand); }
-  .prod__stat dd { margin: 14px 0 0; max-width: 260px; font-size: 16px; line-height: 1.45; color: rgba(255, 255, 255, 0.78); }
+  .prod__stat dd { margin: 14px 0 0; max-width: 260px; font-size: 16px; line-height: 1.45; color: rgba(255, 255, 255, 0.8); }
 
-  /* machines today vs the 2030 plan */
-  .prod__meter { position: relative; margin-top: 18px; height: 8px; max-width: 280px; border-radius: 99px; background: rgba(255, 255, 255, 0.16); }
-  .prod__meter-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--now) * 100%); border-radius: inherit; background: var(--sand); transition: width 1.6s var(--ease) 0.3s; }
-  .prod__meter-end { position: absolute; right: 0; top: 14px; font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.7); }
-  .prod__body.is-armed:not(.is-in) .prod__meter-fill { width: 0; }
-
-  @media (max-width: 899px) {
-    .prod__head, .prod__body { grid-template-columns: 1fr; }
-    .prod__sky { --w: clamp(92px, 20vw, 150px); height: clamp(360px, 84vw, 560px); max-width: 600px; width: 100%; justify-self: center; }
-  }
+  @media (max-width: 899px) { .prod__head, .prod__body { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 639px) {
     .prod__stat { padding-right: 12px; }
     .prod__stat:nth-child(2n) { padding-left: 16px; }
-    .prod__sky { --w: 26vw; }
-    .prod__flyer--mid { --fx: 64%; }
   }
-  @media (prefers-reduced-motion: reduce) { .prod__track, .prod__bob, .prod__strip, .prod__fringe, .prod__band span { animation: none; } }
 </style>
