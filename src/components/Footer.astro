@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="ftr__top">
       <div class="ftr__brand">
-        <img src="/images/brand/sag-logo.svg" alt="SAG" width="110" height="36" loading="lazy" />
+        <img src="/images/brand/sag-logo-sand.svg" alt="SAG" width="110" height="36" loading="lazy" />
         <p>{t.ui.footerTagline}</p>
       </div>
       <nav class="ftr__cols" aria-label="Footer">
@@ -47,9 +47,9 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .ftr { background: var(--ink); color: rgba(255,255,255,0.72); padding-top: clamp(72px, 8vw, 112px); overflow: hidden; }
+  .ftr { background: var(--blue-deep); color: rgba(255,255,255,0.72); padding-top: clamp(72px, 8vw, 112px); overflow: hidden; }
   .ftr__top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
-  .ftr__brand img { height: 36px; width: auto; filter: brightness(0) invert(1); }
+  .ftr__brand img { height: 36px; width: auto; }
   .ftr__brand p { margin-top: 24px; max-width: 340px; font-size: 18px; line-height: 1.5; color: #fff; }
   .ftr__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   .ftr__col { display: flex; flex-direction: column; gap: 12px; font-size: 15px; }

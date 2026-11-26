@@ -45,10 +45,6 @@ const counts = (v: string) => /^\d+\+?$/.test(v) && !/^(19|20)\d\d$/.test(v);
 </section>
 
 <style>
-  /* guide palette only: no coral accents inside this section */
-  .prod .eyebrow { color: var(--sand); }
-  .prod .eyebrow::before { background: var(--sand); }
-
   .prod__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
   .prod__title { display: grid; gap: clamp(12px, 1.4vw, 20px); margin-top: 24px; }
   .prod__top {

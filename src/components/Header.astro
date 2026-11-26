@@ -18,6 +18,7 @@ const plainLinks = [
   <div class="wrap hdr__in">
     <a href={L('')} class="hdr__logo" aria-label={`SAG Group — ${t.ui.home}`}>
       <img src="/images/brand/sag-logo.svg" alt="SAG" width="92" height="30" />
+      <img class="hdr__logo-sand" src="/images/brand/sag-logo-sand.svg" alt="" width="92" height="30" />
     </a>
 
     <nav class="hdr__nav" aria-label="Main">
@@ -116,10 +117,15 @@ const plainLinks = [
   .hdr.is-hidden { transform: translateY(-100%); }
   .hdr.is-over { border-color: transparent; }
   .hdr.is-over::before { opacity: 0; }
-  .hdr.is-over .hdr__logo img { filter: brightness(0) invert(1); }
+  /* guide: over the dark hero the logo turns Sand Beige */
+  .hdr__logo { display: grid; }
+  .hdr__logo img { grid-area: 1 / 1; }
+  .hdr__logo-sand { opacity: 0; }
+  .hdr.is-over .hdr__logo img { opacity: 0; }
+  .hdr.is-over .hdr__logo .hdr__logo-sand { opacity: 1; }
   .hdr.is-over .hdr__link { color: rgba(255,255,255,0.88); }
   .hdr.is-over .hdr__link:hover, .hdr.is-over .dd:hover > .hdr__link, .hdr.is-over .dd:focus-within > .hdr__link { color: #fff; background: rgba(255,255,255,0.14); }
-  .hdr.is-over .hdr__sag25 { color: #ffb19e; }
+  .hdr.is-over .hdr__sag25 { color: var(--sand); }
   .hdr.is-over .lang { background: rgba(255,255,255,0.14); }
   .hdr.is-over .lang__a { color: rgba(255,255,255,0.75); }
   .hdr.is-over .lang__a.is-on { background: #fff; color: var(--blue); }
@@ -132,8 +138,8 @@ const plainLinks = [
   .hdr__link { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 12px; border-radius: 10px; font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
   .hdr__link:hover, .dd:hover > .hdr__link, .dd:focus-within > .hdr__link { color: var(--blue); background: var(--blue-soft); }
   .hdr__link.is-active { color: var(--blue); }
-  .hdr__link.is-active::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--coral); }
-  .hdr__sag25 { color: var(--coral); }
+  .hdr__link.is-active::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--blue); }
+  .hdr__sag25 { color: var(--blue); }
   .chev { width: 12px; height: 12px; transition: transform var(--t-fast) var(--ease); }
   .dd { position: relative; }
   .dd:hover .chev, .dd:focus-within .chev { transform: rotate(180deg); }

@@ -1,7 +1,7 @@
 ---
 /**
  * First-visit loader: a centred 1–100% counter over the live page, which sits
- * behind a heavy blur that thins out as the count rises. Shown once per browser
+ * behind a light blur that thins out as the count rises. Shown once per browser
  * session (the <head> script adds `is-loading` to <html>); motion.ts waits on
  * `window.__sagLoader` before it plays the first-screen intro.
  */
@@ -29,9 +29,9 @@ const { label, dark = false } = Astro.props;
     }
     var num = el.querySelector('[data-ldr-num]');
     var bar = el.querySelector('[data-ldr-bar]');
-    var MIN = 3000; // the count never runs faster than this
-    var MAX = 8000; // and never waits longer than this for the page
-    var BLUR = 34;
+    var MIN = 900; // the count never runs faster than this
+    var MAX = 2500; // and never waits longer than this for the page
+    var BLUR = 12;
     var t0 = performance.now();
     var loaded = document.readyState === 'complete';
     var shown = 1;
@@ -43,7 +43,7 @@ const { label, dark = false } = Astro.props;
       var t = now - t0;
       var cap = loaded || t > MAX ? 100 : 90; // hold near the end until the page has loaded
       var goal = Math.max(1, Math.min(100 * ease(Math.min(t / MIN, 1)), cap));
-      shown += (goal - shown) * 0.14;
+      shown += (goal - shown) * 0.2;
       if (goal === 100 && shown > 99.5) shown = 100;
       var p = shown / 100;
       num.textContent = String(Math.max(1, Math.round(shown)));
@@ -57,11 +57,11 @@ const { label, dark = false } = Astro.props;
     function finish() {
       try { sessionStorage.setItem('sag-loaded', '1'); } catch (e) {}
       el.classList.add('is-out');
-      setTimeout(resolve, 260); // the site starts opening as the counter leaves
+      setTimeout(resolve, 150); // the site starts opening as the counter leaves
       setTimeout(function () {
         html.classList.remove('is-loading');
         el.remove();
-      }, 900);
+      }, 600);
     }
 
     requestAnimationFrame(frame);
@@ -71,7 +71,7 @@ const { label, dark = false } = Astro.props;
   .ldr { display: none; }
   html.is-loading { overflow: hidden; }
   html.is-loading .ldr {
-    --b: 34px;
+    --b: 12px;
     --a: 1;
     position: fixed;
     inset: 0;
@@ -80,24 +80,24 @@ const { label, dark = false } = Astro.props;
     place-items: center;
     color: var(--ink);
     background: rgb(255 255 255 / calc(0.6 * var(--a)));
-    -webkit-backdrop-filter: blur(var(--b)) saturate(calc(1 + 0.25 * var(--a)));
-    backdrop-filter: blur(var(--b)) saturate(calc(1 + 0.25 * var(--a)));
+    -webkit-backdrop-filter: blur(var(--b));
+    backdrop-filter: blur(var(--b));
     pointer-events: all;
   }
-  html.is-loading .ldr--dark { color: #fff; background: rgb(4 12 36 / calc(0.5 * var(--a))); }
+  html.is-loading .ldr--dark { color: #fff; background: rgb(9 53 130 / calc(0.5 * var(--a))); }
 
   .ldr__in {
     display: flex;
     flex-direction: column;
     align-items: center;
-    transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), filter 0.6s var(--ease);
+    transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
   }
-  .ldr.is-out .ldr__in { opacity: 0; transform: translateY(-28px); filter: blur(6px); }
+  .ldr.is-out .ldr__in { opacity: 0; transform: translateY(-8px); }
 
   .ldr__num {
     display: flex;
     align-items: flex-start;
-    font-size: clamp(96px, 13vw, 200px);
+    font-size: clamp(64px, 8vw, 120px);
     font-weight: 200;
     line-height: 0.9;
     letter-spacing: -0.05em;

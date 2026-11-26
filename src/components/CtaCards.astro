@@ -32,7 +32,7 @@ const s = t.shared;
           <h3 class="h2">{s.careerCard.title}</h3>
           <p>{s.careerCard.text}</p>
           <p class="cta__strong">{s.careerCard.text2}</p>
-          <div><a class="btn btn--coral" href={href(lang, 'career')}>{s.careerCard.button}<span class="arr" aria-hidden="true">→</span></a></div>
+          <div><a class="btn btn--sand" href={href(lang, 'career')}>{s.careerCard.button}<span class="arr" aria-hidden="true">→</span></a></div>
         </div>
       </div>
     </div>
@@ -43,9 +43,9 @@ const s = t.shared;
   .ctas__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; }
   .cta { position: relative; overflow: hidden; border-radius: var(--r-l); min-height: 600px; display: flex; isolation: isolate; }
   .cta__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform var(--t-slow) var(--ease); }
-  .cta:hover .cta__bg { transform: scale(1.03); }
+  .cta:hover .cta__bg { transform: scale(1.015); }
   .cta__body { display: flex; flex-direction: column; gap: 18px; padding: clamp(28px, 3.4vw, 48px); max-width: 560px; }
-  .cta--sag25 { background: #f3f3f3; flex-direction: column; }
+  .cta--sag25 { background: var(--surface); flex-direction: column; }
   .cta--sag25 .cta__bg { inset: auto 0 0 0; height: 50%; object-position: 62% 62%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%); mask-image: linear-gradient(180deg, transparent 0%, #000 28%); }
   .cta--sag25 .cta__body { justify-content: flex-start; }
   .cta .pill { align-self: flex-start; background: #fff; }
