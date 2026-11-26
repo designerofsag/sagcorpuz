@@ -1,9 +1,4 @@
-/* TT Fors, the SAG brand typeface (brand guide 2024). Subset to Latin, Cyrillic and typographic signs.
-   Headings at 600 use Medium, as on the brand print work; Bold is kept for display numbers at 700. */
-@font-face { font-family: 'TT Fors'; src: url('/fonts/tt-fors-thin.woff2') format('woff2'); font-weight: 100 300; font-style: normal; font-display: swap; }
-@font-face { font-family: 'TT Fors'; src: url('/fonts/tt-fors-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'TT Fors'; src: url('/fonts/tt-fors-medium.woff2') format('woff2'); font-weight: 500 600; font-style: normal; font-display: swap; }
-@font-face { font-family: 'TT Fors'; src: url('/fonts/tt-fors-bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+@import '@fontsource-variable/onest';
 
 :root {
   --blue: #0942c3;
@@ -21,7 +16,7 @@
   --bg: #ffffff;
   --sand: #c6b3a3;
 
-  --font: 'TT Fors', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font: 'Onest Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
   --gutter: 64px;
   --wrap: 1360px;
@@ -60,8 +55,6 @@ button, input, textarea, select { font: inherit; color: inherit; }
 h1, h2, h3, h4, p { margin: 0; }
 h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
 p { text-wrap: pretty; }
-/* A word longer than its line may break instead of pushing a 1fr grid column past the screen on narrow phones. */
-h1, h2, h3, h4, p, li, dd, dt { overflow-wrap: anywhere; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -84,7 +77,7 @@ h1, h2, h3, h4, p, li, dd, dt { overflow-wrap: anywhere; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .split--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .split--center { align-items: center; }
-@media (max-width: 899px) { .split, .split--even { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 899px) { .split, .split--even { grid-template-columns: 1fr; } }
 
 /* ---------- Type ---------- */
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; color: var(--blue); text-transform: uppercase; }
