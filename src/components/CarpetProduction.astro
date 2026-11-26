@@ -6,9 +6,13 @@ const p = getDict(lang).home.production;
 // Whole numbers count up on scroll; years and decimals stay as they are.
 const counts = (v: string) => /^\d+\+?$/.test(v) && !/^(19|20)\d\d$/.test(v);
 // Painted in this order: the two side carpets first, the centre one last so it always sits on top.
-const fan = [['rug-pattern', 'left'], ['rug-roll', 'right'], ['rug-sag', 'mid']];
+const fan = [['suzani-medallion', 'left'], ['ikat', 'right'], ['suzani-sun', 'mid']];
 ---
-<section class="section section--blue prod">
+<section class="section section--blue prod" data-prod>
+  <!-- Woven ikat edges drift in opposite directions, like a carpet border that never stops. -->
+  <div class="prod__band prod__band--top" aria-hidden="true"><span></span></div>
+  <div class="prod__band prod__band--bottom" aria-hidden="true"><span></span></div>
+
   <div class="wrap prod__head">
     <div class="prod__intro">
       <span class="eyebrow">{p.eyebrow}</span>
@@ -18,11 +22,15 @@ const fan = [['rug-pattern', 'left'], ['rug-roll', 'right'], ['rug-sag', 'mid']]
       </h2>
       <p class="lead prod__lead">{p.text}</p>
     </div>
-    <!-- Three carpets fan out of one stack: the "3" of Top 3. -->
+    <!-- Three national carpets fan out of one stack (the "3" of Top 3) and then hover in the air.
+         They only ever move and turn as a whole, so the pattern is never stretched. -->
     <div class="prod__fan" aria-hidden="true" data-prod-in>
       {fan.map(([n, pos]) => (
         <figure class={`prod__card prod__card--${pos}`}>
-          <img src={`/images/home/production/${n}.webp`} alt="" width="640" height="853" loading="lazy" decoding="async" />
+          <div class="prod__fly">
+            <img src={`/images/carpets/${n}.webp`} alt="" width="520" height="1137" loading="lazy" decoding="async" />
+          </div>
+          <span class="prod__shadow"></span>
         </figure>
       ))}
     </div>
@@ -78,10 +86,25 @@ const fan = [['rug-pattern', 'left'], ['rug-roll', 'right'], ['rug-sag', 'mid']]
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       io.disconnect();
-      el.classList.add('is-in');
+      el.classList.add('is-in', 'is-opening');
+      setTimeout(() => el.classList.remove('is-opening'), 1400);
     }, { threshold: 0.35 });
     io.observe(el);
   });
+
+  // Scroll progress of the section (-1 entering … 1 leaving) drives the carpets' parallax drift.
+  const sec = document.querySelector<HTMLElement>('[data-prod]');
+  if (sec && !reduce) {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = sec.getBoundingClientRect();
+      const p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2);
+      sec.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(3));
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    update();
+  }
 </script>
 
 <style>
@@ -99,26 +122,57 @@ const fan = [['rug-pattern', 'left'], ['rug-roll', 'right'], ['rug-sag', 'mid']]
   .prod__tl { max-width: 13em; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.05; letter-spacing: -0.03em; }
   .prod__lead { max-width: 600px; color: rgba(255, 255, 255, 0.82); }
 
-  .prod__fan { position: relative; height: clamp(340px, 36vw, 540px); }
+  /* ---- flying carpets ---- */
+  .prod__fan { position: relative; height: clamp(400px, 42vw, 620px); }
   .prod__card {
-    position: absolute; left: 50%; top: 50%; width: 56%; aspect-ratio: 3 / 4; margin: 0;
-    border-radius: 20px; overflow: hidden; background: var(--blue-deep);
-    box-shadow: 0 30px 60px -30px rgba(2, 10, 40, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12);
-    transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r));
+    position: absolute; left: 50%; top: 50%; height: 80%; aspect-ratio: 520 / 1137; margin: 0;
+    /* --p is the section's scroll progress (-1…1, set below); each carpet drifts at its own depth */
+    transform: translate(-50%, -50%) translate(var(--x), calc(var(--y) + var(--p, 0) * var(--depth))) rotate(var(--r));
     transition: transform 1.2s var(--ease) var(--d, 0s);
   }
-  .prod__card img { width: 100%; height: 100%; object-fit: cover; }
-  .prod__card--left { --x: -42%; --y: 6%; --r: -11deg; --d: 0.08s; }
-  .prod__card--right { --x: 42%; --y: 6%; --r: 11deg; --d: 0.08s; }
-  .prod__card--mid { --x: 0%; --y: -4%; --r: 0deg; }
+  .prod__fly {
+    height: 100%; border-radius: 6px; overflow: hidden;
+    box-shadow: 0 2px 0 rgba(255, 255, 255, 0.25) inset, 0 24px 48px -28px rgba(2, 10, 40, 0.8);
+    animation: prod-fly var(--fd) ease-in-out var(--fdelay) infinite alternate;
+  }
+  .prod__fly img { width: 100%; height: 100%; object-fit: cover; }
+  /* the shadow on the "floor" shrinks and fades as the carpet rises */
+  .prod__shadow {
+    position: absolute; left: 12%; right: 12%; bottom: -9%; height: 7%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(2, 10, 40, 0.55), rgba(2, 10, 40, 0));
+    animation: prod-shadow var(--fd) ease-in-out var(--fdelay) infinite alternate;
+  }
+  @keyframes prod-fly { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-16px) rotate(var(--fr)); } }
+  @keyframes prod-shadow { from { transform: scale(1); opacity: 1; } to { transform: scale(0.8); opacity: 0.55; } }
+
+  .prod__card--left { --x: -70%; --y: 5%; --r: -9deg; --d: 0.08s; --depth: -28px; --fd: 3.4s; --fdelay: -1.2s; --fr: -1.2deg; }
+  .prod__card--right { --x: 70%; --y: 5%; --r: 9deg; --d: 0.08s; --depth: -28px; --fd: 3.8s; --fdelay: -2.4s; --fr: 1.2deg; }
+  .prod__card--mid { --x: 0%; --y: -3%; --r: 0deg; --depth: -56px; --fd: 3s; --fdelay: 0s; --fr: 0.6deg; }
   /* stacked until the head scrolls in, then the outer two swing out */
-  .prod__fan.is-armed:not(.is-in) .prod__card { --x: 0%; --y: 8%; --r: 0deg; }
+  .prod__fan.is-armed:not(.is-in) .prod__card { --x: 0%; --y: 6%; --r: 0deg; }
   .prod__fan.is-armed:not(.is-in) .prod__card--left { --r: -3deg; }
   .prod__fan.is-armed:not(.is-in) .prod__card--right { --r: 3deg; }
+  /* once fanned out, follow the scroll drift closely */
+  .prod__fan.is-in .prod__card { transition: transform 0.5s var(--ease); }
+  .prod__fan.is-in.is-opening .prod__card { transition: transform 1.2s var(--ease) var(--d, 0s); }
   @media (hover: hover) {
-    .prod__fan.is-in .prod__card { transition-delay: 0s; transition-duration: 0.6s; }
-    .prod__fan.is-in .prod__card:hover { transform: translate(-50%, -50%) translate(var(--x), calc(var(--y) - 4%)) rotate(var(--r)) scale(1.03); z-index: 4; }
+    .prod__fan.is-in .prod__card:hover { z-index: 4; }
+    .prod__fan.is-in .prod__card:hover .prod__fly { animation-play-state: paused; }
   }
+
+  /* ---- ikat edges ---- */
+  .prod__band { --h: clamp(26px, 2.6vw, 40px); position: absolute; left: 0; right: 0; height: var(--h); overflow: hidden; pointer-events: none; }
+  .prod__band--top { top: 0; }
+  .prod__band--bottom { bottom: 0; }
+  /* the tile is the band image at band height: 2314 x 96 px */
+  .prod__band span {
+    --tile: calc(var(--h) * 2314 / 96);
+    position: absolute; inset: 0 auto 0 0; width: calc(100% + var(--tile) * 2);
+    background: url('/images/carpets/ikat-band.webp') repeat-x 0 0 / auto 100%;
+    animation: prod-band 60s linear infinite;
+  }
+  .prod__band--bottom span { animation-direction: reverse; }
+  @keyframes prod-band { to { transform: translateX(calc(var(--tile) * -1)); } }
 
   /* ---- products ribbon ---- */
   .prod__marquee {
@@ -168,12 +222,14 @@ const fan = [['rug-pattern', 'left'], ['rug-roll', 'right'], ['rug-sag', 'mid']]
 
   @media (max-width: 899px) {
     .prod__head, .prod__body { grid-template-columns: 1fr; }
-    .prod__fan { height: clamp(300px, 78vw, 460px); max-width: 560px; width: 100%; justify-self: center; }
+    .prod__fan { height: clamp(340px, 80vw, 520px); max-width: 560px; width: 100%; justify-self: center; }
   }
   @media (max-width: 639px) {
     .prod__stat { padding-right: 12px; }
     .prod__stat:nth-child(2n) { padding-left: 16px; }
-    .prod__card { width: 52%; }
+    /* narrower fan so the side carpets stay on screen */
+    .prod__card--left { --x: -60%; }
+    .prod__card--right { --x: 60%; }
   }
-  @media (prefers-reduced-motion: reduce) { .prod__track { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .prod__track, .prod__fly, .prod__shadow, .prod__band span { animation: none; } }
 </style>
