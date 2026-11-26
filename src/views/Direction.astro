@@ -80,15 +80,15 @@ const others = directionSlugs.filter((s) => s !== slug);
   .tags { display: flex; gap: 8px; margin-top: 32px; flex-wrap: wrap; }
   .prod__ph { display: grid; place-items: center; }
   .prod__ph img { width: 56px; height: 56px; opacity: 0.9; transition: transform var(--t-med) var(--ease); }
-  .prod:hover .prod__ph img { transform: scale(1.02); }
+  .prod:hover .prod__ph img { transform: scale(1.06); }
   .prod { transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease); }
-  .prod:hover { box-shadow: 0 12px 32px -24px rgba(29,29,29,0.25); }
+  .prod:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(29,29,29,0.35); }
   .others { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
   .other { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: var(--r-m); background: #fff; font-weight: 500; transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease), color var(--t-fast); }
   .other .icon-tile { width: 52px; height: 52px; }
   .other .icon-tile img { width: 28px; height: 28px; }
   .other .arr { margin-top: auto; color: var(--blue); transition: transform var(--t-fast) var(--ease); }
-  .other:hover { box-shadow: 0 12px 32px -24px rgba(29,29,29,0.25); color: var(--blue); }
+  .other:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(29,29,29,0.35); color: var(--blue); }
   .other:hover .arr { transform: translateX(3px); }
   @media (max-width: 1023px) { .others { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 639px) { .others { grid-template-columns: 1fr 1fr; } }
