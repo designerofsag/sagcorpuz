@@ -107,77 +107,41 @@
       "eyebrow": "Gilam ishlab chiqarish",
       "top": "TOP-3",
       "title": "jahon gilam ishlab chiqaruvchilari orasida",
-      "text": "SAG — gilamlar va trendlar yaratuvchisi. Samarqanddagi ikki to‘liq siklli fabrika yiliga 30 mln m² pol qoplamalarini ishlab chiqaradi.",
+      "text": "SAG — gilamlar va trendlar yaratuvchisi. Samarqanddagi to‘liq siklli ishlab chiqarish: yiliga 30 mln m² gilam va pol qoplamalari.",
       "unit": "mln m²",
-      "total": {
+      "capacity": {
         "value": "30",
-        "label": "yillik umumiy ishlab chiqarish quvvati"
+        "label": "yillik ishlab chiqarish quvvati"
       },
-      "sag": {
-        "name": "SAG",
-        "tagline": "Gilamlar va trendlar yaratuvchisi",
-        "products": [
-          "To‘qilgan gilamlar"
-        ],
-        "capacity": 20,
-        "per": "yillik gilam ishlab chiqarish",
-        "stats": [
-          {
-            "value": "65",
-            "unit": "",
-            "label": "to‘quv dastgohi hozir, 2030-yilga kelib 80 ta"
-          },
-          {
-            "value": "2000",
-            "unit": "",
-            "label": "tashkil topgan yil, Samarqand"
-          },
-          {
-            "value": "500",
-            "unit": "",
-            "label": "O‘zbekiston bo‘ylab savdo nuqtasi"
-          },
-          {
-            "value": "150",
-            "unit": "",
-            "label": "SAG brend do‘koni"
-          }
-        ]
-      },
-      "flooring": {
-        "name": "SAG Flooring",
-        "tagline": "Pol qoplamalarining to‘liq spektri",
-        "products": [
-          "Kovrolin",
-          "Gilam plitka",
-          "Bosma kovrolin",
-          "Sun’iy maysa"
-        ],
-        "capacity": 10,
-        "per": "yillik ishlab chiqarish",
-        "stats": [
-          {
-            "value": "16",
-            "unit": "",
-            "label": "dastgoh hozir, 2030-yilga kelib 25 ta"
-          },
-          {
-            "value": "900+",
-            "unit": "",
-            "label": "xodim"
-          },
-          {
-            "value": "23,5",
-            "unit": "ga",
-            "label": "ishlab chiqarish maydoni"
-          },
-          {
-            "value": "2013",
-            "unit": "",
-            "label": "tashkil topgan yil"
-          }
-        ]
-      }
+      "products": [
+        "To‘qilgan gilamlar",
+        "Kovrolin",
+        "Gilam plitka",
+        "Bosma kovrolin",
+        "Sun’iy maysa"
+      ],
+      "stats": [
+        {
+          "value": "81",
+          "unit": "",
+          "label": "dastgoh hozir, 2030-yilga kelib 105 ta"
+        },
+        {
+          "value": "500",
+          "unit": "",
+          "label": "O‘zbekiston bo‘ylab savdo nuqtasi"
+        },
+        {
+          "value": "150",
+          "unit": "",
+          "label": "brend do‘koni"
+        },
+        {
+          "value": "2000",
+          "unit": "",
+          "label": "tashkil topgan yil, Samarqand"
+        }
+      ]
     },
     "heroEyebrow": "Kelajak iqtisodiyotini quruvchi sanoat guruhi",
     "heroTitle": "Keyingi avlod ekotizimlari",
