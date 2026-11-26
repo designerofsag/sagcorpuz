@@ -280,7 +280,7 @@ function parallax() {
 
 /* ---------------- Figures count up when they come into view ---------------- */
 function counters() {
-  $$('.stat__v, .dv-people__v').forEach((el) => {
+  $$('.stat__v, .dv-people__v, [data-count]').forEach((el) => {
     const raw = el.textContent?.trim() ?? '';
     const m = raw.match(/^(\D*)(\d+(?:[\s .,]\d{3})*)(.*)$/);
     if (!m) return;

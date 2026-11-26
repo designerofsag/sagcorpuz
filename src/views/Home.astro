@@ -3,6 +3,7 @@ import Stats from '../components/Stats.astro';
 import DirectionsGrid from '../components/DirectionsGrid.astro';
 import CompanyCard from '../components/CompanyCard.astro';
 import CtaCards from '../components/CtaCards.astro';
+import CarpetProduction from '../components/CarpetProduction.astro';
 import { getDict, href, img, companyIds, type Lang } from '../data/site';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -55,6 +56,8 @@ const susIcons = ['/images/home/development-eco.svg', '/images/home/development-
     <div class="about__stats"><Stats items={h.about.stats} /></div>
   </div>
 </section>
+
+<CarpetProduction lang={lang} />
 
 <DirectionsGrid lang={lang} surface />
 

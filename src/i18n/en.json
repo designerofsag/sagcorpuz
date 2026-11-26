@@ -103,6 +103,82 @@
     ]
   },
   "home": {
+    "production": {
+      "eyebrow": "Carpet production",
+      "top": "TOP 3",
+      "title": "among the world’s carpet manufacturers",
+      "text": "SAG is the creator of carpets and trends. Two full-cycle factories in Samarkand produce 30 million m² of floor coverings a year.",
+      "unit": "mln m²",
+      "total": {
+        "value": "30",
+        "label": "total production capacity per year"
+      },
+      "sag": {
+        "name": "SAG",
+        "tagline": "The creator of carpets and trends",
+        "products": [
+          "Woven rugs"
+        ],
+        "capacity": 20,
+        "per": "of carpets per year",
+        "stats": [
+          {
+            "value": "65",
+            "unit": "",
+            "label": "weaving machines today, 80 by 2030"
+          },
+          {
+            "value": "2000",
+            "unit": "",
+            "label": "year founded, Samarkand"
+          },
+          {
+            "value": "500",
+            "unit": "",
+            "label": "sales points across Uzbekistan"
+          },
+          {
+            "value": "150",
+            "unit": "",
+            "label": "SAG branded stores"
+          }
+        ]
+      },
+      "flooring": {
+        "name": "SAG Flooring",
+        "tagline": "Complete flooring solutions",
+        "products": [
+          "Carpet",
+          "Carpet tile",
+          "Printed carpet",
+          "Artificial turf"
+        ],
+        "capacity": 10,
+        "per": "per year",
+        "stats": [
+          {
+            "value": "16",
+            "unit": "",
+            "label": "machines today, 25 by 2030"
+          },
+          {
+            "value": "900+",
+            "unit": "",
+            "label": "employees"
+          },
+          {
+            "value": "23.5",
+            "unit": "ha",
+            "label": "production site"
+          },
+          {
+            "value": "2013",
+            "unit": "",
+            "label": "year founded"
+          }
+        ]
+      }
+    },
     "heroEyebrow": "An industrial group building the economy of the future",
     "heroTitle": "Next generation ecosystem",
     "heroAlt": "SAG Hero",
