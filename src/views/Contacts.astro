@@ -69,7 +69,7 @@ const firstOffice = first.offices[0];
   .city summary:hover .h4 { color: var(--blue); }
   .offices { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
   .office { width: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line); background: #fff; cursor: pointer; transition: border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast) var(--ease); }
-  .office:hover { border-color: var(--blue-tint); }
+  .office:hover { border-color: var(--blue-tint); transform: translateY(-1px); }
   .office:active { transform: scale(0.99); }
   .office.is-on { border-color: var(--blue); background: var(--blue-soft); }
   .office__name { font-weight: 600; }
