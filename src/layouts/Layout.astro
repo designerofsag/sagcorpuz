@@ -50,6 +50,7 @@ const jsonLd = noindex ? '' : schemaGraph({ lang, path, site, title: fullTitle, 
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
     <meta name="theme-color" content="#0942c3" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" href="/fonts/tt-fors-medium.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('js-motion');

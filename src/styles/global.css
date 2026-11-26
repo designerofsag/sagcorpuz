@@ -1,5 +1,12 @@
 @import '@fontsource-variable/onest';
 
+/* TT Fors, the SAG brand typeface, for headings only; body text stays in Onest.
+   Medium sets as wide as Onest 600 (within 0.2%), so headings keep their line breaks.
+   Bold runs 7.7% wider, so it is drawn at 93% to take the same room. */
+@font-face { font-family: 'TT Fors'; src: url('/fonts/tt-fors-regular.woff2') format('woff2'); font-weight: 100 400; font-display: swap; }
+@font-face { font-family: 'TT Fors'; src: url('/fonts/tt-fors-medium.woff2') format('woff2'); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: 'TT Fors'; src: url('/fonts/tt-fors-bold.woff2') format('woff2'); font-weight: 700 900; font-display: swap; size-adjust: 93%; }
+
 :root {
   --blue: #0942c3;
   --blue-deep: #06318f;
@@ -17,6 +24,7 @@
   --sand: #c6b3a3;
 
   --font: 'Onest Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'TT Fors', 'Onest Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
   --gutter: 64px;
   --wrap: 1360px;
@@ -53,7 +61,7 @@ img { height: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; color: inherit; }
 h1, h2, h3, h4, p { margin: 0; }
-h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -82,6 +90,7 @@ p { text-wrap: pretty; }
 /* ---------- Type ---------- */
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; color: var(--blue); text-transform: uppercase; }
 .eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+.h1, .h2, .h3, .h4 { font-family: var(--font-display); }
 .h1 { font-size: clamp(42px, 6.4vw, 96px); letter-spacing: -0.035em; line-height: 1.02; }
 .h2 { font-size: clamp(32px, 4.2vw, 60px); letter-spacing: -0.03em; }
 .h3 { font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.02em; line-height: 1.2; }
