@@ -1,0 +1,94 @@
+---
+/**
+ * Home page companies: a grid of tall rounded cards, each with its number, name,
+ * a short line and the logo. Each card opens the company on the companies page.
+ */
+import { getDict, href, companyIds, companyLogos, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const L = (p: string) => href(lang, p);
+---
+<section class="section cos">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">{t.shared.companiesBlock.title}</h2>
+        <p class="lead">{t.shared.companiesBlock.text}</p>
+      </div>
+      <a class="link" href={L('companies')}>{t.ui.all}<span class="arr" aria-hidden="true">→</span></a>
+    </div>
+
+    <ul class="cos__grid">
+      {companyIds.map((id, i) => {
+        const c = t.companies[id] as { menu: string; alt: string; desc: string; homeDesc?: string };
+        const lede = (c.homeDesc ?? c.desc).split('\n\n')[0];
+        return (
+          <li>
+            <a class="cos__card" href={L(`companies#${id}`)}>
+              <span class="cos__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="cos__name">{c.menu}</h3>
+              <p class="cos__lede">{lede}</p>
+              <span class="cos__logo"><img src={companyLogos[id]} alt={c.alt} loading="lazy" /></span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cos .head .link { flex: none; }
+
+  .cos__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .cos__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: clamp(360px, 30vw, 440px);
+    padding: clamp(24px, 2.2vw, 32px);
+    border-radius: 28px;
+    background: var(--surface);
+    transition: transform var(--t-slow) var(--ease), box-shadow var(--t-slow) var(--ease);
+  }
+  .cos__card:hover { transform: scale(1.015); box-shadow: 0 24px 48px -32px rgba(9, 53, 130, 0.35); }
+
+  .cos__n { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--blue); }
+  .cos__name { margin-top: 14px; font-size: clamp(24px, 2vw, 30px); letter-spacing: -0.03em; line-height: 1.08; }
+  .cos__lede {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .cos__logo { flex: 1; display: grid; place-items: center; padding-top: 24px; }
+  .cos__logo img {
+    width: auto;
+    max-width: 72%;
+    max-height: 80px;
+    object-fit: contain;
+    transition: transform var(--t-slow) var(--ease);
+  }
+  .cos__card:hover .cos__logo img { transform: scale(1.08); }
+
+  @media (max-width: 1023px) { .cos__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) {
+    .cos__grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .cos__card { min-height: 0; border-radius: 24px; }
+    .cos__logo { padding-block: 28px 8px; }
+  }
+</style>

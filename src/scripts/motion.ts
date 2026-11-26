@@ -12,7 +12,7 @@ const $ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document)
 const $$ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => Array.from(c.querySelectorAll<T>(s));
 
 /** Containers whose direct children enter one after another. */
-const GROUPS = '.grid, .gal, .stats, .others, .dv-pol, .pol, .ct__list, .ctas__grid, .hist-pics, .mis-pics, .pr-pics, .dv-pics, .tl, .people';
+const GROUPS = '.grid, .gal, .cos__grid, .stats, .others, .dv-pol, .pol, .ct__list, .ctas__grid, .hist-pics, .mis-pics, .pr-pics, .dv-pics, .tl, .people';
 /** Things that animate as a whole inside a group: skip them in the other passes. */
 const inGroup = (el: Element) => !!el.parentElement?.closest(GROUPS);
 

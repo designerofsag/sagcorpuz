@@ -1,10 +1,10 @@
 ---
 import Stats from '../components/Stats.astro';
 import DirectionsGrid from '../components/DirectionsGrid.astro';
-import CompanyCard from '../components/CompanyCard.astro';
+import CompanyGallery from '../components/CompanyGallery.astro';
 import CtaCards from '../components/CtaCards.astro';
 import CarpetProduction from '../components/CarpetProduction.astro';
-import { getDict, href, img, companyIds, type Lang } from '../data/site';
+import { getDict, href, img, type Lang } from '../data/site';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = getDict(lang);
@@ -61,20 +61,7 @@ const susIcons = ['/images/home/development-eco.svg', '/images/home/development-
 
 <DirectionsGrid lang={lang} surface />
 
-<section class="section">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <h2 class="h2">{t.shared.companiesBlock.title}</h2>
-        <p class="lead">{t.shared.companiesBlock.text}</p>
-      </div>
-      <a class="btn btn--ghost" href={L('companies')}>{t.ui.all}<span class="arr" aria-hidden="true">→</span></a>
-    </div>
-    <div class="grid g4">
-      {companyIds.map((id) => <CompanyCard lang={lang} id={id} variant="home" />)}
-    </div>
-  </div>
-</section>
+<CompanyGallery lang={lang} />
 
 <section class="infra" data-expand>
   <div class="infra__frame" data-expand-frame><img class="infra__img" src="/images/home/v2/production.webp" alt="" loading="lazy" data-expand-img /><div class="infra__shade"></div></div>
