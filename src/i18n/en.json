@@ -113,6 +113,11 @@
         "value": "30",
         "label": "production capacity per year"
       },
+      "fields": {
+        "value": "4,200",
+        "label": "football pitches of carpet every year",
+        "prefix": "≈"
+      },
       "products": [
         "Woven rugs",
         "Carpet",
@@ -124,7 +129,9 @@
         {
           "value": "81",
           "unit": "",
-          "label": "machines today, 105 by 2030"
+          "label": "machines today, 105 by 2030",
+          "now": 81,
+          "plan": 105
         },
         {
           "value": "500",

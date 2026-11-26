@@ -5,65 +5,152 @@ const { lang } = Astro.props;
 const p = getDict(lang).home.production;
 // Whole numbers count up on scroll; years and decimals stay as they are.
 const counts = (v: string) => /^\d+\+?$/.test(v) && !/^(19|20)\d\d$/.test(v);
+// Painted in this order: the two side carpets first, the centre one last so it always sits on top.
+const fan = [['rug-pattern', 'left'], ['rug-roll', 'right'], ['rug-sag', 'mid']];
 ---
 <section class="section section--blue prod">
-  <div class="wrap">
-    <header class="prod__head">
+  <div class="wrap prod__head">
+    <div class="prod__intro">
       <span class="eyebrow">{p.eyebrow}</span>
       <h2 class="prod__title">
         <span class="prod__top">{p.top}</span>
         <span class="prod__tl">{p.title}</span>
       </h2>
       <p class="lead prod__lead">{p.text}</p>
-    </header>
-
-    <div class="prod__body">
-      <div class="prod__cap">
-        <div class="prod__sum">
-          <span class="prod__big" data-count>{p.capacity.value}</span>
-          <span class="prod__unit">{p.unit}</span>
-        </div>
-        <p class="prod__label">{p.capacity.label}</p>
-        <ul class="prod__products">{p.products.map((x) => <li>{x}</li>)}</ul>
-      </div>
-      <dl class="prod__stats">
-        {p.stats.map((s) => (
-          <div class="prod__stat">
-            <dt>
-              <span data-count={counts(s.value) ? '' : undefined}>{s.value}</span>
-              {s.unit && <small>{s.unit}</small>}
-            </dt>
-            <dd>{s.label}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
+    <!-- Three carpets fan out of one stack: the "3" of Top 3. -->
+    <div class="prod__fan" aria-hidden="true" data-prod-in>
+      {fan.map(([n, pos]) => (
+        <figure class={`prod__card prod__card--${pos}`}>
+          <img src={`/images/home/production/${n}.webp`} alt="" width="640" height="853" loading="lazy" decoding="async" />
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  <div class="prod__marquee" aria-hidden="true">
+    <div class="prod__track">
+      {[0, 1].map(() => p.products.map((x) => (
+        <span class="prod__item">{x}<svg class="prod__star" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" /></svg></span>
+      )))}
+    </div>
+  </div>
+  <ul class="sr-only">{p.products.map((x) => <li>{x}</li>)}</ul>
+
+  <div class="wrap prod__body" data-prod-in>
+    <div class="prod__cap">
+      <div class="prod__sum">
+        <span class="prod__big" data-count>{p.capacity.value}</span>
+        <span class="prod__unit">{p.unit}</span>
+      </div>
+      <p class="prod__label">{p.capacity.label}</p>
+      <p class="prod__fields">
+        <svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="46" height="30" rx="2" /><path d="M24 1v30" /><circle cx="24" cy="16" r="6" /><path d="M1 9h6v14H1M47 9h-6v14h6" /></svg>
+        <span><b>{p.fields.prefix} <span data-count>{p.fields.value}</span></b> {p.fields.label}</span>
+      </p>
+    </div>
+    <dl class="prod__stats">
+      {p.stats.map((s) => (
+        <div class="prod__stat">
+          <dt>
+            <span data-count={counts(s.value) ? '' : undefined}>{s.value}</span>
+            {s.unit && <small>{s.unit}</small>}
+          </dt>
+          <dd>{s.label}</dd>
+          {'plan' in s && s.plan && (
+            <div class="prod__meter" aria-hidden="true" style={`--now:${(s.now / s.plan).toFixed(3)}`}>
+              <span class="prod__meter-fill"></span>
+              <span class="prod__meter-end">2030 · {s.plan}</span>
+            </div>
+          )}
+        </div>
+      ))}
+    </dl>
   </div>
 </section>
 
+<script>
+  // Fan and meter play once when they come into view; without JS or with reduced motion they simply rest open.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-prod-in]').forEach((el) => {
+    if (reduce) return;
+    el.classList.add('is-armed');
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      el.classList.add('is-in');
+    }, { threshold: 0.35 });
+    io.observe(el);
+  });
+</script>
+
 <style>
   .prod { overflow: hidden; }
-  .prod__head { display: grid; gap: 24px; }
   .prod .eyebrow { color: rgba(255, 255, 255, 0.9); }
-  .prod__title { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: clamp(20px, 3vw, 48px); row-gap: 12px; }
+
+  /* ---- head: Top 3 + fan of carpets ---- */
+  .prod__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .prod__intro { display: grid; gap: 24px; }
+  .prod__title { display: grid; gap: 16px; }
   .prod__top {
-    font-size: clamp(104px, 17vw, 260px); font-weight: 700; line-height: 0.78; letter-spacing: -0.055em;
+    font-size: clamp(104px, 15vw, 232px); font-weight: 700; line-height: 0.8; letter-spacing: -0.055em;
     color: var(--sand); white-space: nowrap;
   }
-  .prod__tl { flex: 1 1 320px; max-width: 13em; font-size: clamp(28px, 3.4vw, 52px); line-height: 1.05; letter-spacing: -0.03em; padding-bottom: 0.08em; }
-  .prod__lead { max-width: 680px; color: rgba(255, 255, 255, 0.82); }
+  .prod__tl { max-width: 13em; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.05; letter-spacing: -0.03em; }
+  .prod__lead { max-width: 600px; color: rgba(255, 255, 255, 0.82); }
 
-  /* ---- one company, one set of figures ---- */
+  .prod__fan { position: relative; height: clamp(340px, 36vw, 540px); }
+  .prod__card {
+    position: absolute; left: 50%; top: 50%; width: 56%; aspect-ratio: 3 / 4; margin: 0;
+    border-radius: 20px; overflow: hidden; background: var(--blue-deep);
+    box-shadow: 0 30px 60px -30px rgba(2, 10, 40, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r));
+    transition: transform 1.2s var(--ease) var(--d, 0s);
+  }
+  .prod__card img { width: 100%; height: 100%; object-fit: cover; }
+  .prod__card--left { --x: -42%; --y: 6%; --r: -11deg; --d: 0.08s; }
+  .prod__card--right { --x: 42%; --y: 6%; --r: 11deg; --d: 0.08s; }
+  .prod__card--mid { --x: 0%; --y: -4%; --r: 0deg; }
+  /* stacked until the head scrolls in, then the outer two swing out */
+  .prod__fan.is-armed:not(.is-in) .prod__card { --x: 0%; --y: 8%; --r: 0deg; }
+  .prod__fan.is-armed:not(.is-in) .prod__card--left { --r: -3deg; }
+  .prod__fan.is-armed:not(.is-in) .prod__card--right { --r: 3deg; }
+  @media (hover: hover) {
+    .prod__fan.is-in .prod__card { transition-delay: 0s; transition-duration: 0.6s; }
+    .prod__fan.is-in .prod__card:hover { transform: translate(-50%, -50%) translate(var(--x), calc(var(--y) - 4%)) rotate(var(--r)) scale(1.03); z-index: 4; }
+  }
+
+  /* ---- products ribbon ---- */
+  .prod__marquee {
+    margin-top: clamp(64px, 8vw, 120px); padding-block: clamp(20px, 2.4vw, 32px); overflow: hidden;
+    border-block: 1px solid rgba(255, 255, 255, 0.18);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .prod__track { display: flex; width: max-content; animation: prod-marquee 38s linear infinite; }
+  .prod__marquee:hover .prod__track { animation-play-state: paused; }
+  .prod__item {
+    display: inline-flex; align-items: center; gap: clamp(20px, 2.4vw, 40px); padding-right: clamp(20px, 2.4vw, 40px);
+    font-size: clamp(36px, 5vw, 80px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; white-space: nowrap; color: var(--sand);
+  }
+  .prod__star { width: 0.38em; height: 0.38em; fill: var(--coral); flex: none; }
+  @keyframes prod-marquee { to { transform: translateX(-50%); } }
+
+  /* ---- figures ---- */
   .prod__body {
     display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start;
-    margin-top: clamp(56px, 7vw, 104px); padding-top: clamp(32px, 4vw, 56px); border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: clamp(56px, 7vw, 104px);
   }
   .prod__sum { display: flex; align-items: baseline; gap: 12px; }
-  .prod__big { font-size: clamp(96px, 12vw, 184px); font-weight: 700; letter-spacing: -0.055em; line-height: 0.85; color: var(--sand); }
+  .prod__big { font-size: clamp(96px, 12vw, 184px); font-weight: 700; letter-spacing: -0.055em; line-height: 0.85; color: #fff; }
   .prod__unit { font-size: clamp(26px, 2.8vw, 44px); font-weight: 500; color: var(--sand); }
   .prod__label { margin-top: 16px; font-size: clamp(18px, 1.5vw, 22px); color: rgba(255, 255, 255, 0.82); }
-  .prod__products { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
-  .prod__products li { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); font-size: 15px; font-weight: 500; }
+  .prod__fields {
+    display: flex; align-items: center; gap: 16px; margin-top: 28px; padding: 16px 20px; max-width: 460px;
+    border-radius: var(--r-m); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 16px; line-height: 1.4; color: rgba(255, 255, 255, 0.85);
+  }
+  .prod__fields svg { width: 48px; flex: none; fill: none; stroke: var(--sand); stroke-width: 1.6; }
+  .prod__fields b { font-size: 22px; font-weight: 600; color: #fff; white-space: nowrap; }
 
   .prod__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
   .prod__stat { padding: 0 24px 32px 0; }
@@ -73,9 +160,20 @@ const counts = (v: string) => /^\d+\+?$/.test(v) && !/^(19|20)\d\d$/.test(v);
   .prod__stat dt small { margin-left: 6px; font-size: 0.4em; font-weight: 500; letter-spacing: 0; color: var(--sand); }
   .prod__stat dd { margin: 14px 0 0; max-width: 260px; font-size: 16px; line-height: 1.45; color: rgba(255, 255, 255, 0.78); }
 
-  @media (max-width: 899px) { .prod__body { grid-template-columns: 1fr; } }
+  /* machines today vs the 2030 plan */
+  .prod__meter { position: relative; margin-top: 18px; height: 8px; max-width: 280px; border-radius: 99px; background: rgba(255, 255, 255, 0.16); }
+  .prod__meter-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--now) * 100%); border-radius: inherit; background: var(--sand); transition: width 1.6s var(--ease) 0.3s; }
+  .prod__meter-end { position: absolute; right: 0; top: 14px; font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.7); }
+  .prod__body.is-armed:not(.is-in) .prod__meter-fill { width: 0; }
+
+  @media (max-width: 899px) {
+    .prod__head, .prod__body { grid-template-columns: 1fr; }
+    .prod__fan { height: clamp(300px, 78vw, 460px); max-width: 560px; width: 100%; justify-self: center; }
+  }
   @media (max-width: 639px) {
     .prod__stat { padding-right: 12px; }
     .prod__stat:nth-child(2n) { padding-left: 16px; }
+    .prod__card { width: 52%; }
   }
+  @media (prefers-reduced-motion: reduce) { .prod__track { animation: none; } }
 </style>
