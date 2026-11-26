@@ -10,7 +10,7 @@ const benefitImgs = [47, 44, 49, 46, 48, 45];
 const vacancyIcons = [42, 43, 50];
 ---
 <PageHero lang={lang} title={c.title} lead={c.text} crumbs={[{ label: t.nav.career, path: 'career' }]} image="/images/optimized/914c2190074e090e5a77-1920.webp" position="50% 40%">
-  <div slot="aside"><a class="btn btn--coral" href="#vacancies">{c.vacanciesTitle}<span class="arr" aria-hidden="true">↓</span></a></div>
+  <div slot="aside"><a class="btn btn--sand" href="#vacancies">{c.vacanciesTitle}<span class="arr" aria-hidden="true">↓</span></a></div>
 </PageHero>
 
 <CycleBlock lang={lang} />
@@ -78,7 +78,7 @@ const vacancyIcons = [42, 43, 50];
               <h3 class="h3">{v.title}</h3>
               <p>{v.text}</p>
               <div class="btn-row">
-                <a class="btn btn--coral" href="#resume" data-close>{c.submit}</a>
+                <a class="btn btn--sand" href="#resume" data-close>{c.submit}</a>
                 <button class="btn btn--ghost" type="button" data-close>{c.close}</button>
               </div>
             </div>
@@ -107,30 +107,30 @@ const vacancyIcons = [42, 43, 50];
         <span>{c.fieldResume}</span>
         <input name="resume" type="file" accept="application/pdf" required />
       </label>
-      <button class="btn btn--coral" type="submit">{c.submit}<span class="arr" aria-hidden="true">→</span></button>
+      <button class="btn btn--sand" type="submit">{c.submit}<span class="arr" aria-hidden="true">→</span></button>
       <p class="form__note">{c.consent}</p>
     </form>
   </div>
 </section>
 
 <style>
-  .cv-n { font-weight: 600; color: var(--coral); font-size: 14px; }
+  .cv-n { font-weight: 600; color: var(--blue); font-size: 14px; }
   .vac__top { display: flex; justify-content: space-between; align-items: start; }
   .vac__top img { width: 64px; height: 64px; object-fit: contain; }
   .vac__btn { border: 0; background-color: transparent; cursor: pointer; padding: 0 0 2px; align-self: start; margin-top: auto; }
   .vac__dlg { border: 0; border-radius: var(--r-l); padding: 0; max-width: 560px; width: calc(100% - 32px); }
-  .vac__dlg::backdrop { background: rgba(10, 15, 30, 0.55); backdrop-filter: blur(4px); }
+  .vac__dlg::backdrop { background: rgba(9, 53, 130, 0.55); backdrop-filter: blur(4px); }
   .vac__dlg-in { padding: 40px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
   .vac__dlg-in p { color: var(--ink-2); }
   .form-lead { color: rgba(255,255,255,0.85); }
   .form { background: #fff; color: var(--ink); border-radius: var(--r-l); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px; }
   .fld { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: var(--ink-2); flex: 1; }
   .fld input { height: 52px; border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; font-size: 16px; background: var(--surface-2); transition: border-color var(--t-fast), background-color var(--t-fast); }
-  .fld input:hover { border-color: #cfcfd4; }
+  .fld input:hover { border-color: var(--sand); }
   .fld input:focus { outline: none; border-color: var(--blue); background: #fff; }
   .fld--file input { height: auto; padding: 12px 16px; }
   .fld--file input::file-selector-button { margin-right: 14px; height: 36px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--blue-soft); color: var(--blue); font: inherit; font-weight: 500; cursor: pointer; transition: background-color var(--t-fast); }
-  .fld--file input::file-selector-button:hover { background: #d9e3fa; }
+  .fld--file input::file-selector-button:hover { background: var(--blue-tint); }
   .fld-row { display: flex; gap: 16px; }
   .form .btn { align-self: flex-start; }
   .form__note { font-size: 13px; color: var(--muted); line-height: 1.5; }

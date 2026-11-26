@@ -114,15 +114,15 @@ const heading = label ?? { uz: 'SAG Group yetkazib berish yo‘nalishlari', ru: 
 <style>
   .rmap { position: relative; margin: 0; }
   .rmap svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .rmap__land { fill: #fbfbfc; stroke: #c4c7cc; stroke-width: 1; stroke-dasharray: 4 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .rmap__route { fill: none; stroke: #b9bcc2; stroke-width: 1.3; stroke-dasharray: 6 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .rmap__land { fill: var(--cream); stroke: var(--sand); stroke-width: 1; stroke-dasharray: 4 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .rmap__route { fill: none; stroke: var(--sand); stroke-width: 1.3; stroke-dasharray: 6 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .rmap__halo { fill: rgba(9, 66, 195, 0.1); }
-  .rmap__dot { fill: #3f8df0; }
+  .rmap__dot { fill: var(--blue); }
   .rmap__halo--hub { fill: rgba(9, 66, 195, 0.14); }
   .rmap__dot--hub { fill: var(--blue); }
-  .rmap__pulse { fill: none; stroke: var(--blue); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: rmap-pulse 2.4s var(--ease) infinite; }
+  .rmap__pulse { fill: none; stroke: var(--blue); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: rmap-pulse 3.6s var(--ease) infinite; }
   .rmap__plane use { fill: var(--blue); }
-  @keyframes rmap-pulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(3.2); opacity: 0; } }
+  @keyframes rmap-pulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.2); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .rmap__pulse { animation: none; opacity: 0; } }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
