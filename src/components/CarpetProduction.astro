@@ -1,0 +1,126 @@
+---
+import { getDict, href, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const p = t.home.production;
+const cards = [
+  { id: 'sag', ...p.sag },
+  { id: 'sag-flooring', ...p.flooring },
+] as const;
+// Whole numbers count up on scroll; years and decimals stay as they are.
+const counts = (v: string) => /^\d+\+?$/.test(v) && !/^(19|20)\d\d$/.test(v);
+---
+<section class="section section--blue prod">
+  <div class="wrap">
+    <header class="prod__head">
+      <span class="eyebrow eyebrow--light">{p.eyebrow}</span>
+      <h2 class="prod__title">
+        <span class="prod__top">{p.top}</span>
+        <span class="prod__tl">{p.title}</span>
+      </h2>
+      <p class="lead prod__lead">{p.text}</p>
+    </header>
+
+    <div class="prod__total">
+      <div class="prod__sum">
+        <span class="prod__big" data-count>{p.total.value}</span>
+        <span class="prod__unit">{p.unit}</span>
+      </div>
+      <p class="prod__sumlabel">{p.total.label}</p>
+      <div class="prod__bar" aria-hidden="true">
+        {cards.map((c) => (
+          <span class={`prod__seg prod__seg--${c.id}`} style={`flex-grow:${c.capacity}`}>
+            <b>{c.name}</b> {c.capacity} {p.unit}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="prod__cards">
+      {cards.map((c) => (
+        <article class={`pcard pcard--${c.id}`}>
+          <div class="pcard__head">
+            <h3 class="pcard__name">{c.name}</h3>
+            <p class="pcard__tag">{c.tagline}</p>
+          </div>
+          <ul class="pcard__products">{c.products.map((x) => <li>{x}</li>)}</ul>
+          <div class="pcard__cap">
+            <span class="pcard__big" data-count>{c.capacity}</span>
+            <span class="pcard__unit">{p.unit}</span>
+            <p class="pcard__per">{c.per}</p>
+          </div>
+          <dl class="pcard__stats">
+            {c.stats.map((s) => (
+              <div class="pcard__stat">
+                <dt>
+                  <span data-count={counts(s.value) ? '' : undefined}>{s.value}</span>
+                  {s.unit && <small>{s.unit}</small>}
+                </dt>
+                <dd>{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+          <a class="link pcard__more" href={href(lang, `companies#${c.id}`)}>{t.ui.more}<span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .prod { overflow: hidden; }
+  .prod__head { display: grid; gap: 24px; }
+  .prod .eyebrow { color: rgba(255, 255, 255, 0.9); }
+  .prod__title { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: clamp(20px, 3vw, 48px); row-gap: 12px; }
+  .prod__top {
+    font-size: clamp(104px, 17vw, 260px); font-weight: 700; line-height: 0.78; letter-spacing: -0.055em;
+    color: var(--sand); white-space: nowrap;
+  }
+  .prod__tl { flex: 1 1 320px; max-width: 13em; font-size: clamp(28px, 3.4vw, 52px); line-height: 1.05; letter-spacing: -0.03em; padding-bottom: 0.08em; }
+  .prod__lead { max-width: 680px; color: rgba(255, 255, 255, 0.82); }
+
+  /* ---- 30 = 20 + 10 ---- */
+  .prod__total { margin-top: clamp(56px, 7vw, 104px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid rgba(255, 255, 255, 0.2); }
+  .prod__sum { display: flex; align-items: baseline; gap: 12px; }
+  .prod__big { font-size: clamp(72px, 9vw, 140px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.9; }
+  .prod__unit { font-size: clamp(24px, 2.6vw, 40px); font-weight: 500; color: var(--sand); }
+  .prod__sumlabel { margin-top: 12px; color: rgba(255, 255, 255, 0.78); font-size: 18px; }
+  .prod__bar { display: flex; gap: 6px; margin-top: 28px; height: 56px; }
+  .prod__seg { display: flex; align-items: center; gap: 6px; padding: 0 20px; border-radius: 14px; font-size: 15px; white-space: nowrap; overflow: hidden; }
+  .prod__seg b { font-weight: 600; }
+  .prod__seg--sag { background: var(--sand); color: var(--blue-deep); }
+  .prod__seg--sag-flooring { background: rgba(255, 255, 255, 0.92); color: var(--blue-deep); }
+
+  /* ---- company cards ---- */
+  .prod__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+  /* Rows are shared across both cards so the two capacities and grids line up. */
+  .pcard {
+    display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 24px; align-content: start; padding: clamp(24px, 3vw, 40px);
+    border-radius: var(--r-l); background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: background var(--t-med) var(--ease), transform var(--t-med) var(--ease);
+  }
+  .pcard:hover { background: rgba(255, 255, 255, 0.11); transform: translateY(-2px); }
+  .pcard__name { font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.03em; }
+  .pcard__tag { margin-top: 6px; color: var(--sand); font-size: 17px; }
+  .pcard__products { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .pcard__products li { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); font-size: 14px; font-weight: 500; }
+  .pcard__cap { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+  .pcard__big { font-size: clamp(64px, 7vw, 104px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.9; color: var(--sand); }
+  .pcard__unit { font-size: clamp(22px, 2vw, 30px); font-weight: 500; color: var(--sand); }
+  .pcard__per { flex-basis: 100%; margin-top: 8px; color: rgba(255, 255, 255, 0.78); }
+  .pcard__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+  .pcard__stat { padding: 20px 16px 4px 0; }
+  .pcard__stat:nth-child(2n) { padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, 0.18); }
+  .pcard__stat:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.18); margin-top: 16px; }
+  .pcard__stat dt { font-size: clamp(34px, 3.2vw, 48px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .pcard__stat dt small { margin-left: 4px; font-size: 0.45em; font-weight: 500; letter-spacing: 0; color: var(--sand); }
+  .pcard__stat dd { margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: rgba(255, 255, 255, 0.75); }
+  .pcard__more { align-self: end; justify-self: start; color: #fff; }
+
+  @media (max-width: 899px) { .prod__cards { grid-template-columns: 1fr; } }
+  @media (max-width: 639px) {
+    .prod__bar { flex-direction: column; height: auto; }
+    .prod__seg { height: 48px; flex-grow: 0 !important; }
+  }
+</style>
