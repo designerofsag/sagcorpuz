@@ -3,6 +3,7 @@ import PageHero from '../components/PageHero.astro';
 import CycleBlock from '../components/CycleBlock.astro';
 import DirectionsGrid from '../components/DirectionsGrid.astro';
 import CtaCards from '../components/CtaCards.astro';
+import RouteMap from '../components/RouteMap.astro';
 import { getDict, img, type Lang } from '../data/site';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -10,19 +11,19 @@ const t = getDict(lang);
 const a = t.about;
 const scaleImgs = [39, 40, 38];
 ---
-<PageHero lang={lang} title={a.title} lead={a.p1} lead2={a.p2} crumbs={[{ label: t.nav.about, path: 'about' }]} image={img(34)} imageAlt={a.heroAlt} ratio="3231 / 1078" />
+<PageHero lang={lang} title={a.title} lead={a.p1} lead2={a.p2} crumbs={[{ label: t.nav.about, path: 'about' }]} image={img(34)} imageAlt={a.heroAlt} ratio="3231 / 1078" whole />
 
 <CycleBlock lang={lang} />
 
 <section class="section">
   <div class="wrap">
-    <div class="split split--center">
-      <div class="stack">
+    <div class="head">
+      <div>
         <h2 class="h2">{a.export.title}</h2>
         <p class="lead">{a.export.text}</p>
       </div>
-      <div class="map"><img src={img(33)} alt={a.export.mapAlt} loading="lazy" /></div>
     </div>
+    <div class="map"><RouteMap lang={lang} label={a.export.mapAlt} /></div>
   </div>
 </section>
 
@@ -62,8 +63,6 @@ const scaleImgs = [39, 40, 38];
 <CtaCards lang={lang} />
 
 <style>
-  .map { background: #fff; border-radius: var(--r-l); }
-  .map img { width: 100%; height: auto; }
   .lead--light { color: rgba(255,255,255,0.85); }
   .eyebrow--light { color: #fff; }
   .vid { border-radius: var(--r-l); }

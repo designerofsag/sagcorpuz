@@ -1,52 +1,74 @@
 ---
 /**
- * World map with dashed coastlines and animated flight routes from Tashkent.
+ * World map with export markets highlighted and planes flying to them from Samarkand.
  * Geometry is projected at build time (d3-geo + world-atlas), so the page
- * ships a plain inline SVG plus a tiny script that flies the planes.
+ * ships a plain inline SVG plus a small script for the planes and the hover state.
+ * To add or remove a market edit `markets` below (`iso` is the ISO 3166-1 numeric code).
  */
 import { geoPath } from 'd3-geo';
 import { geoMiller } from 'd3-geo-projection';
 import { feature } from 'topojson-client';
-import land110 from 'world-atlas/land-110m.json';
+import world from 'world-atlas/countries-110m.json';
 import type { Lang } from '../data/site';
 
 interface Props { lang: Lang; label?: string; }
 const { lang, label } = Astro.props;
 
 const W = 1600;
+const ANTARCTICA = '010';
+const UZBEKISTAN = '860';
 
-// Land without Antarctica.
-const landFc = feature(land110 as any, (land110 as any).objects.land) as any;
-const polys = landFc.features.flatMap((f: any) =>
-  f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates],
-);
-const kept = polys.filter((rings: number[][][]) => Math.max(...rings[0].map((c) => c[1])) > -55);
-const landGeo = { type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: kept } } as any;
+type LngLat = [number, number];
+type Names = Record<Lang, string>;
+/** `to` is where the plane lands, `at` is where the name sits (only for markets with room for one). */
+type Market = { iso: string; to: LngLat; at?: LngLat; name: Names };
 
-const projection = geoMiller().fitWidth(W, landGeo);
-const path = geoPath(projection).digits(1);
-const [[, y0], [, y1]] = path.bounds(landGeo);
-const H = Math.ceil(y1 - y0) + 24;
-projection.translate([projection.translate()[0], projection.translate()[1] - y0 + 12]);
-const landD = path(landGeo) ?? '';
-
-type City = { id: string; ll: [number, number]; name: Record<Lang, string> };
-const hub: City = { id: 'tas', ll: [69.24, 41.31], name: { uz: 'Toshkent', ru: 'Ташкент', en: 'Tashkent' } };
-const cities: City[] = [
-  { id: 'usa', ll: [-74.0, 40.71], name: { uz: 'AQSh', ru: 'США', en: 'USA' } },
-  { id: 'rus', ll: [37.62, 55.75], name: { uz: 'Rossiya', ru: 'Россия', en: 'Russia' } },
-  { id: 'jpn', ll: [139.69, 35.69], name: { uz: 'Yaponiya', ru: 'Япония', en: 'Japan' } },
-  { id: 'kaz', ll: [71.43, 51.13], name: { uz: 'Qozog‘iston', ru: 'Казахстан', en: 'Kazakhstan' } },
-  { id: 'kgz', ll: [74.59, 42.87], name: { uz: 'Qirg‘iziston', ru: 'Кыргызстан', en: 'Kyrgyzstan' } },
-  { id: 'tjk', ll: [68.79, 38.56], name: { uz: 'Tojikiston', ru: 'Таджикистан', en: 'Tajikistan' } },
-  { id: 'tkm', ll: [58.38, 37.95], name: { uz: 'Turkmaniston', ru: 'Туркменистан', en: 'Turkmenistan' } },
+const hub = {
+  ll: [66.97, 39.65] as LngLat,
+  name: { uz: 'Samarqand', ru: 'Самарканд', en: 'Samarkand' } as Names,
+  country: { uz: 'Özbekiston', ru: 'Узбекистан', en: 'Uzbekistan' } as Names,
+};
+const markets: Market[] = [
+  { iso: '840', to: [-74.0, 40.71], at: [-99, 39.5], name: { uz: 'AQŞ', ru: 'США', en: 'USA' } },
+  { iso: '276', to: [13.4, 52.52], name: { uz: 'Germaniya', ru: 'Германия', en: 'Germany' } },
+  { iso: '804', to: [30.52, 50.45], name: { uz: 'Ukraina', ru: 'Украина', en: 'Ukraine' } },
+  { iso: '643', to: [37.62, 55.75], at: [98, 63], name: { uz: 'Rossiya', ru: 'Россия', en: 'Russia' } },
+  { iso: '156', to: [116.4, 39.9], at: [104, 32.5], name: { uz: 'Xitoy', ru: 'Китай', en: 'China' } },
+  { iso: '398', to: [71.43, 51.13], name: { uz: 'Qozoğiston', ru: 'Казахстан', en: 'Kazakhstan' } },
+  { iso: '417', to: [74.59, 42.87], name: { uz: 'Qirğiziston', ru: 'Кыргызстан', en: 'Kyrgyzstan' } },
+  { iso: '762', to: [71.55, 37.49], name: { uz: 'Tojikiston', ru: 'Таджикистан', en: 'Tajikistan' } },
+  { iso: '795', to: [58.38, 37.95], name: { uz: 'Turkmaniston', ru: 'Туркменистан', en: 'Turkmenistan' } },
+  { iso: '004', to: [69.17, 34.53], name: { uz: 'Afğoniston', ru: 'Афганистан', en: 'Afghanistan' } },
+  { iso: '031', to: [49.87, 40.41], name: { uz: 'Ozarbayjon', ru: 'Азербайджан', en: 'Azerbaijan' } },
+  { iso: '051', to: [44.51, 40.18], name: { uz: 'Armaniston', ru: 'Армения', en: 'Armenia' } },
 ];
 
-const r1 = (n: number) => Math.round(n * 10) / 10;
-const [hx, hy] = projection(hub.ll)!;
+const fc = feature(world as any, (world as any).objects.countries) as any;
+const countries = fc.features.filter((f: any) => f.id !== ANTARCTICA);
+const all = { type: 'FeatureCollection', features: countries } as any;
 
-const routes = cities.map((c) => {
-  const [x, y] = projection(c.ll)!;
+const projection = geoMiller().fitWidth(W, all);
+const path = geoPath(projection).digits(1);
+const [[, y0], [, y1]] = path.bounds(all);
+const H = Math.ceil(y1 - y0) + 24;
+projection.translate([projection.translate()[0], projection.translate()[1] - y0 + 12]);
+
+const marketIso = new Set(markets.map((m) => m.iso));
+const byIso = (iso: string) => path(countries.find((f: any) => f.id === iso)) ?? '';
+// Everything we do not export to is one quiet background path.
+const restD = countries
+  .filter((f: any) => f.id !== UZBEKISTAN && !marketIso.has(f.id))
+  .map((f: any) => path(f) ?? '')
+  .join('');
+
+const r1 = (n: number) => Math.round(n * 10) / 10;
+const pct = ([x, y]: LngLat) => `left:${((x / W) * 100).toFixed(2)}%;top:${((y / H) * 100).toFixed(2)}%`;
+const [hx, hy] = projection(hub.ll)!;
+// The callout hangs over the Indian Ocean, clear of the crowded region around Uzbekistan.
+const callY = projection([hub.ll[0], 6])![1];
+
+const routes = markets.map((m) => {
+  const [x, y] = projection(m.to)!;
   const dx = x - hx, dy = y - hy;
   const dist = Math.hypot(dx, dy);
   // Perpendicular bowed "upwards" (or to the left when the route is vertical).
@@ -55,82 +77,151 @@ const routes = cities.map((c) => {
   const bow = dist * (dist < 80 ? 0.45 : 0.28);
   const cx = (hx + x) / 2 + nx * bow, cy = (hy + y) / 2 + ny * bow;
   return {
-    ...c,
+    ...m,
     x: r1(x), y: r1(y),
     short: dist < 80,
+    // Names of close neighbours open away from Samarkand so they never cover it.
+    side: dist < 80 && !(dy < 0 && Math.abs(dy) > Math.abs(dx)) ? (dx > 0 ? 'to-right' : 'to-left') : '',
+    tag: pct(m.at ? projection(m.at)! : [x, y]),
+    shape: byIso(m.iso),
     d: `M${r1(hx)} ${r1(hy)}Q${r1(cx)} ${r1(cy)} ${r1(x)} ${r1(y)}`,
   };
 });
 
-const heading = label ?? { uz: 'SAG Group yetkazib berish yo‘nalishlari', ru: 'Направления поставок SAG Group', en: 'SAG Group delivery routes' }[lang];
+const heading = label ?? { uz: 'SAG Group eksport yönalişlari', ru: 'Экспортные направления SAG Group', en: 'SAG Group export routes' }[lang];
 ---
 <figure class="rmap" data-route-map>
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="rmap-t">
-    <title id="rmap-t">{heading}: {hub.name[lang]} → {cities.map((c) => c.name[lang]).join(', ')}</title>
-    <defs>
-      <linearGradient id="rmap-fade" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0.7" stop-color="#fff" stop-opacity="0" />
-        <stop offset="1" stop-color="#fff" stop-opacity="0.9" />
-      </linearGradient>
-      <symbol id="rmap-plane" viewBox="-12 -12 24 24" overflow="visible">
-        <path d="M11 0c0-1.1-.9-1.6-2-1.6H3.6L-2.6-10H-5L-1.6-1.6H-6.4L-8.8-4.6H-10.6L-9 0-10.6 4.6H-8.8L-6.4 1.6H-1.6L-5 10H-2.6L3.6 1.6H9c1.1 0 2-.5 2-1.6Z" />
-      </symbol>
-    </defs>
+  <div class="rmap__stage">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="rmap-t">
+      <title id="rmap-t">{heading}: {hub.name[lang]} → {markets.map((m) => m.name[lang]).join(', ')}</title>
+      <defs>
+        <symbol id="rmap-plane" viewBox="-12 -12 24 24" overflow="visible">
+          <path d="M11 0c0-1.1-.9-1.6-2-1.6H3.6L-2.6-10H-5L-1.6-1.6H-6.4L-8.8-4.6H-10.6L-9 0-10.6 4.6H-8.8L-6.4 1.6H-1.6L-5 10H-2.6L3.6 1.6H9c1.1 0 2-.5 2-1.6Z" />
+        </symbol>
+      </defs>
 
-    <path class="rmap__land" d={landD} />
-    <rect x="0" y="0" width={W} height={H} fill="url(#rmap-fade)" />
+      <path class="rmap__rest" d={restD} />
+      {routes.map((r) => <path class="rmap__market" d={r.shape} data-c={r.iso} />)}
+      <path class="rmap__uz" d={byIso(UZBEKISTAN)} data-c="hub" />
 
-    <g class="rmap__routes">
-      {routes.map((r) => <path class="rmap__route" d={r.d} data-route={r.id} />)}
-    </g>
+      <line class="rmap__lead" x1={r1(hx)} y1={r1(hy)} x2={r1(hx)} y2={r1(callY)} />
 
-    <g class="rmap__dots">
+      {routes.map((r) => <path class="rmap__route" d={r.d} data-route={r.iso} data-c={r.iso} />)}
+
       {routes.map((r) => (
         <g transform={`translate(${r.x} ${r.y})`}>
-          <circle class="rmap__halo" r={r.short ? 6 : 11} />
-          <circle class="rmap__dot" r={r.short ? 3 : 4.6} />
+          <circle class="rmap__dot" r={r.short ? 3 : 4.6} data-c={r.iso} />
         </g>
       ))}
-      <g class="rmap__hub" transform={`translate(${r1(hx)} ${r1(hy)})`}>
-        <circle class="rmap__pulse" r="6" />
-        <circle class="rmap__halo rmap__halo--hub" r="9" />
-        <circle class="rmap__dot rmap__dot--hub" r="4.6" />
-      </g>
-    </g>
 
-    <g class="rmap__planes">
       {routes.map((r) => (
-        <g class="rmap__plane" data-plane={r.id} data-short={r.short ? '' : undefined} opacity="0">
-          <use href="#rmap-plane" x={r.short ? -6 : -10} y={r.short ? -6 : -10} width={r.short ? 12 : 20} height={r.short ? 12 : 20} />
+        <g class="rmap__plane" data-plane={r.iso} data-c={r.iso} opacity="0">
+          <use href="#rmap-plane" x={r.short ? -7 : -11} y={r.short ? -7 : -11} width={r.short ? 14 : 22} height={r.short ? 14 : 22} />
         </g>
       ))}
-    </g>
-  </svg>
-  <figcaption class="sr-only">
-    {heading}: {routes.map((r) => `${hub.name[lang]} → ${r.name[lang]}`).join('; ')}
-  </figcaption>
+
+      <g class="rmap__hub" transform={`translate(${r1(hx)} ${r1(hy)})`} data-c="hub">
+        <circle class="rmap__pulse" r="8" />
+        <circle class="rmap__pulse rmap__pulse--late" r="8" />
+        <circle class="rmap__core" r="6" />
+      </g>
+    </svg>
+
+    {routes.map((r) => (
+      <span class:list={['rmap__tag', r.at ? 'is-fixed' : 'is-tip', r.side]} style={r.tag} data-c={r.iso} aria-hidden="true">{r.name[lang]}</span>
+    ))}
+    <span class="rmap__call" style={pct([hx, callY])} data-c="hub" aria-hidden="true">
+      <b>{hub.name[lang]}</b><i>{hub.country[lang]}</i>
+    </span>
+  </div>
+
+  <ul class="rmap__list">
+    <li><button type="button" class="rmap__chip rmap__chip--hub" data-c="hub">{hub.name[lang]}</button></li>
+    {routes.map((r) => <li><button type="button" class="rmap__chip" data-c={r.iso}>{r.name[lang]}</button></li>)}
+  </ul>
 </figure>
 
 <style>
-  .rmap { position: relative; margin: 0; }
-  .rmap svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .rmap__land { fill: #fbfbfc; stroke: #c4c7cc; stroke-width: 1; stroke-dasharray: 4 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .rmap__route { fill: none; stroke: #b9bcc2; stroke-width: 1.3; stroke-dasharray: 6 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-  .rmap__halo { fill: rgba(9, 66, 195, 0.1); }
-  .rmap__dot { fill: #3f8df0; }
-  .rmap__halo--hub { fill: rgba(9, 66, 195, 0.14); }
-  .rmap__dot--hub { fill: var(--blue); }
-  .rmap__pulse { fill: none; stroke: var(--blue); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: rmap-pulse 2.4s var(--ease) infinite; }
-  .rmap__plane use { fill: var(--blue); }
-  @keyframes rmap-pulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(3.2); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .rmap__pulse { animation: none; opacity: 0; } }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* --k keeps planes and dots legible when the 1600-unit drawing is shown small (set by the script). */
+  .rmap { --k: 1; margin: 0; }
+  .rmap__stage { position: relative; }
+  .rmap svg { display: block; width: 100%; height: auto; }
+  .rmap__rest { fill: #e8ebf0; stroke: #c3c9d3; stroke-width: 0.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .rmap__market { fill: #b9ccf3; stroke: #fff; stroke-width: 0.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill var(--t-fast) var(--ease); }
+  .rmap__uz { fill: var(--coral); stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 7px rgba(235, 107, 76, 0.75)); transition: fill var(--t-fast) var(--ease); }
+  .rmap__lead { stroke: var(--coral); stroke-width: 1.5; vector-effect: non-scaling-stroke; pointer-events: none; }
+  .rmap__route { fill: none; stroke: var(--blue); stroke-opacity: 0.6; stroke-width: 1.4; stroke-dasharray: 6 5; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: none; transition: stroke-opacity var(--t-fast) var(--ease), stroke-width var(--t-fast) var(--ease); }
+  .rmap__dot { fill: var(--blue); stroke: #fff; stroke-width: 1; transform: scale(var(--k)); pointer-events: none; }
+  .rmap__plane { pointer-events: none; transition: opacity var(--t-fast) var(--ease); }
+  .rmap__plane use { fill: var(--blue-deep); transform: scale(var(--k)); }
+  .rmap__core { fill: #fff; stroke: var(--coral-deep); stroke-width: 3.5; transform: scale(var(--k)); }
+  .rmap__pulse { fill: none; stroke: var(--coral-deep); stroke-width: 2; vector-effect: non-scaling-stroke; animation: rmap-pulse 2.6s var(--ease) infinite; }
+  .rmap__pulse--late { animation-delay: 1.3s; }
+  @keyframes rmap-pulse { 0% { transform: scale(var(--k)); opacity: 0.9; } 100% { transform: scale(calc(var(--k) * 4.5)); opacity: 0; } }
+
+  .rmap__tag { position: absolute; translate: -50% -50%; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--blue-deep); pointer-events: none; transition: opacity var(--t-fast) var(--ease); }
+  .rmap__tag.is-tip, .rmap__tag.is-active { padding: 6px 9px; border-radius: 8px; background: var(--blue-deep); color: #fff; }
+  .rmap__tag.is-tip { translate: -50% calc(-100% - 12px); opacity: 0; z-index: 2; }
+  .rmap__tag.is-tip.to-right { translate: 12px -50%; }
+  .rmap__tag.is-tip.to-left { translate: calc(-100% - 12px) -50%; }
+  .rmap__tag.is-tip.is-active { opacity: 1; }
+  .rmap__call { position: absolute; translate: -50% 0; display: grid; gap: 3px; padding: 9px 14px; border-radius: 12px; background: var(--coral); color: #fff; text-align: center; line-height: 1.1; white-space: nowrap; cursor: default; box-shadow: 0 10px 24px -10px rgba(217, 88, 58, 0.8); transition: scale var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+  .rmap__call b { font-size: 16px; font-weight: 600; }
+  .rmap__call i { font-size: 12px; font-style: normal; }
+
+  .rmap__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .rmap__chip { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+  .rmap__chip.is-active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .rmap__chip--hub { border-color: var(--coral); color: var(--coral-deep); }
+  .rmap__chip--hub.is-active { background: var(--coral); border-color: var(--coral); }
+
+  /* Hover, focus or tap: one market (or the hub) steps forward, the other flights step back. */
+  .rmap__market.is-active { fill: #7ea2ea; }
+  .rmap__uz.is-active { fill: var(--coral-deep); }
+  .rmap__call.is-active { scale: 1.08; background: var(--coral-deep); }
+  .rmap__route.is-active, .rmap.is-hub .rmap__route { stroke-opacity: 1; stroke-width: 2.2; }
+  .rmap.is-market .rmap__route:not(.is-active) { stroke-opacity: 0.15; }
+  .rmap.is-market .rmap__plane:not(.is-active) { opacity: 0.12; }
+
+  @media (max-width: 767px) {
+    .rmap__tag.is-fixed:not(.is-active) { opacity: 0; }
+    .rmap__call { padding: 6px 10px; border-radius: 9px; }
+    .rmap__call b { font-size: 13px; }
+    .rmap__call i { font-size: 10px; }
+    .rmap__chip { min-height: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rmap__pulse { animation: none; opacity: 0.35; transform: scale(calc(var(--k) * 2)); } }
 </style>
 
 <script>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.querySelectorAll<HTMLElement>('[data-route-map]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('.rmap__stage')!;
+    new ResizeObserver(([e]) => {
+      const k = Math.min(2.4, Math.max(1, 1000 / e.contentRect.width));
+      root.style.setProperty('--k', k.toFixed(2));
+    }).observe(stage);
+
+    // Any element carrying data-c lights up everything that belongs to the same country.
+    const linked = [...root.querySelectorAll<Element>('[data-c]')];
+    const keyOf = (e: Event) => (e.target as Element).closest('[data-c]')?.getAttribute('data-c') ?? '';
+    let pinned = '';
+    const show = (key: string) => {
+      linked.forEach((el) => el.classList.toggle('is-active', !!key && el.getAttribute('data-c') === key));
+      root.classList.toggle('is-hub', key === 'hub');
+      root.classList.toggle('is-market', !!key && key !== 'hub');
+    };
+    root.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') show(keyOf(e) || pinned); });
+    root.addEventListener('pointerleave', () => show(pinned));
+    root.addEventListener('focusin', (e) => show(keyOf(e)));
+    root.addEventListener('focusout', () => show(pinned));
+    root.addEventListener('click', (e) => {
+      const key = keyOf(e);
+      pinned = key === pinned ? '' : key;
+      show(pinned);
+    });
+
     const flights = [...root.querySelectorAll<SVGGElement>('[data-plane]')].map((plane, i) => {
       const route = root.querySelector<SVGPathElement>(`[data-route="${plane.dataset.plane}"]`)!;
       const len = route.getTotalLength();

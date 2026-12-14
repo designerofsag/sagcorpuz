@@ -186,9 +186,12 @@ function pageIntro() {
   const media = $('.phero__media .media', first);
   if (media) {
     const img = $('img', media)!;
-    tl.fromTo(media, { clipPath: 'inset(18% 8% 0% 8% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath' }, 0.25)
-      .fromTo(img, { scale: 1.35 }, { scale: 1.12, duration: 2.2 }, 0.25);
-    gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: true } });
+    tl.fromTo(media, { clipPath: 'inset(18% 8% 0% 8% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath' }, 0.25);
+    // Pictures with text in them (PageHero `whole`) must stay uncropped: no zoom, no drift.
+    if (!media.hasAttribute('data-whole')) {
+      tl.fromTo(img, { scale: 1.35 }, { scale: 1.12, duration: 2.2 }, 0.25);
+      gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
   }
   const s25 = $('.s25-hero__img', first);
   if (s25) {
