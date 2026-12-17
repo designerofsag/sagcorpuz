@@ -13,7 +13,7 @@ const desc = variant === 'home' && c.homeDesc ? c.homeDesc : c.desc;
   <div class="card__body">
     <h3 class="h4">{c.menu}</h3>
     {desc.split('\n\n').map((p) => <p>{p}</p>)}
-    <!-- Kompaniya veb-sayti manzili asl saytda ko'rsatilmagan: havola qo'shilganda shu span'ni <a href="..."> bilan almashtiring -->
+    {/* Kompaniya veb-sayti manzili asl saytda ko'rsatilmagan: havola qo'shilganda shu span'ni <a href="..."> bilan almashtiring */}
     <span class="co__site">{t.ui.website}
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
