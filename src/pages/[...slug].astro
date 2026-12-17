@@ -47,6 +47,7 @@ const intro: Record<string, string> = {
   about: t.about.p1, 'about/history': t.history.p2, 'about/mission': t.mission.subtitle, 'about/team': t.team.text,
   'about/presence': t.presenceIntro.text, directions: t.directionsPage.text, companies: t.companiesPage.text,
   development: t.development.text, career: t.career.text, news: t.shared.newsBlock.text, sag25: t.sag25.text,
+  '': `${t.home.about.p1} ${t.home.about.p2}`,
 };
 const raw = dirSlug ? (dirSlug === 'textile' ? t.direction.textile.p1 : t.directionsPage.text) : intro[path];
 const clip = (s: string) => {
@@ -55,8 +56,16 @@ const clip = (s: string) => {
   return flat.slice(0, 157).replace(/[\s,.;:–—-]+\S*$/, '') + '…';
 };
 const description = raw ? clip(raw) : undefined;
+
+// Breadcrumb trail for search results: home, the section, then the page itself.
+const parent = path.startsWith('about/') ? 'about' : dirSlug ? 'directions' : null;
+const crumbs = path === '' ? [] : [
+  { name: 'SAG Group', path: '' },
+  ...(parent ? [{ name: titles[parent], path: parent }] : []),
+  { name: title, path },
+];
 ---
-<Layout lang={lang} path={path} title={title} image={image} description={description}>
+<Layout lang={lang} path={path} title={title} image={image} description={description} crumbs={crumbs}>
   {path === '' && <Home lang={lang} />}
   {path === 'about' && <About lang={lang} />}
   {path === 'about/history' && <History lang={lang} />}
