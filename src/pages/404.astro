@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getDict, href, langs } from '../data/site';
+
+// One page for every language: the server cannot tell which one the visitor was reading.
+const copy = {
+  uz: { title: 'Sahifa topilmadi', text: 'Bu manzilda sahifa yöq yoki u köçirilgan.', home: 'Boş sahifaga qaytiş' },
+  ru: { title: 'Страница не найдена', text: 'По этому адресу страницы нет, или она была перенесена.', home: 'На главную' },
+  en: { title: 'Page not found', text: 'There is no page at this address, or it has moved.', home: 'Back to the home page' },
+};
+const t = getDict('uz');
+---
+<Layout lang="uz" path="" title={copy.uz.title} noindex>
+  <section class="nf">
+    <div class="wrap">
+      <p class="nf__code" aria-hidden="true">404</p>
+      <div class="nf__grid">
+        {langs.map((l) => (
+          <div class="stack" lang={getDict(l).meta.htmlLang}>
+            <h1 class:list={[l === 'uz' ? 'h2' : 'h3']}>{copy[l].title}</h1>
+            <p class="muted">{copy[l].text}</p>
+            <a class:list={['btn', l === 'uz' ? 'btn--coral' : 'btn--ghost']} href={href(l, '')}>{copy[l].home}<span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nf { padding-top: calc(var(--header-h) + clamp(48px, 8vw, 120px)); padding-bottom: clamp(72px, 10vw, 140px); }
+  .nf__code { font-size: clamp(96px, 18vw, 240px); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; color: var(--blue); margin-bottom: clamp(32px, 4vw, 56px); }
+  .nf__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .nf__grid .btn { align-self: start; margin-top: 8px; }
+  @media (max-width: 899px) { .nf__grid { grid-template-columns: minmax(0, 1fr); row-gap: 48px; } }
+</style>

@@ -152,8 +152,8 @@
       ]
     },
     "video": {
-      "alt": "Video Factory 1.7",
-      "title": "Video “Plant 1.7”",
+      "alt": "“Factory 1.7” video",
+      "title": "“Factory 1.7” video",
       "subtitle": "Full cycle - from raw materials to finished product",
       "text": "SAG Group controls every step within the group. Cotton and oil - Maroqand Sifat, the thread becomes a carpet at SAG factories, delivery is undertaken by CASVA - to stores and for export to 10+ countries. No intermediaries. Only quality is under control."
     }
@@ -213,7 +213,7 @@
     "heroAlt": "SAG Group Team",
     "introP1": "SAG Group is an industrial group of companies bringing together manufacturing, infrastructure and technology.",
     "introP2": "The Group’s companies work in textiles, flooring, recycling, logistics, medicine and agriculture, forming a unified ecosystem of development and production.",
-    "leadersTitle": "Guide",
+    "leadersTitle": "Leadership",
     "people": [
       { "name": "Abdulloev Kamol Talatovich", "role": "General Director", "text": "Manages the strategic development of SAG Group. Under his leadership, the group has grown into a diversified holding of 12 companies, uniting 6 industries and exporting products to 10+ countries." },
       { "name": "Safarov Shukur", "role": "Financial Director", "text": "Responsible for the financial stability and investment strategy of the group. Ensures transparency of financial processes and long-term development planning for all 12 companies." },
@@ -370,17 +370,17 @@
   },
   "sag25": {
     "heroAlt": "Anniversary composition of SAG Group for the 25th anniversary",
-    "title": "25 years old Leadership",
+    "title": "25 years of leadership",
     "text": "Over 25 years, SAG Group has evolved from a local manufacturer to an international industrial group. Our growth story is built on innovation, a strong team and responsibility to society and future generations.",
     "pillars": [
       { "title": "People are the main value", "text": "More than 10,000 employees develop the SAG Group every day. Their professionalism, responsibility and involvement are the basis of the company's success." },
       { "title": "World recognition", "text": "We are expanding our export geography and strengthening our position in the international market, becoming one of the world's leading carpet manufacturers." },
       { "title": "Modern production", "text": "Seven high-tech production sites with a total area of more than 1 million m² ensure consistent quality and efficiency at every stage of production." },
-      { "title": "Health and care", "text": "Through Binur Med, we invest in the development of medicine and social programs, including free rehabilitation of more than 5,000 children with cerebral palsy." },
+      { "title": "Health and care", "text": "Through Bionur Med, we invest in the development of medicine and social programs, including free rehabilitation of more than 5,000 children with cerebral palsy." },
       { "title": "Development of the agricultural sector", "text": "We are developing a full cycle of agricultural production - from growing cotton to managing the largest walnut orchards with an area of more than 6,000 hectares." },
       { "title": "Eco-responsibility", "text": "We invest in the recycling of PET plastic, the development of solar energy and modern irrigation systems, reducing the impact on the environment." }
     ],
-    "achievementsTitle": "25 years old achievements",
+    "achievementsTitle": "25 years of achievements",
     "achievementsText": "Each stage of SAG Group's development is the result of the collaboration of thousands of people, bold decisions and the desire for constant development. These moments became part of our history and laid the foundation for future achievements.",
     "gallery": [
       "SAG Group production at the beginning of the company's history",

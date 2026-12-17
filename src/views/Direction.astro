@@ -45,7 +45,8 @@ const others = directionSlugs.filter((s) => s !== slug);
           {isTextile ? (
             <div class="media ar-4x3 is-zoom"><img src={img(textileImgs[i])} alt="" loading="lazy" /></div>
           ) : (
-            <div class="prod__ph ar-4x3" data-note="Mahsulot rasmi asl saytda hali yo'q: rasm kelganda shu plitkani almashtiring" style={`background:${meta.tint}`}>
+            <div class="prod__ph ar-4x3" style={`background:${meta.tint}`}>
+              {/* Mahsulot rasmi hali yo'q: rasm kelganda shu plitkani almashtiring */}
               <img src={meta.icon} alt="" width="56" height="56" loading="lazy" />
             </div>
           )}
@@ -91,5 +92,10 @@ const others = directionSlugs.filter((s) => s !== slug);
   .other:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(29,29,29,0.35); color: var(--blue); }
   .other:hover .arr { transform: translateX(3px); }
   @media (max-width: 1023px) { .others { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 639px) { .others { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 639px) {
+    .others { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .other { flex-direction: row; align-items: center; gap: 14px; padding: 12px 16px; }
+    .other .icon-tile { width: 44px; height: 44px; flex: none; }
+    .other .arr { margin: 0 0 0 auto; }
+  }
 </style>

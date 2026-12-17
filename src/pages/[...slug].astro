@@ -41,8 +41,22 @@ const ogImage: Record<string, string> = {
   about: img(34), 'about/team': img(16), companies: img(109), sag25: img(569),
 };
 const image = dirSlug ? directions[dirSlug].hero : ogImage[path];
+
+// Search snippet: the page's own intro. Directions still waiting for copy use the overview text.
+const intro: Record<string, string> = {
+  about: t.about.p1, 'about/history': t.history.p2, 'about/mission': t.mission.subtitle, 'about/team': t.team.text,
+  'about/presence': t.presenceIntro.text, directions: t.directionsPage.text, companies: t.companiesPage.text,
+  development: t.development.text, career: t.career.text, news: t.shared.newsBlock.text, sag25: t.sag25.text,
+};
+const raw = dirSlug ? (dirSlug === 'textile' ? t.direction.textile.p1 : t.directionsPage.text) : intro[path];
+const clip = (s: string) => {
+  const flat = s.replace(/\[\[|\]\]/g, '').replace(/\s+/g, ' ').trim();
+  if (flat.length <= 160) return flat;
+  return flat.slice(0, 157).replace(/[\s,.;:–—-]+\S*$/, '') + '…';
+};
+const description = raw ? clip(raw) : undefined;
 ---
-<Layout lang={lang} path={path} title={title} image={image}>
+<Layout lang={lang} path={path} title={title} image={image} description={description}>
   {path === '' && <Home lang={lang} />}
   {path === 'about' && <About lang={lang} />}
   {path === 'about/history' && <History lang={lang} />}

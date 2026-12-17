@@ -152,8 +152,8 @@
       ]
     },
     "video": {
-      "alt": "Video zavodi 1.7",
-      "title": "Video \"Ösimlik 1.7\"",
+      "alt": "“Zavod 1.7” videosi",
+      "title": "“Zavod 1.7” videosi",
       "subtitle": "Töliq sikl - xom aşyodan tayyor mahsulotgaça",
       "text": "SAG guruhi guruh içidagi har bir qadamni nazorat qiladi. Paxta va moy - Maroqand Sifat, ip SAG zavodlarida gilamga aylanadi, yetkazib beriş CASVA tomonidan amalga oşiriladi - dökonlarga va 10 dan ortiq mamlakatlarga eksport qilinadi. Vositaçilar yöq. Faqat sifat nazorat ostida."
     }
@@ -213,7 +213,7 @@
     "heroAlt": "SAG guruhi jamoasi",
     "introP1": "SAG Group — işlab çiqariş, infratuzilma va texnologiya yönalişlarini birlaştirgan sanoat kompaniyalari guruhi.",
     "introP2": "Guruh kompaniyalari töqimaçilik, pol qoplamalari, materiallarni qayta işlaş, logistika, tibbiyot va agrosanoat sohalarida faoliyat yuritib, rivojlaniş va işlab çiqarişning yagona ekotizimini şakllantiradi.",
-    "leadersTitle": "Qöllanma",
+    "leadersTitle": "Rahbariyat",
     "people": [
       { "name": "Abdulloev Kamol Talatoviç", "role": "Boş direktor", "text": "SAG guruhining strategik rivojlanişini boşqaradi. Uning rahbarligida guruh 6 ta sanoatni birlaştirgan va 10 dan ortiq mamlakatlarga mahsulot eksport qiluvçi 12 ta kompaniyadan iborat diversifikatsiyalangan xoldingga aylandi." },
       { "name": "Safarov Şukur", "role": "Moliyaviy direktor", "text": "Guruhning moliyaviy barqarorligi va investitsiya strategiyasi uçun javobgardir. Barça 12 kompaniya uçun moliyaviy jarayonlarning şaffofligini va uzoq muddatli rivojlanişni rejalaştirişni ta’minlaydi." },
@@ -334,7 +334,7 @@
     "close": "Yopiş",
     "formTitle": "Tegişli vakansiya topmadingizmi?",
     "formText": "Agar siz oçiq böş iş örinlari orasidan özingizga mos iş topmagan bölsangiz, bizga rezyumengizni yuboring. Biz uni ma’lumotlar bazamizga saqlaymiz va mos böş iş örinlari paydo bölganda siz bilan boğlanamiz.",
-    "formHeading": "Şaklni töldiring",
+    "formHeading": "Formani töldiring",
     "fieldName": "Sizning ismingiz",
     "fieldPhone": "Telefon",
     "fieldEmail": "Email",
@@ -370,7 +370,7 @@
   },
   "sag25": {
     "heroAlt": "25 yilligi munosabati bilan SAG guruhining yubiley tarkibi",
-    "title": "25 yoşda Yetakçilik",
+    "title": "25 yillik yetakçilik",
     "text": "25 yil davomida SAG Group mahalliy işlab çiqaruvçidan xalqaro sanoat guruhiga aylandi. Bizning rivojlaniş tariximiz innovatsiyalar, kuçli jamoa va jamiyat va kelajak avlodlar oldidagi mas’uliyatga asoslangan.",
     "pillars": [
       { "title": "Inson asosiy qadriyatdir", "text": "Har kuni 10 000 dan ortiq xodimlar SAG guruhini rivojlantiradilar. Ularning professionalligi, mas’uliyati va iştiroki kompaniya muvaffaqiyatining asosidir." },
@@ -380,7 +380,7 @@
       { "title": "Qişloq xöjaligini rivojlantiriş", "text": "Biz qişloq xöjaligi işlab çiqarişining töliq siklini rivojlantirmoqdamiz - paxta yetiştirişdan tortib, 6 ming gektardan ortiq maydonga ega eng yirik yonğoqzorlarni boşqarişgaça." },
       { "title": "Ekologik javobgarlik", "text": "Biz PET plastmassani qayta işlaşga, quyoş energiyasi va zamonaviy suğoriş tizimlarini rivojlantirişga, atrof-muhitga ta’sirini kamaytirişga sarmoya kiritamiz." }
     ],
-    "achievementsTitle": "25 yoşda yutuqlar",
+    "achievementsTitle": "25 yillik yutuqlar",
     "achievementsText": "SAG Group rivojlanişining har bir bosqiçi minglab odamlarning hamkorligi, dadil qarorlar va doimiy rivojlaniş istagi natijasidir. Bu lahzalar tariximizning bir qismi bölib, kelajakdagi yutuqlarga zamin yaratdi.",
     "gallery": [
       "Kompaniya tarixining boşida SAG Group işlab çiqariş",
