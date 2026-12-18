@@ -38,7 +38,7 @@ const titles: Record<string, string> = {
 };
 const title = dirSlug ? t.directionNames[dirSlug] : titles[path];
 const ogImage: Record<string, string> = {
-  about: img(34), 'about/team': img(16), companies: img(109), sag25: img(569),
+  about: img(34), 'about/team': img(16), companies: img(109), sag25: '/images/sag25/hero-25.webp',
 };
 const image = dirSlug ? directions[dirSlug].hero : ogImage[path];
 

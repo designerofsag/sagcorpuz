@@ -105,6 +105,46 @@
     ]
   },
   "home": {
+    "production": {
+      "eyebrow": "Carpet production",
+      "top": "TOP 3",
+      "title": "among the world’s carpet manufacturers",
+      "text": "SAG is the creator of carpets and trends. Full-cycle production in Samarkand: 30 million m² of carpets and floor coverings a year.",
+      "unit": "mln m²",
+      "capacity": {
+        "value": "30",
+        "label": "production capacity per year"
+      },
+      "products": [
+        "Woven rugs",
+        "Carpet",
+        "Carpet tile",
+        "Printed carpet",
+        "Artificial turf"
+      ],
+      "stats": [
+        {
+          "value": "81",
+          "unit": "",
+          "label": "machines today, 105 by 2030"
+        },
+        {
+          "value": "500",
+          "unit": "",
+          "label": "sales points across Uzbekistan"
+        },
+        {
+          "value": "150",
+          "unit": "",
+          "label": "branded stores"
+        },
+        {
+          "value": "2000",
+          "unit": "",
+          "label": "year founded, Samarkand"
+        }
+      ]
+    },
     "heroEyebrow": "An industrial group building the economy of the future",
     "heroTitle": "Next generation ecosystem",
     "heroAlt": "SAG Hero",

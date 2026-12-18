@@ -19,7 +19,7 @@ const t = getDict('uz');
           <div class="stack" lang={getDict(l).meta.htmlLang}>
             <h1 class:list={[l === 'uz' ? 'h2' : 'h3']}>{copy[l].title}</h1>
             <p class="muted">{copy[l].text}</p>
-            <a class:list={['btn', l === 'uz' ? 'btn--coral' : 'btn--ghost']} href={href(l, '')}>{copy[l].home}<span class="arr" aria-hidden="true">→</span></a>
+            <a class:list={['btn', l === 'uz' ? '' : 'btn--ghost']} href={href(l, '')}>{copy[l].home}<span class="arr" aria-hidden="true">→</span></a>
           </div>
         ))}
       </div>

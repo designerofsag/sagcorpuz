@@ -38,12 +38,12 @@ export const directions: Record<
   DirectionSlug,
   { icon: string; hero: string; companies: CompanyId[]; tint: string }
 > = {
-  flooring: { icon: '/images/home/audit/flooring.svg', hero: img(19), companies: ['sag', 'sag-flooring', 'xiva', 'sag-home-design'], tint: '#fdefeb' },
-  textile: { icon: '/images/home/audit/textile.svg', hero: img(88), companies: ['sag', 'sag-flooring', 'set'], tint: '#e9effc' },
-  recycling: { icon: '/images/home/audit/recycling.svg', hero: img(24), companies: ['sag-eco-fiber'], tint: '#e6f7ee' },
-  logistics: { icon: '/images/home/audit/logistics.svg', hero: img(4), companies: ['lsea', 'sag-logistics'], tint: '#f6f0ea' },
-  medicine: { icon: '/images/home/audit/medicine.svg', hero: img(74), companies: ['bionur-med'], tint: '#e7f5fd' },
-  agriculture: { icon: '/images/home/audit/agriculture.svg', hero: img(68), companies: ['sis', 'sag-gardens', 'uznuts'], tint: '#e8f4ec' },
+  flooring: { icon: '/images/home/audit/flooring.svg', hero: img(19), companies: ['sag', 'sag-flooring', 'xiva', 'sag-home-design'], tint: 'var(--sand-soft)' },
+  textile: { icon: '/images/home/audit/textile.svg', hero: img(88), companies: ['sag', 'sag-flooring', 'set'], tint: 'var(--blue-soft)' },
+  recycling: { icon: '/images/home/audit/recycling.svg', hero: img(24), companies: ['sag-eco-fiber'], tint: 'var(--sand-soft)' },
+  logistics: { icon: '/images/home/audit/logistics.svg', hero: img(4), companies: ['lsea', 'sag-logistics'], tint: 'var(--blue-soft)' },
+  medicine: { icon: '/images/home/audit/medicine.svg', hero: img(74), companies: ['bionur-med'], tint: 'var(--sand-soft)' },
+  agriculture: { icon: '/images/home/audit/agriculture.svg', hero: img(68), companies: ['sis', 'sag-gardens', 'uznuts'], tint: 'var(--blue-soft)' },
 };
 
 export const companyIds = [

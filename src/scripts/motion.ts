@@ -12,7 +12,7 @@ const $ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document)
 const $$ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => Array.from(c.querySelectorAll<T>(s));
 
 /** Containers whose direct children enter one after another. */
-const GROUPS = '.grid, .gal, .stats, .others, .dv-pol, .pol, .ct__list, .ctas__grid, .hist-pics, .mis-pics, .pr-pics, .dv-pics, .tl, .people';
+const GROUPS = '.grid, .gal, .cos__grid, .stats, .others, .dv-pol, .pol, .ct__list, .ctas__grid, .hist-pics, .mis-pics, .pr-pics, .dv-pics, .tl, .people';
 /** Things that animate as a whole inside a group: skip them in the other passes. */
 const inGroup = (el: Element) => !!el.parentElement?.closest(GROUPS);
 
@@ -141,28 +141,14 @@ function homeHero() {
   const mm = gsap.matchMedia();
   mm.add('(min-width: 768px)', () => {
     gsap.timeline({
-      scrollTrigger: { trigger: hero, start: 'top top', end: '+=85%', scrub: 0.6, pin: true, anticipatePin: 1 },
+      // No pin: the banner is shorter than the screen, so pinning it would leave blank space below.
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 },
     })
-      .fromTo(frame, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(7% 4.5% 7% 4.5% round 36px)', ease: 'none' }, 0)
-      .fromTo(inner, { scale: 1 }, { scale: 1.12, ease: 'none' }, 0)
+      // The whole banner shrinks into a card, so the video stays complete instead of being cropped.
+      .fromTo(frame, { scale: 1, borderRadius: 0 }, { scale: 0.9, borderRadius: 36, ease: 'none' }, 0)
       .fromTo(content, { yPercent: 0, autoAlpha: 1 }, { yPercent: -35, autoAlpha: 0, ease: 'power1.in' }, 0)
       .to(cue, { autoAlpha: 0, duration: 0.15 }, 0);
   });
-  mm.add('(max-width: 767px)', () => {
-    gsap.fromTo(inner, { yPercent: 0 }, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.fromTo(content, { autoAlpha: 1 }, { autoAlpha: 0, y: -40, ease: 'none', scrollTrigger: { trigger: hero, start: '35% top', end: 'bottom top', scrub: true } });
-  });
-
-  // A slow drift that follows the pointer.
-  if (window.matchMedia('(pointer: fine)').matches) {
-    const xTo = gsap.quickTo(img, 'x', { duration: 1.6, ease: 'power3' });
-    const yTo = gsap.quickTo(img, 'y', { duration: 1.6, ease: 'power3' });
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      xTo(((e.clientX - r.left) / r.width - 0.5) * -28);
-      yTo(((e.clientY - r.top) / r.height - 0.5) * -18);
-    });
-  }
 }
 
 /* ---------------- Inner pages: the first screen assembles on load ---------------- */
@@ -283,7 +269,7 @@ function parallax() {
 
 /* ---------------- Figures count up when they come into view ---------------- */
 function counters() {
-  $$('.stat__v, .dv-people__v').forEach((el) => {
+  $$('.stat__v, .dv-people__v, [data-count]').forEach((el) => {
     const raw = el.textContent?.trim() ?? '';
     const m = raw.match(/^(\D*)(\d+(?:[\s .,]\d{3})*)(.*)$/);
     if (!m) return;

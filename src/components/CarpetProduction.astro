@@ -1,0 +1,85 @@
+---
+import { getDict, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const p = getDict(lang).home.production;
+// Whole numbers count up on scroll; years and decimals stay as they are.
+const counts = (v: string) => /^\d+\+?$/.test(v) && !/^(19|20)\d\d$/.test(v);
+---
+<!-- Set on the SAG brand guide 2024: Samarkand Blue ground, Sand Beige accents, TT Fors, everything left-aligned. -->
+<section class="section section--blue prod">
+  <div class="wrap">
+    <header class="prod__head">
+      <div>
+        <span class="eyebrow">{p.eyebrow}</span>
+        <h2 class="prod__title">
+          <span class="prod__top">{p.top}</span>
+          <span class="prod__tl">{p.title}</span>
+        </h2>
+      </div>
+      <p class="lead prod__lead">{p.text}</p>
+    </header>
+
+    <div class="prod__body">
+      <div class="prod__cap">
+        <div class="prod__sum">
+          <span class="prod__big" data-count>{p.capacity.value}</span>
+          <span class="prod__unit">{p.unit}</span>
+        </div>
+        <p class="prod__label">{p.capacity.label}</p>
+        <ul class="prod__products">{p.products.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <dl class="prod__stats">
+        {p.stats.map((s) => (
+          <div class="prod__stat">
+            <dt>
+              <span data-count={counts(s.value) ? '' : undefined}>{s.value}</span>
+              {s.unit && <small>{s.unit}</small>}
+            </dt>
+            <dd>{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prod__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
+  .prod__title { display: grid; gap: clamp(12px, 1.4vw, 20px); margin-top: 24px; }
+  .prod__top {
+    font-family: var(--font-display); font-size: clamp(104px, 15vw, 232px); font-weight: 700; line-height: 0.8;
+    letter-spacing: -0.04em; color: var(--sand); white-space: nowrap;
+  }
+  /* guide: headline in TT Fors Medium, line height 110% */
+  .prod__tl { max-width: 13em; font-size: clamp(28px, 3.2vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+  .prod__lead { max-width: 520px; color: rgba(255, 255, 255, 0.85); }
+
+  .prod__body {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start;
+    margin-top: clamp(56px, 7vw, 104px); padding-top: clamp(32px, 4vw, 56px); border-top: 1px solid rgba(198, 179, 163, 0.4);
+  }
+  .prod__sum { display: flex; align-items: baseline; gap: 12px; }
+  .prod__big { font-family: var(--font-display); font-size: clamp(96px, 12vw, 184px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.85; color: var(--sand); }
+  .prod__unit { font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 44px); font-weight: 500; color: var(--sand); }
+  .prod__label { margin-top: 16px; font-size: clamp(18px, 1.5vw, 22px); color: rgba(255, 255, 255, 0.85); }
+  .prod__products { display: grid; margin: 32px 0 0; padding: 0; list-style: none; max-width: 420px; }
+  .prod__products li {
+    padding: 12px 0; border-top: 1px solid rgba(198, 179, 163, 0.4);
+    font-family: var(--font-display); font-size: clamp(17px, 1.4vw, 20px); font-weight: 500;
+  }
+
+  .prod__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+  .prod__stat { padding: 0 24px 32px 0; }
+  .prod__stat:nth-child(2n) { padding-left: clamp(24px, 3vw, 40px); border-left: 1px solid rgba(198, 179, 163, 0.4); }
+  .prod__stat:nth-child(n + 3) { padding-top: 32px; padding-bottom: 0; border-top: 1px solid rgba(198, 179, 163, 0.4); }
+  .prod__stat dt { font-family: var(--font-display); font-size: clamp(48px, 5vw, 80px); font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+  .prod__stat dt small { margin-left: 6px; font-size: 0.4em; font-weight: 500; letter-spacing: 0; color: var(--sand); }
+  .prod__stat dd { margin: 14px 0 0; max-width: 260px; font-size: 16px; line-height: 1.45; color: rgba(255, 255, 255, 0.8); }
+
+  @media (max-width: 899px) { .prod__head, .prod__body { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 639px) {
+    .prod__stat { padding-right: 12px; }
+    .prod__stat:nth-child(2n) { padding-left: 16px; }
+  }
+</style>

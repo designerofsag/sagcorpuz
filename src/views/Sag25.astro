@@ -10,13 +10,25 @@ const ecoImgs = [71, 72, 73];
 const icons = ['/images/home/development-social.svg', '/images/home/development-governance.svg', '/images/home/audit/textile.svg', '/images/home/audit/medicine.svg', '/images/home/audit/agriculture.svg', '/images/home/development-eco.svg'];
 ---
 <section class="s25-hero">
-  <img class="s25-hero__img" src={img(569)} alt={s.heroAlt} fetchpriority="high" />
-  <div class="wrap s25-hero__in">
+  <div class="wrap">
     <nav class="phero__crumbs" aria-label="Breadcrumb">
       <a href={href(lang, '')}>{t.ui.home}</a><span aria-hidden="true">/</span><a href={href(lang, 'sag25')}>{t.nav.sag25}</a>
     </nav>
-    <h1 class="h1">{s.title}</h1>
-    <p class="lead">{s.text}</p>
+    <div class="s25-hero__grid">
+      <div class="stack">
+        <span class="eyebrow">{t.nav.sag25}</span>
+        <h1 class="h1">{s.title}</h1>
+      </div>
+      <p class="lead">{s.text}</p>
+    </div>
+    <div class="s25-hero__card">
+      <img class="s25-hero__art" src="/images/sag25/hero-25.webp" srcset="/images/sag25/hero-25-1024.webp 1024w, /images/sag25/hero-25.webp 2048w" sizes="(max-width: 1488px) 100vw, 1360px" width="2048" height="1024" alt={s.heroAlt} fetchpriority="high" />
+      <dl class="s25-hero__facts">
+        {t.home.about.stats.slice(0, 3).map((f) => (
+          <div><dt>{f.value}</dt><dd>{f.label}</dd></div>
+        ))}
+      </dl>
+    </div>
   </div>
 </section>
 
@@ -76,7 +88,7 @@ const icons = ['/images/home/development-social.svg', '/images/home/development-
     </div>
     {/* Video materiallar asl saytda hali yo'q: video kelganda shu blokni <video> bilan almashtiring */}
     <div class="s25-video">
-      <img src={img(569)} alt="" loading="lazy" />
+      <img src="/images/sag25/hero-25-1024.webp" alt="" loading="lazy" />
       <p>{s.videoSoon}</p>
     </div>
   </div>
@@ -85,11 +97,20 @@ const icons = ['/images/home/development-social.svg', '/images/home/development-
 <CtaCards lang={lang} />
 
 <style>
-  .s25-hero { position: relative; padding-top: calc(var(--header-h) + clamp(48px, 7vw, 96px)); padding-bottom: clamp(64px, 8vw, 120px); background: #f3f3f3; overflow: hidden; isolation: isolate; min-height: 88svh; display: flex; align-items: flex-end; }
-  .s25-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 50%; z-index: -1; }
-  .s25-hero__in { display: flex; flex-direction: column; gap: 24px; }
-  .s25-hero__in .h1 { max-width: 640px; color: var(--blue); }
-  .s25-hero__in .lead { max-width: 560px; }
+  .s25-hero { padding-top: calc(var(--header-h) + clamp(48px, 7vw, 96px)); padding-bottom: clamp(56px, 7vw, 96px); background: var(--surface); }
+  .s25-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .s25-hero__grid .stack { gap: 20px; }
+  .s25-hero__grid .h1 { color: var(--blue); max-width: 720px; }
+  .s25-hero__grid .lead { max-width: 520px; }
+  /* The event photo fills the "25 yoshda" sign edge to edge, so the figures sit in a strip below it, not over it. */
+  .s25-hero__card { margin-top: clamp(40px, 5vw, 72px); border-radius: var(--r-l); overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
+  .s25-hero__art { display: block; width: 100%; aspect-ratio: 2 / 1; height: auto; object-fit: cover; background: var(--blue-deep); }
+  .s25-hero__facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .s25-hero__facts div { padding: clamp(20px, 2.4vw, 32px); }
+  .s25-hero__facts div + div { border-left: 1px solid var(--line); }
+  .s25-hero__facts dt { font-family: var(--font-display); font-size: clamp(28px, 2.6vw, 40px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: rgb(219, 114, 85); }
+  .s25-hero__facts dd { margin: 8px 0 0; font-size: 14px; line-height: 1.35; color: var(--ink-2); }
+  @media (max-width: 899px) { .s25-hero__grid { grid-template-columns: 1fr; align-items: start; } }
   .pil .card__body { padding: 32px; gap: 16px; }
   .gal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
   .gal__i { aspect-ratio: 1; border-radius: var(--r-s); }
@@ -100,7 +121,10 @@ const icons = ['/images/home/development-social.svg', '/images/home/development-
   @media (max-width: 1023px) { .gal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 639px) {
     .gal { gap: 6px; }
-    .s25-hero { min-height: 0; padding-bottom: 0; flex-direction: column; align-items: stretch; }
-    .s25-hero__img { position: relative; inset: auto; order: 2; height: 300px; margin-top: 16px; object-position: 72% 60%; }
+    .s25-hero__facts { grid-template-columns: 1fr; }
+    .s25-hero__facts div { padding: 16px 20px; display: flex; align-items: baseline; gap: 16px; }
+    .s25-hero__facts div + div { border-left: 0; border-top: 1px solid var(--line); }
+    .s25-hero__facts dt { min-width: 88px; }
+    .s25-hero__facts dd { margin: 0; }
   }
 </style>
