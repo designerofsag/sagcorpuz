@@ -100,10 +100,11 @@ const susIcons = ['/images/home/development-eco.svg', '/images/home/development-
 
 <style>
   /* ---------- Hero ---------- */
-  .hero { position: relative; height: 100svh; min-height: 640px; color: #fff; }
+  /* A banner in the video's own 16:9 shape, so the whole frame shows, uncropped and unstretched. */
+  .hero { position: relative; aspect-ratio: 16 / 9; color: #fff; }
   .hero__stage { position: relative; height: 100%; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
-  .hero__frame { position: absolute; inset: 0; z-index: -1; overflow: hidden; will-change: clip-path; }
-  .hero__img { position: absolute; inset: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; object-position: 50% 50%; will-change: transform; }
+  .hero__frame { position: absolute; inset: 0; z-index: -1; overflow: hidden; will-change: transform; }
+  .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
   .hero__shade { position: absolute; inset: 0; background:
       radial-gradient(120% 80% at 20% 100%, rgba(9,53,130,0.85) 0%, rgba(9,53,130,0.35) 45%, rgba(9,53,130,0) 70%),
       linear-gradient(180deg, rgba(9,53,130,0.45) 0%, rgba(9,53,130,0) 22%); }
@@ -113,6 +114,15 @@ const susIcons = ['/images/home/development-eco.svg', '/images/home/development-
   .hero__cue span { position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: #fff; animation: cue 1.8s var(--ease) infinite; }
   @keyframes cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
   @media (max-width: 639px) { .hero__cue { display: none; } }
+  /* Phones: a 16:9 picture is too short to carry the title, so the text sits under it on deep blue. */
+  @media (max-width: 767px) {
+    .hero { aspect-ratio: auto; padding-top: var(--header-h); background: var(--blue-deep); }
+    .hero__stage { flex-direction: column; align-items: stretch; overflow: visible; }
+    .hero__frame { position: relative; inset: auto; z-index: 0; aspect-ratio: 16 / 9; }
+    .hero__shade { display: none; }
+    .hero__in { padding-top: 32px; padding-bottom: 56px; gap: 22px; }
+    .hero__cue { display: none; }
+  }
 
   /* ---------- Statement (Apple-style word scrub) ---------- */
   .statement { padding-bottom: calc(var(--sec-pad) * 0.4) !important; }
