@@ -106,17 +106,17 @@
   },
   "home": {
     "production": {
-      "eyebrow": "Gilam ishlab chiqarish",
+      "eyebrow": "Gilam işlab çiqariş",
       "top": "TOP-3",
-      "title": "jahon gilam ishlab chiqaruvchilari orasida",
-      "text": "SAG — gilamlar va trendlar yaratuvchisi. Samarqanddagi to‘liq siklli ishlab chiqarish: yiliga 30 mln m² gilam va pol qoplamalari.",
+      "title": "jahon gilam işlab çiqaruvçilari orasida",
+      "text": "SAG — gilamlar va trendlar yaratuvçisi. Samarqanddagi töliq siklli işlab çiqariş: yiliga 30 mln m² gilam va pol qoplamalari.",
       "unit": "mln m²",
       "capacity": {
         "value": "30",
-        "label": "yillik ishlab chiqarish quvvati"
+        "label": "yillik işlab çiqariş quvvati"
       },
       "products": [
-        "To‘qilgan gilamlar",
+        "Töqilgan gilamlar",
         "Kovrolin",
         "Gilam plitka",
         "Bosma kovrolin",
@@ -131,17 +131,17 @@
         {
           "value": "500",
           "unit": "",
-          "label": "O‘zbekiston bo‘ylab savdo nuqtasi"
+          "label": "Özbekiston böylab savdo nuqtasi"
         },
         {
           "value": "150",
           "unit": "",
-          "label": "brend do‘koni"
+          "label": "brend dökoni"
         },
         {
           "value": "2000",
           "unit": "",
-          "label": "tashkil topgan yil, Samarqand"
+          "label": "taşkil topgan yil, Samarqand"
         }
       ]
     },
