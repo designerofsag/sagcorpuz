@@ -393,20 +393,56 @@
       {
         "name": "Tashkent",
         "offices": [
-          { "name": "OOO “KOVRI-IMPORT”", "address": "Yashnabad district, Kuylyuk, 9-33" },
-          { "name": "LLC “TechnoProject”", "address": "Mira Avenue, 12, office 45" },
-          { "name": "CJSC “AlfaStroy”", "address": "Central district, st. Lenina, 24" },
-          { "name": "IP “StroyMaster”", "address": "Shaykhantakhur district, Buyuk Ipak Yuli Ave., 7" },
-          { "name": "EcoTech LLC", "address": "Uchtepinsky district, st. Navoi, 15" },
-          { "name": "LLC \"CityCom\"", "address": "Chilanzar district, st. Zaminsarka, 10" }
+          { "name": "KOVRI-IMPORT LLC", "address": "9-33 Kuyliq, Yashnobod district" },
+          { "name": "TechnoProject LLC", "address": "12 Mira Avenue, office 45" },
+          { "name": "AlfaStroy CJSC", "address": "24 Lenin Street, Central district" },
+          { "name": "StroyMaster, sole proprietor", "address": "7 Buyuk Ipak Yuli Avenue, Shaykhontohur district" },
+          { "name": "EkoTech LLC", "address": "15 Navoi Street, Uchtepa district" },
+          { "name": "CityCom LLC", "address": "10 Zaminsarka Street, Chilonzor district" }
         ]
       },
-      { "name": "Samarkand", "offices": [] },
-      { "name": "Bukhara", "offices": [] },
-      { "name": "Namangan", "offices": [] },
-      { "name": "Andijan", "offices": [] },
-      { "name": "Kokand", "offices": [] },
-      { "name": "Fergana", "offices": [] }
+      {
+        "name": "Samarkand",
+        "offices": [
+          { "name": "SAM TEX LLC", "address": "48 Mirzo Ulugbek Street" },
+          { "name": "REGISTAN LOGISTICS LLC", "address": "12 Bustonsaroy Street" }
+        ]
+      },
+      {
+        "name": "Bukhara",
+        "offices": [
+          { "name": "BUKHARA SERVICE LLC", "address": "21 Bahouddin Naqshband Street" },
+          { "name": "ZARAFSHAN TECH LLC", "address": "7 Ibn Sino Street" }
+        ]
+      },
+      {
+        "name": "Namangan",
+        "offices": [
+          { "name": "NAMANGAN TRADE LLC", "address": "36 Navoi Street" },
+          { "name": "NAVBAHOR GROUP LLC", "address": "18 Bobur Avenue" }
+        ]
+      },
+      {
+        "name": "Andijan",
+        "offices": [
+          { "name": "ANDIJAN INDUSTRY LLC", "address": "11 Mashrab Street" },
+          { "name": "BOBUR PROJECT LLC", "address": "42 Bobur Avenue" }
+        ]
+      },
+      {
+        "name": "Kokand",
+        "offices": [
+          { "name": "KOKAND DEVELOPMENT LLC", "address": "25 Turkiston Street" },
+          { "name": "FERGHANA VALLEY LLC", "address": "9 Istiqlol Street" }
+        ]
+      },
+      {
+        "name": "Fergana",
+        "offices": [
+          { "name": "FERGANA BUSINESS LLC", "address": "31 Al-Farghoni Street" },
+          { "name": "MUSTAQILLIK SERVICE LLC", "address": "16 Mustaqillik Street" }
+        ]
+      }
     ]
   },
   "newsPage": {

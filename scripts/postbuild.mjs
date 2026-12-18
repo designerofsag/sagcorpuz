@@ -77,6 +77,7 @@ const csp = [
   "font-src 'self'",
   "media-src 'self'",
   "connect-src 'self'",
+  "frame-src https://yandex.uz", // contacts page map widget
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

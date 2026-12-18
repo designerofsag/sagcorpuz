@@ -1,12 +1,23 @@
 ---
 import CtaCards from '../components/CtaCards.astro';
-import { getDict, href, img, type Lang } from '../data/site';
+import { getDict, href, type Lang } from '../data/site';
+import { officeCoords } from '../data/offices';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = getDict(lang);
 const c = t.contacts;
 const first = c.cities[0];
 const firstOffice = first.offices[0];
+
+// Every office needs a map point, in the same order as the translation files.
+c.cities.forEach((city, ci) => {
+  if (officeCoords[ci]?.length !== city.offices.length) throw new Error(`contacts: map points for ${city.name} do not match its offices`);
+});
+
+/* Yandex map widget with one pin. Only yandex.uz is allowed as a frame source in the CSP. */
+const mapLang = { uz: 'uz_UZ', ru: 'ru_RU', en: 'en_US' }[lang];
+const mapSrc = ([lon, lat]: [number, number]) =>
+  `https://yandex.uz/map-widget/v1/?ll=${lon}%2C${lat}&z=16&pt=${lon}%2C${lat}%2Cpm2blm&lang=${mapLang}`;
 ---
 <section class="ct">
   <div class="wrap">
@@ -29,7 +40,7 @@ const firstOffice = first.offices[0];
               <ul class="offices">
                 {city.offices.map((o, oi) => (
                   <li>
-                    <button type="button" class:list={['office', { 'is-on': ci === 0 && oi === 0 }]} data-addr={o.address} data-city={city.name}>
+                    <button type="button" class:list={['office', { 'is-on': ci === 0 && oi === 0 }]} data-addr={o.address} data-city={city.name} data-map={mapSrc(officeCoords[ci][oi])}>
                       <span class="office__name">{o.name}</span>
                       <span class="office__addr">{o.address}</span>
                       <span class="arr" aria-hidden="true">→</span>
@@ -43,7 +54,10 @@ const firstOffice = first.offices[0];
         ))}
       </div>
       <div class="ct__map">
-        <div class="media"><img src={img(64)} alt={c.mapAlt} fetchpriority="high" /></div>
+        <div class="ct__frame">
+          <iframe src={mapSrc(officeCoords[0][0])} title={c.mapAlt} loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allowfullscreen data-map-frame></iframe>
+        </div>
         <p class="ct__sel" aria-live="polite">
           <span class="muted">{c.selectedLabel}</span>
           <strong data-sel>{firstOffice.address}, {first.name}.</strong>
@@ -77,18 +91,23 @@ const firstOffice = first.offices[0];
   .office .arr { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--blue); transition: transform var(--t-fast) var(--ease); }
   .office:hover .arr { transform: translateX(3px); }
   .ct__map { position: sticky; top: calc(var(--header-h) + 24px); }
-  .ct__map .media { aspect-ratio: 3 / 2; border-radius: var(--r-l); border: 1px solid var(--line); }
+  .ct__frame { aspect-ratio: 3 / 2; border-radius: var(--r-l); border: 1px solid var(--line); overflow: hidden; background: var(--cream); }
+  .ct__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
   .ct__sel { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 16px; }
-  @media (max-width: 899px) { .ct__grid { grid-template-columns: 1fr; } .ct__map { position: static; order: -1; } }
+  @media (max-width: 899px) { .ct__grid { grid-template-columns: 1fr; } .ct__map { position: static; order: -1; } .ct__frame { aspect-ratio: 4 / 3; } }
 </style>
 
 <script>
   const sel = document.querySelector<HTMLElement>('[data-sel]');
+  const frame = document.querySelector<HTMLIFrameElement>('[data-map-frame]');
   document.querySelectorAll<HTMLButtonElement>('.office').forEach((b) => {
     b.addEventListener('click', () => {
       document.querySelectorAll('.office.is-on').forEach((x) => x.classList.remove('is-on'));
       b.classList.add('is-on');
       if (sel) sel.textContent = `${b.dataset.addr}, ${b.dataset.city}.`;
+      if (frame && b.dataset.map && frame.src !== b.dataset.map) frame.src = b.dataset.map;
+      // On phones the map sits above the list, so bring it into view.
+      if (frame && matchMedia('(max-width: 899px)').matches) frame.closest('.ct__map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 </script>

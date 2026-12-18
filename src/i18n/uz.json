@@ -393,20 +393,56 @@
       {
         "name": "Toşkent",
         "offices": [
-          { "name": "OOO “KOVRI-IMPORT”", "address": "Yaşnobod tumani, Qöyliq, 9-33" },
-          { "name": "\"TechnoProject\" MÇJ", "address": "Mira prospekti, 12, ofis 45" },
-          { "name": "\"AlfaStroy\" YoAJ", "address": "Markaziy tuman, st. Lenina, 24-uy" },
-          { "name": "IP \"StroyMaster\"", "address": "Şayxontoxur tumani, Buyuk Ipak yöli şoh köçasi, 7-uy" },
-          { "name": "EcoTech MÇJ", "address": "Uçtepin tumani, st. Navoiy, 15" },
-          { "name": "MÇJ \"CityCom\"", "address": "Çilonzor tumani, st. Zaminsarka, 10" }
+          { "name": "“KOVRI-IMPORT” MÇJ", "address": "Yaşnobod tumani, Qöyliq, 9-33" },
+          { "name": "“TexnoProekt” MÇJ", "address": "Mira prospekti, 12, 45-ofis" },
+          { "name": "“AlfaStroy” YoAJ", "address": "Markaziy tuman, Lenin köçasi, 24" },
+          { "name": "YaTT “StroyMaster”", "address": "Şayxontohur tumani, Buyuk Ipak Yöli şoh köçasi, 7" },
+          { "name": "“EkoTex” MÇJ", "address": "Uçtepa tumani, Navoiy köçasi, 15" },
+          { "name": "“SitiKom” MÇJ", "address": "Çilonzor tumani, Zaminsarka köçasi, 10" }
         ]
       },
-      { "name": "Samarqand", "offices": [] },
-      { "name": "Buxoro", "offices": [] },
-      { "name": "Namangan", "offices": [] },
-      { "name": "Andijon", "offices": [] },
-      { "name": "Qöqon", "offices": [] },
-      { "name": "Farğona", "offices": [] }
+      {
+        "name": "Samarqand",
+        "offices": [
+          { "name": "“SAM TEX” MÇJ", "address": "Mirzo Uluğbek köçasi, 48" },
+          { "name": "“REGISTAN LOGISTICS” MÇJ", "address": "Bustonsaroy köçasi, 12" }
+        ]
+      },
+      {
+        "name": "Buxoro",
+        "offices": [
+          { "name": "“BUKHARA SERVICE” MÇJ", "address": "Bahouddin Naqşband köçasi, 21" },
+          { "name": "“ZARAFSHAN TECH” MÇJ", "address": "Ibn Sino köçasi, 7" }
+        ]
+      },
+      {
+        "name": "Namangan",
+        "offices": [
+          { "name": "“NAMANGAN TRADE” MÇJ", "address": "Navoiy köçasi, 36" },
+          { "name": "“NAVBAHOR GROUP” MÇJ", "address": "Bobur şoh köçasi, 18" }
+        ]
+      },
+      {
+        "name": "Andijon",
+        "offices": [
+          { "name": "“ANDIJAN INDUSTRY” MÇJ", "address": "Maşrab köçasi, 11" },
+          { "name": "“BOBUR PROJECT” MÇJ", "address": "Bobur şoh köçasi, 42" }
+        ]
+      },
+      {
+        "name": "Qöqon",
+        "offices": [
+          { "name": "“KOKAND DEVELOPMENT” MÇJ", "address": "Turkiston köçasi, 25" },
+          { "name": "“FERGHANA VALLEY” MÇJ", "address": "Istiqlol köçasi, 9" }
+        ]
+      },
+      {
+        "name": "Farğona",
+        "offices": [
+          { "name": "“FERGANA BUSINESS” MÇJ", "address": "Al-Farğoniy köçasi, 31" },
+          { "name": "“MUSTAQILLIK SERVICE” MÇJ", "address": "Mustaqillik köçasi, 16" }
+        ]
+      }
     ]
   },
   "newsPage": {

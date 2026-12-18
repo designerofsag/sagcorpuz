@@ -401,12 +401,48 @@
           { "name": "ООО “СитиКом”", "address": "Чиланзарский район, ул. Заминсарка, 10" }
         ]
       },
-      { "name": "Самарканд", "offices": [] },
-      { "name": "Бухара", "offices": [] },
-      { "name": "Наманган", "offices": [] },
-      { "name": "Андижан", "offices": [] },
-      { "name": "Коканд", "offices": [] },
-      { "name": "Фергана", "offices": [] }
+      {
+        "name": "Самарканд",
+        "offices": [
+          { "name": "ООО “SAM TEX”", "address": "ул. Мирзо Улугбека, 48" },
+          { "name": "ООО “REGISTAN LOGISTICS”", "address": "ул. Бустонсарой, 12" }
+        ]
+      },
+      {
+        "name": "Бухара",
+        "offices": [
+          { "name": "ООО “BUKHARA SERVICE”", "address": "ул. Бахауддина Накшбанда, 21" },
+          { "name": "ООО “ZARAFSHAN TECH”", "address": "ул. Ибн Сино, 7" }
+        ]
+      },
+      {
+        "name": "Наманган",
+        "offices": [
+          { "name": "ООО “NAMANGAN TRADE”", "address": "ул. Навои, 36" },
+          { "name": "ООО “NAVBAHOR GROUP”", "address": "проспект Бобура, 18" }
+        ]
+      },
+      {
+        "name": "Андижан",
+        "offices": [
+          { "name": "ООО “ANDIJAN INDUSTRY”", "address": "ул. Машраб, 11" },
+          { "name": "ООО “BOBUR PROJECT”", "address": "проспект Бобура, 42" }
+        ]
+      },
+      {
+        "name": "Коканд",
+        "offices": [
+          { "name": "ООО “KOKAND DEVELOPMENT”", "address": "ул. Туркистон, 25" },
+          { "name": "ООО “FERGHANA VALLEY”", "address": "ул. Истиклол, 9" }
+        ]
+      },
+      {
+        "name": "Фергана",
+        "offices": [
+          { "name": "ООО “FERGANA BUSINESS”", "address": "ул. Аль-Фаргони, 31" },
+          { "name": "ООО “MUSTAQILLIK SERVICE”", "address": "ул. Мустакиллик, 16" }
+        ]
+      }
     ]
   },
   "newsPage": {
