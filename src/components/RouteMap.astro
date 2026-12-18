@@ -147,16 +147,16 @@ const heading = label ?? { uz: 'SAG Group eksport yönalişlari', ru: 'Эксп�
   .rmap { --k: 1; margin: 0; overflow-x: clip; overflow-clip-margin: 0; }
   .rmap__stage { position: relative; }
   .rmap svg { display: block; width: 100%; height: auto; }
-  .rmap__rest { fill: #e8ebf0; stroke: #c3c9d3; stroke-width: 0.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .rmap__market { fill: #b9ccf3; stroke: #fff; stroke-width: 0.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill var(--t-fast) var(--ease); }
-  .rmap__uz { fill: #db7255; stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 7px rgba(219, 114, 85, 0.75)); transition: fill var(--t-fast) var(--ease); }
-  .rmap__lead { stroke: #db7255; stroke-width: 1.5; vector-effect: non-scaling-stroke; pointer-events: none; }
+  .rmap__rest { fill: var(--cream); stroke: var(--sand); stroke-width: 0.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .rmap__market { fill: var(--blue-tint); stroke: #fff; stroke-width: 0.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill var(--t-fast) var(--ease); }
+  .rmap__uz { fill: var(--blue); stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 7px rgba(9, 53, 130, 0.55)); transition: fill var(--t-fast) var(--ease); }
+  .rmap__lead { stroke: var(--blue); stroke-width: 1.5; vector-effect: non-scaling-stroke; pointer-events: none; }
   .rmap__route { fill: none; stroke: var(--blue); stroke-opacity: 0.6; stroke-width: 1.4; stroke-dasharray: 6 5; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: none; transition: stroke-opacity var(--t-fast) var(--ease), stroke-width var(--t-fast) var(--ease); }
   .rmap__dot { fill: var(--blue); stroke: #fff; stroke-width: 1; transform: scale(var(--k)); pointer-events: none; }
   .rmap__plane { pointer-events: none; transition: opacity var(--t-fast) var(--ease); }
   .rmap__plane use { fill: var(--blue-deep); transform: scale(var(--k)); }
-  .rmap__core { fill: #fff; stroke: #c25e43; stroke-width: 3.5; transform: scale(var(--k)); }
-  .rmap__pulse { fill: none; stroke: #c25e43; stroke-width: 2; vector-effect: non-scaling-stroke; animation: rmap-pulse 2.6s var(--ease) infinite; }
+  .rmap__core { fill: #fff; stroke: var(--blue-deep); stroke-width: 3.5; transform: scale(var(--k)); }
+  .rmap__pulse { fill: none; stroke: var(--blue-deep); stroke-width: 2; vector-effect: non-scaling-stroke; animation: rmap-pulse 2.6s var(--ease) infinite; }
   .rmap__pulse--late { animation-delay: 1.3s; }
   @keyframes rmap-pulse { 0% { transform: scale(var(--k)); opacity: 0.9; } 100% { transform: scale(calc(var(--k) * 4.5)); opacity: 0; } }
 
@@ -166,20 +166,20 @@ const heading = label ?? { uz: 'SAG Group eksport yönalişlari', ru: 'Эксп�
   .rmap__tag.is-tip.to-right { translate: 12px -50%; }
   .rmap__tag.is-tip.to-left { translate: calc(-100% - 12px) -50%; }
   .rmap__tag.is-tip.is-active { opacity: 1; }
-  .rmap__call { position: absolute; translate: -50% 0; display: grid; gap: 3px; padding: 9px 14px; border-radius: 12px; background: #db7255; color: #fff; text-align: center; line-height: 1.1; white-space: nowrap; cursor: default; box-shadow: 0 10px 24px -10px rgba(194, 94, 67, 0.8); transition: scale var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+  .rmap__call { position: absolute; translate: -50% 0; display: grid; gap: 3px; padding: 9px 14px; border-radius: 12px; background: var(--blue); color: #fff; text-align: center; line-height: 1.1; white-space: nowrap; cursor: default; box-shadow: 0 10px 24px -10px rgba(217, 88, 58, 0.8); transition: scale var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
   .rmap__call b { font-size: 16px; font-weight: 600; }
   .rmap__call i { font-size: 12px; font-style: normal; }
 
   .rmap__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
   .rmap__chip { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
   .rmap__chip.is-active { background: var(--blue); border-color: var(--blue); color: #fff; }
-  .rmap__chip--hub { border-color: #db7255; color: #c25e43; }
-  .rmap__chip--hub.is-active { background: #db7255; border-color: #db7255; }
+  .rmap__chip--hub { border-color: var(--blue); color: var(--blue-deep); }
+  .rmap__chip--hub.is-active { background: var(--blue); border-color: var(--blue); }
 
   /* Hover, focus or tap: one market (or the hub) steps forward, the other flights step back. */
   .rmap__market.is-active { fill: #7ea2ea; }
-  .rmap__uz.is-active { fill: #c25e43; }
-  .rmap__call.is-active { scale: 1.08; background: #c25e43; }
+  .rmap__uz.is-active { fill: var(--blue-deep); }
+  .rmap__call.is-active { scale: 1.08; background: var(--blue-deep); }
   .rmap__route.is-active, .rmap.is-hub .rmap__route { stroke-opacity: 1; stroke-width: 2.2; }
   .rmap.is-market .rmap__route:not(.is-active) { stroke-opacity: 0.15; }
   .rmap.is-market .rmap__plane:not(.is-active) { opacity: 0.12; }
