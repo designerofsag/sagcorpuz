@@ -1,0 +1,399 @@
+{
+  "eyebrow": "Competency Development Guide",
+  "title": "Corporate culture in SAG",
+  "hero": {
+    "img": "/images/career/culture/registan.webp",
+    "alt": "Registan Square in Samarkand"
+  },
+  "intro": {
+    "paras": [
+      "In modern business, corporate culture is not just a set of slogans and rules multiplied by a dress code.",
+      "It is a complex ecosystem that includes the values, norms, and traditions that define a company's mission and its atmosphere."
+    ],
+    "fig": {
+      "img": "/images/career/culture/uzbek-women.webp",
+      "cap": "\"Uzbek Women\" P. Benkov"
+    }
+  },
+  "national": {
+    "title": "The national culture of Uzbekistan",
+    "text": "The national culture of Uzbekistan is a rich mosaic of traditions, customs, and norms shaped by a variety of historical and cultural factors. Well-mannered men and women in Uzbekistan adhere to certain norms and values that reflect both traditional and modern aspects of life."
+  },
+  "men": {
+    "title": "Modern well-mannered men",
+    "items": [
+      "Respect for family: Men are expected to care for their families and take responsibility for their material and emotional well-being.",
+      "Politeness and courtesy: Men are expected to behave politely, especially toward women and the elderly.",
+      "Education and self-improvement: Modern men strive for education and professional development.",
+      "Traditions and customs: It is important to respect and observe cultural traditions, such as celebrating national holidays and taking part in family events."
+    ],
+    "fig": {
+      "img": "/images/career/culture/tajik-with-bowl.webp",
+      "cap": "\"Tajik with a Bowl\" P. Benkov"
+    }
+  },
+  "women": {
+    "title": "Modern well-mannered women",
+    "items": [
+      "Education and career: Women in Uzbekistan increasingly pursue education and professional growth, and society supports this.",
+      "Family values: Women traditionally play an important role in the family, looking after the home and raising children.",
+      "Respect for traditions: Well-mannered women observe cultural traditions and take part in holidays and customs.",
+      "Politeness and goodwill: Like men, women are expected to be polite and friendly in their interactions."
+    ],
+    "fig": {
+      "img": "/images/career/culture/girl-with-dutar.webp",
+      "cap": "\"Girl with a Dutar\" P. Benkov"
+    }
+  },
+  "forbidden": {
+    "title": "Forbidden aspects in the culture of Uzbekistan",
+    "items": [
+      "Violating family values: Neglecting family duties or rejecting traditional roles may be viewed negatively.",
+      "Disrespect for elders: In the culture of Uzbekistan, it is important to respect older people, their opinions, and their experience.",
+      "Public displays of disrespect: Rude behavior or open criticism of traditions and customs may draw condemnation.",
+      "Alcohol and drugs: Although alcohol may be consumed in some circles, excessive drinking or addiction is considered socially unacceptable.",
+      "Disregard for religious norms: For many people in Uzbekistan, Islam is an important part of life, so failing to observe religious customs may be perceived negatively."
+    ],
+    "note": "These norms may vary by region and level of education, but overall they provide a foundation for understanding the culture of Uzbekistan."
+  },
+  "interviews": {
+    "title": "Interviews with the owner and top management of SAG",
+    "people": [
+      {
+        "name": "Abdulloev Kamol Talatovich",
+        "role": "Owner and General Director of SAG",
+        "img": "/images/career/culture/interview-1.webp",
+        "qa": [
+          {
+            "q": "How would you describe the ideal behavior of a SAG employee?",
+            "a": "An employee must follow the corporate culture. Be competent in their field and do their work to a high standard. Complete tasks on time. Not take offense easily, and show responsibility. Be able to accept criticism."
+          },
+          {
+            "q": "What personal qualities and professional skills are important for effective teamwork?",
+            "a": "To work in a team, you need to learn everything quickly and adapt to change. You need to be able to think, and always think about innovation."
+          },
+          {
+            "q": "What cultural values form the foundation of our company, and how should they show in employees' behavior?",
+            "a": "The company's values show in the quality of its products, the transparency of its innovations, and its development. In employees' behavior, they show in the team's professionalism, cohesion, and the speed and quality of work."
+          }
+        ]
+      },
+      {
+        "name": "Abdullaev Jamol Talatovich",
+        "role": "Owner of SAG",
+        "img": "/images/career/culture/interview-2.webp",
+        "qa": [
+          {
+            "q": "How would you describe the ideal behavior of a SAG employee?",
+            "a": "Behavior is important, but appearance plays just as big a role. Employees should dress neatly and tidily, in keeping with a business style. Being well-groomed and presentable is part of a professional image."
+          },
+          {
+            "q": "How should employees interact with colleagues from other departments?",
+            "a": "Show respect to your colleagues: always say hello and help maintain a friendly atmosphere. This is the foundation of healthy and productive communication within the team."
+          },
+          {
+            "q": "What personal qualities and professional skills are important for effective teamwork?",
+            "a": "An employee should be purposeful, proactive, and ready to take on responsibility. It is important to strive for growth and be an active participant in the work process."
+          }
+        ]
+      },
+      {
+        "name": "Abdullaev Talat Mamatkulovich",
+        "role": "Professor, Agronomist, Member of the Association of Folk Medicine of Uzbekistan",
+        "img": "/images/career/culture/interview-3.webp",
+        "qa": [
+          {
+            "q": "How would you describe the ideal behavior of a SAG employee?",
+            "a": "An employee must follow all the rules established in the company, come to work on time, lead a healthy lifestyle, defer to management, and behave appropriately in any situation."
+          },
+          {
+            "q": "How should employees interact with colleagues from other departments? (greetings, gestures, etc.)",
+            "a": "It is important to show respect for one another, including by taking care of one's appearance. Women are advised to wear clothing of moderate length, and men to wear T-shirts and work uniforms."
+          },
+          {
+            "q": "What cultural features or traditions are important to the company and should be upheld by employees?",
+            "a": "It is very important to maintain confidentiality and not take corporate information outside the company."
+          }
+        ]
+      },
+      {
+        "name": "Davronov Voris",
+        "role": "Executive Director of SAG",
+        "img": "/images/career/culture/interview-4.webp",
+        "qa": [
+          {
+            "q": "How would you describe the ideal behavior of a SAG employee?",
+            "a": "It is very important to keep corporate information secure within the company. Young specialists should express gratitude to their mentors for the knowledge and experience they have passed on. It is also important to show respect to all colleagues."
+          },
+          {
+            "q": "What cultural features or traditions are important to the company and should be upheld by employees?",
+            "a": "Employees of all departments should maintain cohesion and mutual understanding, regardless of their position. It is important that relationships between colleagues are based on the principle of equality, like those between brothers and sisters."
+          },
+          {
+            "q": "What outward signs of behavior should a well-mannered person display? For example, observing etiquette when greeting and saying goodbye",
+            "a": "The form of greeting depends on the number and gender of the people being addressed. When addressing a group (two or more people, regardless of gender), the form used is: Assalomu alaykum. When addressing one man, you say: Assalomu alayka, and when addressing one woman: Assalomu alayki."
+          }
+        ]
+      },
+      {
+        "name": "Khamdamov Muzaffar",
+        "role": "Chief Financial Officer of SAG",
+        "img": "/images/career/culture/interview-5.webp",
+        "qa": [
+          {
+            "q": "How would you describe the ideal behavior of a SAG employee?",
+            "a": "We need to foster an atmosphere of mutual respect, free from conflict and discrimination based on gender or nationality, always keeping a smile and a positive attitude. If a request is turned down while discussing professional matters, it is important to accept it calmly and without taking offense."
+          },
+          {
+            "q": "What cultural features or traditions are important to the company and should be upheld by employees?",
+            "a": "There should be respect for elders. Mentoring is also an important aspect, especially in the mental sense, when the experience of the older generation is passed on to the younger one."
+          },
+          {
+            "q": "What outward signs of behavior should a well-mannered person display?",
+            "a": "The following rules should be followed: do not use your phone during a conversation, let the other person know when they are on speakerphone, and maintain confidentiality. During meetings, step out into another room so as not to disrupt the discussion."
+          }
+        ]
+      },
+      {
+        "name": "Nasrullaev Jakhongir",
+        "role": "Director of SAG Flooring",
+        "img": "/images/career/culture/interview-6.webp",
+        "qa": [
+          {
+            "q": "How would you describe the ideal behavior of a SAG employee?",
+            "a": "A good employee should take full responsibility for their duties and complete assigned tasks conscientiously and on schedule. It is important to observe business ethics and maintain healthy working relationships. The ideal employee is someone who strives for continuous development and is open to new opportunities and professional growth."
+          },
+          {
+            "q": "What personal qualities and professional skills are important for effective teamwork?",
+            "a": "Effective teamwork is based on mutual trust and a shared understanding of the common goal. Its foundation is team spirit, a responsible attitude toward the work, and the ability to manage time well. These are the qualities that allow us to move forward in a coordinated and productive way."
+          },
+          {
+            "q": "What outward signs of behavior should a well-mannered person display?",
+            "a": "A well-mannered person avoids conflict and tries to resolve issues constructively. Such an employee pays attention to their appearance and shows attention and respect to everyone, regardless of position or status."
+          }
+        ]
+      },
+      {
+        "name": "Khaydarov Zafar",
+        "role": "Head of Production at SAG",
+        "img": "/images/career/culture/interview-7.webp",
+        "qa": [
+          {
+            "q": "How would you describe the ideal behavior of a SAG production employee?",
+            "a": "First and foremost, punctuality. You must always arrive on time. If there are unfinished tasks, they must not be put off until tomorrow. It is also very important to follow safety rules and strive for development: you cannot stand still, you need to think about the future."
+          },
+          {
+            "q": "How should employees interact with colleagues from other workshops?",
+            "a": "The workforce is a team, not a place for competition. You must not shift responsibility onto others. Only by acting together can we resolve issues effectively."
+          },
+          {
+            "q": "What cultural features or traditions are important to the company and should be upheld by production employees?",
+            "a": "Respect must come above all else. Regardless of age or position, every manager deserves respect. In production, senior staff must remain on an equal footing with the workers. Arrogance and an inflated ego are unacceptable."
+          }
+        ]
+      }
+    ]
+  },
+  "role": {
+    "title": "The role of culture in business",
+    "items": [
+      "Strengthening values and mission: Culture helps employees understand which values matter to the company and helps integrate those values into everyday work. This builds a unified team focused on shared goals.",
+      "Higher productivity: Company culture can boost employee motivation and engagement. When people share common values and goals, this usually leads to a greater desire to work for the good of the company and to achieve results.",
+      "Attracting and retaining talent: Companies with a strong, positive culture are more likely to attract and retain highly qualified employees. People want to work for an organization where their efforts are valued and their work matters.",
+      "Building trust and openness: Company culture fosters relationships of trust within the team. This is especially important for productive work, communication, and conflict resolution.",
+      "Flexibility and adaptation to change: Companies with a flexible culture adapt more easily to market shifts and internal changes. A well-developed culture helps introduce innovation without losing touch with the company's core principles.",
+      "Positive reputation: Culture also shapes the company's reputation in the eyes of external audiences: customers, partners, and investors. Companies with a strong corporate culture are often seen as more stable and reliable."
+    ]
+  },
+  "quoteCulture": {
+    "text": "Culture isn't a foosball table or trust-building exercises. It isn't a policy. It isn't a party or a company picnic. Those are objects and events, not culture. And it isn't a slogan, either. Culture is action, not words.",
+    "author": "Jason Fried",
+    "role": "Founder and President of Chicago-based \"37signals\""
+  },
+  "belong": "Culture helps a person feel part of something bigger than themselves: part of a team.",
+  "guide": {
+    "lead": "That is why we created this guide, which sets out the values and behavioral indicators for employees and pursues several key goals:",
+    "items": [
+      "Establishing a shared understanding of values: The guide helps all employees understand and share the company's core values, which contributes to a unified corporate culture.",
+      "Defining standards of behavior: Behavioral indicators serve as concrete examples of how the company's values can be put into practice. This helps employees understand which actions and decisions are expected of them.",
+      "Improving communication: Clearly defined values and behavioral standards promote more open and effective communication within the team and between different levels of the company.",
+      "Supporting selection and evaluation: The guide can be useful in hiring new employees and evaluating their performance, as it provides clear criteria for judging how well candidates and current employees fit the corporate culture.",
+      "Motivation and engagement: When employees understand that their behavior aligns with the company's values, they may feel more motivated and engaged in their work.",
+      "Resilience to change: Amid changes in the market or within the company, clear values and standards of behavior help preserve the organization's stability and sense of direction.",
+      "Building a positive image: Companies with clear values and high standards of behavior are often perceived more positively both inside and outside the organization, which can help attract customers and talented employees."
+    ],
+    "outro": "Thus, a guide describing values and behavioral indicators is an important tool for shaping culture, maintaining unity, and achieving the company's strategic goals."
+  },
+  "modernFig": {
+    "img": "/images/career/culture/modern-uzbek-painting.webp",
+    "cap": "Contemporary Uzbek painting"
+  },
+  "definitions": {
+    "title": "Established definitions of Values and Mission",
+    "paras": [
+      "Values are the core principles that guide a company. For example, innovation, equal opportunity, social responsibility, and others.",
+      "The mission reflects these values and defines what the company strives for. It serves as a kind of compass for all employees, helping them understand the company's purpose and work in the same direction."
+    ]
+  },
+  "quoteValues": {
+    "text": "A company's values are its DNA. A cultural code that shows who we are and what guides our decisions, and which qualities help us achieve the best results and move forward.",
+    "author": "Publication by \"MyOffice\"",
+    "role": "2022"
+  },
+  "brief": {
+    "title": "Brief",
+    "items": [
+      "In 2024, SAG successfully completed a large-scale rebranding aimed at refreshing its visual identity and strengthening its brand positioning in the market. The updated brand reflects the company's modern essence and its aspirations for the future, while preserving continuity with its long track record of success.",
+      "Special attention during the transformation was paid to corporate values. After careful analysis, the decision was made to streamline the company's value foundation. Instead of the previous six values (quality, innovation, environmental contribution, professionalism, responsibility, and customer focus), there are now four, making them more memorable and easier for all employees to understand. It is important to note that the essence and substance of the values remain unchanged; they have simply become more concentrated and structured.",
+      "As a result of the rebranding, the company's main slogan changed to \"Every step is the best\", which symbolizes the company's drive for continuous improvement and for raising the quality of its products. It emphasizes that every step the company takes, whether in development, customer service, or internal management, is aimed at achieving the best possible result."
+    ]
+  },
+  "mission": "Our Mission is to demonstrate the value, importance, and true role of carpets in people's lives.",
+  "triptych": [
+    {
+      "img": "/images/career/culture/friends-letter.webp",
+      "cap": "\"Friends. A Letter from the Front\" P. Benkov"
+    },
+    {
+      "img": "/images/career/culture/samarkand-bazaar.webp",
+      "cap": "\"Bazaar in Samarkand\" A. Isupov"
+    },
+    {
+      "img": "/images/career/culture/shah-i-zinda.webp",
+      "cap": "\"Artists at Shah-i-Zinda\" P. Benkov"
+    }
+  ],
+  "values": {
+    "title": "The business values that unite us",
+    "text": "Team spirit, initiative, responsibility, and engagement are the values to which all employees of the SAG Group are committed",
+    "items": [
+      {
+        "title": "Team spirit",
+        "label": "Behavioral indicators",
+        "items": [
+          "We strive to be a relationship-driven company and treat our customers the way we treat our colleagues: with attention, respect, and care",
+          "We value everyone's contribution and encourage collaboration to achieve shared goals",
+          "We support open communication and knowledge sharing, creating an atmosphere of trust",
+          "We create cozy and harmonious conditions for working together, support one another, and overcome difficulties together to bring comfort and warmth to our customers"
+        ],
+        "fig": {
+          "img": "/images/career/culture/bazaar-alikulov.webp",
+          "cap": "\"Samarkand Bazaar\" A. Alikulov"
+        }
+      },
+      {
+        "title": "Initiative",
+        "label": "Behavioral indicators",
+        "items": [
+          "We always strive to create coziness using the latest technologies and best practices",
+          "We introduce modern technologies to improve the customer experience",
+          "We continuously improve our products and processes, adapting to market changes",
+          "We continuously refine our solutions so that every carpet and product brings not only beauty but also comfort, creating an atmosphere of warmth and coziness in our customers' lives"
+        ],
+        "fig": {
+          "img": "/images/career/culture/khiva-girl.webp",
+          "cap": "\"Girl from Khiva\" P. Benkov"
+        }
+      },
+      {
+        "title": "Responsibility",
+        "label": "Behavioral indicators",
+        "items": [
+          "We contribute to creating a comfortable and safe space for everyone",
+          "We make sure our products and services bring coziness and harmony, help improve quality of life, and follow the principles of sustainable development, respecting the interests of society and the environment",
+          "We actively take part in social initiatives and contribute to the development of society",
+          "We uphold high standards of quality and professional ethics"
+        ],
+        "fig": {
+          "img": "/images/career/culture/courtyard.webp",
+          "cap": "\"Courtyard\" P. Benkov"
+        }
+      },
+      {
+        "title": "Engagement",
+        "label": "Behavioral indicators",
+        "items": [
+          "Our engagement means making sure every customer feels care and attention at every step",
+          "We encourage initiative and inspire employees to develop and grow",
+          "We listen to our customers' needs and strive to exceed their expectations",
+          "We take pride in creating spaces of coziness and comfort, and strive to make every project special so that the customer gets the best result and enjoys the coziness we create"
+        ],
+        "fig": {
+          "img": "/images/career/culture/girls-playing.webp",
+          "cap": "\"Girls Playing in a Courtyard. Samarkand\" P. Benkov"
+        }
+      }
+    ]
+  },
+  "anti": {
+    "title": "Anti-values",
+    "text": "Behavior that is not welcome at SAG",
+    "items": [
+      {
+        "title": "Irresponsibility",
+        "label": "Behavioral derailers",
+        "items": [
+          "Prone to self-justification. Takes the stance of \"anyone is to blame but me\". Disclaims responsibility for problems, shifting it onto \"unconfirmed\" events or other people",
+          "Avoids responsibility, shows fear of risk and indecisiveness",
+          "Proves unreliable in unforeseen situations",
+          "Avoids situations in which they might be judged"
+        ],
+        "fig": {
+          "img": "/images/career/culture/grape-bazaar.webp",
+          "cap": "\"Grape Bazaar\" P. Benkov"
+        }
+      },
+      {
+        "title": "Confrontational behavior",
+        "label": "Behavioral derailers",
+        "items": [
+          "Shows excessive aggression, rudeness, arrogance, and lack of restraint in expressing negative emotions toward others",
+          "Uses anger and irritation as a means of pressuring others and achieving goals",
+          "Directs unconstructive criticism at other people",
+          "Manipulates information and knowingly provides false information to get the desired result"
+        ],
+        "fig": {
+          "img": "/images/career/culture/by-the-pond.webp",
+          "cap": "\"By the Pond\" P. Benkov"
+        }
+      },
+      {
+        "title": "Low professional level",
+        "label": "Behavioral derailers",
+        "items": [
+          "Lacks sufficient professional knowledge and skills",
+          "Makes no effort to improve their professional qualities",
+          "Shows a low level of professional awareness (insufficient understanding of the work, its tasks, means, results, etc.)",
+          "Performs their professional duties improperly"
+        ],
+        "fig": {
+          "img": "/images/career/culture/gur-emir-market.webp",
+          "cap": "\"Samarkand. Market by the Ancient Gur-Emir\" A. Khayrudinov"
+        }
+      },
+      {
+        "title": "Lack of focus on results",
+        "label": "Behavioral derailers",
+        "items": [
+          "Shows excessive caution and indecisiveness, is unwilling to make decisions or \"close the matter\", and avoids any risks, even reasonable ones, as well as losses and other people's displeasure associated with the decision",
+          "Is unable to see their many ideas through to completion",
+          "Does not see the end goal of the work",
+          "Does not understand what a result is"
+        ],
+        "fig": {
+          "img": "/images/career/culture/hauz-water-carriers.webp",
+          "cap": "\"Hauz with Water Carriers\" P. Benkov"
+        }
+      }
+    ]
+  },
+  "quoteCredo": {
+    "text": "The core values embodied in our Credo might be a competitive advantage, but that is not why we have them. We have them because they define for us what we stand for, and we would hold them even if they became a competitive disadvantage in certain situations.",
+    "author": "Ralph Larsen",
+    "role": "CEO of Johnson & Johnson from 1989 to 2002"
+  },
+  "closingFig": {
+    "img": "/images/career/culture/sher-dor.webp",
+    "cap": "\"Sher-Dor Madrasah on Registan Square in Samarkand\" K. Korovin"
+  }
+}

@@ -1,0 +1,258 @@
+---
+import PageHero from '../components/PageHero.astro';
+import CtaCards from '../components/CtaCards.astro';
+import Painting from '../components/culture/Painting.astro';
+import Quote from '../components/culture/Quote.astro';
+import Trait from '../components/culture/Trait.astro';
+import { getDict, type Lang } from '../data/site';
+import { getCulture, splitLabel } from '../data/culture';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const c = getCulture(lang);
+const people = c.interviews.people;
+---
+<PageHero lang={lang} eyebrow={c.eyebrow} title={c.title} lead={c.intro.paras[0]} lead2={c.intro.paras[1]} crumbs={[{ label: t.nav.career, path: 'career' }, { label: t.nav.culture, path: 'career/culture' }]} image={c.hero.img} imageAlt={c.hero.alt} position="50% 60%" />
+
+{/* National culture: the frame of reference, then how men and women are expected to behave, and what is frowned upon. */}
+<section class="section">
+  <div class="wrap split split--center">
+    <div class="stack">
+      <h2 class="h2">{c.national.title}</h2>
+      <p class="lead">{c.national.text}</p>
+    </div>
+    <Painting fig={c.intro.fig} />
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="wrap grid g2 cu-pair">
+    {[c.men, c.women].map((g) => (
+      <article class="card cu-card">
+        <Painting fig={g.fig} inCard />
+        <div class="card__body">
+          <h3 class="h3">{g.title}</h3>
+          <ul class="cu-list">
+            {g.items.map((s) => { const [b, r] = splitLabel(s); return <li>{b && <b>{b}.</b>} {r}</li>; })}
+          </ul>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head"><div><h2 class="h2">{c.forbidden.title}</h2></div></div>
+    <div class="grid g3 cu-tiles">
+      {c.forbidden.items.map((s, i) => { const [b, r] = splitLabel(s); return (
+        <article class="card"><div class="card__body"><span class="cu-n">0{i + 1}</span><h3 class="h4">{b}</h3><p>{r}</p></div></article>
+      ); })}
+    </div>
+    <p class="muted cu-note">{c.forbidden.note}</p>
+  </div>
+</section>
+
+{/* Interviews: one person at a time, picked from the list. */}
+<section class="section section--surface" data-cu-tabs>
+  <div class="wrap">
+    <div class="head"><div><h2 class="h2">{c.interviews.title}</h2></div></div>
+    <div class="cu-iv">
+      <div class="cu-iv__list" role="tablist" aria-label={c.interviews.title}>
+        {people.map((p, i) => (
+          <button class="cu-iv__tab" type="button" role="tab" id={`cu-tab-${i}`} aria-controls={`cu-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <img src={p.img} alt="" width="48" height="48" loading="lazy" />
+            <span><b>{p.name}</b><i>{p.role}</i></span>
+          </button>
+        ))}
+      </div>
+      {people.map((p, i) => (
+        <article class="cu-iv__panel" role="tabpanel" id={`cu-panel-${i}`} aria-labelledby={`cu-tab-${i}`} hidden={i !== 0}>
+          <header class="cu-iv__who">
+            <img src={p.img} alt={p.name} width="96" height="96" loading="lazy" />
+            <div><h3 class="h3">{p.name}</h3><p class="muted">{p.role}</p></div>
+            <span class="cu-iv__n">{i + 1} / {people.length}</span>
+          </header>
+          <dl class="cu-qa">
+            {p.qa.map((x) => (<><dt>{x.q}</dt><dd>{x.a}</dd></>))}
+          </dl>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head"><div><h2 class="h2">{c.role.title}</h2></div></div>
+    <div class="grid g3">
+      {c.role.items.map((s, i) => { const [b, r] = splitLabel(s); return (
+        <article class="card"><div class="card__body"><span class="cu-n">0{i + 1}</span><h3 class="h4">{b}</h3><p>{r}</p></div></article>
+      ); })}
+    </div>
+  </div>
+</section>
+
+<Quote q={c.quoteCulture} />
+
+<section class="section">
+  <div class="wrap">
+    <p class="cu-big">{c.belong}</p>
+    <div class="split cu-guide">
+      <div class="stack">
+        <p class="lead">{c.guide.lead}</p>
+        <ol class="cu-steps">
+          {c.guide.items.map((s) => { const [b, r] = splitLabel(s); return <li><b>{b}</b><span>{r}</span></li>; })}
+        </ol>
+        <p class="lead">{c.guide.outro}</p>
+      </div>
+      <Painting fig={c.modernFig} sticky />
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="wrap split split--center">
+    <div class="stack">
+      <h2 class="h2">{c.definitions.title}</h2>
+      {c.definitions.paras.map((s) => <p class="lead">{s}</p>)}
+    </div>
+    <blockquote class="cu-q cu-q--card">
+      <p>{c.quoteValues.text}</p>
+      <footer><b>{c.quoteValues.author}</b> {c.quoteValues.role}</footer>
+    </blockquote>
+  </div>
+</section>
+
+{/* The 2024 rebrand brief and the mission it led to. */}
+<section class="section">
+  <div class="wrap">
+    <div class="head"><div><h2 class="h2">{c.brief.title}</h2></div></div>
+    <div class="grid g3">
+      {c.brief.items.map((s, i) => <article class="card"><div class="card__body"><span class="cu-n">0{i + 1}</span><p>{s}</p></div></article>)}
+    </div>
+    <p class="cu-mission">{c.mission}</p>
+    <div class="cu-trip">
+      {c.triptych.map((f) => <Painting fig={f} />)}
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">{c.values.title}</h2>
+        <p class="lead">{c.values.text}</p>
+      </div>
+    </div>
+    <div class="grid g2">
+      {c.values.items.map((v, i) => <Trait v={v} n={i + 1} />)}
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">{c.anti.title}</h2>
+        <p class="lead cu-light">{c.anti.text}</p>
+      </div>
+    </div>
+    <div class="grid g2">
+      {c.anti.items.map((v, i) => <Trait v={v} n={i + 1} dark />)}
+    </div>
+  </div>
+</section>
+
+<Quote q={c.quoteCredo} />
+
+<section class="wrap cu-closing">
+  <Painting fig={c.closingFig} wide />
+</section>
+
+<CtaCards lang={lang} />
+
+<style>
+  .cu-n { font-weight: 600; color: var(--blue); font-size: 14px; }
+  .cu-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .cu-list li { position: relative; padding-left: 22px; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+  .cu-list li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--sand); }
+  .cu-list b { color: var(--ink); font-weight: 600; }
+  .cu-note { margin-top: 28px; max-width: 760px; }
+  .cu-tiles .h4 { color: var(--ink); }
+
+  .cu-iv { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; align-items: start; }
+  .cu-iv__list { display: flex; flex-direction: column; gap: 8px; }
+  .cu-iv__tab { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border: 1px solid transparent; border-radius: var(--r-m); background: transparent; text-align: left; cursor: pointer; transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+  .cu-iv__tab:hover { background: #fff; }
+  .cu-iv__tab[aria-selected='true'] { background: #fff; border-color: var(--line); box-shadow: 0 10px 24px -18px rgba(9, 53, 130, 0.5); }
+  .cu-iv__tab img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
+  .cu-iv__tab span { display: grid; gap: 2px; min-width: 0; }
+  .cu-iv__tab b { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .cu-iv__tab i { font-style: normal; font-size: 13px; color: var(--muted); line-height: 1.35; }
+  .cu-iv__panel { background: #fff; border: 1px solid var(--line); border-radius: var(--r-l); padding: clamp(24px, 3vw, 44px); }
+  .cu-iv__who { display: flex; align-items: center; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .cu-iv__who img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+  .cu-iv__who div { flex: 1; display: grid; gap: 6px; }
+  .cu-iv__n { align-self: start; font-size: 14px; font-weight: 600; color: var(--blue); }
+  .cu-qa { margin: 24px 0 0; display: grid; gap: 10px; }
+  .cu-qa dt { font-weight: 600; color: var(--blue-deep); font-size: 17px; line-height: 1.45; }
+  .cu-qa dt:not(:first-child) { margin-top: 18px; }
+  .cu-qa dd { margin: 0; color: var(--ink-2); line-height: 1.6; }
+
+  .cu-big { font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 48px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: var(--blue); max-width: 1000px; margin-bottom: clamp(48px, 6vw, 88px); text-wrap: balance; }
+  .cu-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 4px; }
+  .cu-steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .cu-steps li::before { content: counter(s, decimal-leading-zero); grid-row: span 2; font-weight: 600; font-size: 14px; color: var(--blue); padding-top: 3px; }
+  .cu-steps b { font-weight: 600; color: var(--ink); }
+  .cu-steps span { color: var(--ink-2); font-size: 16px; line-height: 1.55; margin-top: 4px; }
+
+  .cu-mission { font-family: var(--font-display); font-size: clamp(26px, 3vw, 42px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--blue); max-width: 920px; margin: clamp(56px, 7vw, 96px) 0 clamp(32px, 4vw, 48px); text-wrap: balance; }
+  .cu-trip { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; align-items: start; }
+  .cu-closing { padding-bottom: var(--sec-pad); }
+  .cu-light { color: rgba(255, 255, 255, 0.8); }
+
+  @media (max-width: 1023px) {
+    .cu-iv { grid-template-columns: 1fr; }
+    .cu-iv__list { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+    .cu-iv__tab { flex: none; width: auto; max-width: 260px; scroll-snap-align: start; }
+    .cu-trip { grid-template-columns: 1fr 1fr; }
+    .cu-trip > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 899px) { .cu-pair, .g2 { grid-template-columns: 1fr; } }
+  @media (max-width: 639px) {
+    .cu-iv__who { flex-wrap: wrap; }
+    .cu-iv__who img { width: 72px; height: 72px; }
+    .cu-trip { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  // Interview tabs: click or arrow keys switch the person shown.
+  document.querySelectorAll<HTMLElement>('[data-cu-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (i: number) => {
+      tabs.forEach((tab, k) => {
+        const on = k === i;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(tab.getAttribute('aria-controls')!);
+        if (panel) panel.hidden = !on;
+      });
+      tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const n = (i + d + tabs.length) % tabs.length;
+        select(n);
+        tabs[n].focus();
+      });
+    });
+  });
+</script>

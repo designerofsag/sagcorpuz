@@ -1,0 +1,28 @@
+---
+/** A painting from the culture guide with its title and artist underneath. */
+interface Props { fig: { img: string | null; cap: string }; inCard?: boolean; sticky?: boolean; wide?: boolean; }
+const { fig, inCard, sticky, wide } = Astro.props;
+---
+{fig.img && (
+  <figure class:list={['pt', { 'pt--card': inCard, 'pt--sticky': sticky, 'pt--wide': wide }]}>
+    <div class="pt__frame"><img src={fig.img} alt={fig.cap} loading="lazy" /></div>
+    {fig.cap && <figcaption>{fig.cap}</figcaption>}
+  </figure>
+)}
+
+<style>
+  .pt { margin: 0; }
+  .pt__frame { overflow: hidden; border-radius: var(--r-l); background: var(--surface); }
+  .pt__frame img { width: 100%; height: auto; display: block; transition: transform var(--t-slow) var(--ease); }
+  .pt:hover .pt__frame img { transform: scale(1.02); }
+  .pt figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); line-height: 1.4; }
+  .pt--card { padding: 12px 12px 0; }
+  .pt--card .pt__frame { border-radius: calc(var(--r-l) - 8px); aspect-ratio: 4 / 3; }
+  .pt--card .pt__frame img { height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .pt--card figcaption { margin: 10px 4px 0; }
+  .pt--sticky { position: sticky; top: calc(var(--header-h) + 24px); }
+  .pt--wide .pt__frame { aspect-ratio: 21 / 9; }
+  .pt--wide .pt__frame img { height: 100%; object-fit: cover; }
+  @media (max-width: 899px) { .pt--sticky { position: static; } }
+  @media (max-width: 639px) { .pt--wide .pt__frame { aspect-ratio: 4 / 3; } }
+</style>

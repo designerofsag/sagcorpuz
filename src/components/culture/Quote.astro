@@ -1,0 +1,22 @@
+---
+/** A full-width pull quote between sections of the culture guide. */
+interface Props { q: { text: string; author: string; role: string }; }
+const { q } = Astro.props;
+---
+<section class="section section--blue">
+  <div class="wrap">
+    <blockquote class="pq">
+      <span class="pq__mark" aria-hidden="true">“</span>
+      <p>{q.text}</p>
+      <footer><b>{q.author}</b>{q.role && <span>{q.role}</span>}</footer>
+    </blockquote>
+  </div>
+</section>
+
+<style>
+  .pq { margin: 0 auto; max-width: 1040px; text-align: center; }
+  .pq__mark { display: block; font-family: var(--font-display); font-size: clamp(72px, 9vw, 120px); line-height: 0.6; color: var(--sand); }
+  .pq p { margin-top: 16px; font-family: var(--font-display); font-size: clamp(24px, 2.8vw, 40px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: #fff; text-wrap: balance; }
+  .pq footer { margin-top: 32px; display: grid; gap: 4px; font-size: 16px; color: rgba(255, 255, 255, 0.75); }
+  .pq footer b { color: var(--sand); font-weight: 600; }
+</style>

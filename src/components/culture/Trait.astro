@@ -1,0 +1,43 @@
+---
+/** A value (or anti-value) of the guide: its painting, name and the behaviour that shows it. */
+interface Props {
+  v: { title: string; label: string; items: string[]; fig: { img: string | null; cap: string } };
+  n: number;
+  dark?: boolean;
+}
+const { v, n, dark } = Astro.props;
+---
+<article class:list={['tr', { 'tr--dark': dark }]}>
+  {v.fig.img && <div class="tr__pic"><img src={v.fig.img} alt={v.fig.cap} loading="lazy" /></div>}
+  <div class="tr__body">
+    <span class="tr__n">0{n}</span>
+    <h3 class="h3">{v.title}</h3>
+    <p class="tr__label">{v.label}</p>
+    <ul>{v.items.map((s) => <li>{s}</li>)}</ul>
+    {v.fig.cap && <p class="tr__cap">{v.fig.cap}</p>}
+  </div>
+</article>
+
+<style>
+  .tr { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); border-radius: var(--r-l); overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .tr__pic { min-height: 100%; background: var(--surface); }
+  .tr__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tr__body { padding: clamp(22px, 2.4vw, 32px); display: flex; flex-direction: column; gap: 10px; }
+  .tr__n { font-size: 14px; font-weight: 600; color: var(--blue); }
+  .tr__label { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .tr ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .tr li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .tr li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--sand); }
+  .tr__cap { margin-top: auto; padding-top: 12px; font-size: 13px; color: var(--muted); }
+
+  .tr--dark { background: rgba(255, 255, 255, 0.06); border-color: rgba(198, 179, 163, 0.3); }
+  .tr--dark .tr__n { color: var(--sand); }
+  .tr--dark .h3 { color: #fff; }
+  .tr--dark .tr__label, .tr--dark .tr__cap { color: rgba(255, 255, 255, 0.6); }
+  .tr--dark li { color: rgba(255, 255, 255, 0.85); }
+
+  @media (max-width: 639px) {
+    .tr { grid-template-columns: 1fr; }
+    .tr__pic { aspect-ratio: 4 / 3; }
+  }
+</style>

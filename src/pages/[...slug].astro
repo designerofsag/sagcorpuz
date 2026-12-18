@@ -12,10 +12,13 @@ import Direction from '../views/Direction.astro';
 import Companies from '../views/Companies.astro';
 import Development from '../views/Development.astro';
 import Career from '../views/Career.astro';
+import Culture from '../views/Culture.astro';
+import VacanciesPage from '../views/VacanciesPage.astro';
 import Contacts from '../views/Contacts.astro';
 import News from '../views/News.astro';
 import Sag25 from '../views/Sag25.astro';
 import { getDict, langs, routes, img, type Lang, type DirectionSlug, directions } from '../data/site';
+import { getCulture } from '../data/culture';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) =>
@@ -28,17 +31,18 @@ export function getStaticPaths() {
 
 const { lang, path } = Astro.props as { lang: Lang; path: string };
 const t = getDict(lang);
+const culture = getCulture(lang);
 const dirSlug = path.startsWith('directions/') ? (path.split('/')[1] as DirectionSlug) : null;
 
 const titles: Record<string, string> = {
   about: t.nav.about, 'about/history': t.nav.history, 'about/mission': t.nav.mission, 'about/team': t.nav.team,
   'about/presence': t.nav.presence, 'about/policies': t.nav.policies, directions: t.nav.directions,
-  companies: t.nav.companies, development: t.nav.development, career: t.nav.career, contacts: t.nav.contacts,
+  companies: t.nav.companies, development: t.nav.development, career: t.nav.career, 'career/culture': t.nav.culture, 'career/vacancies': t.nav.vacancies, contacts: t.nav.contacts,
   news: t.nav.news, sag25: t.nav.sag25,
 };
 const title = dirSlug ? t.directionNames[dirSlug] : titles[path];
 const ogImage: Record<string, string> = {
-  about: img(34), 'about/team': img(16), companies: img(109), sag25: '/images/sag25/hero-25.webp',
+  about: img(34), 'about/team': img(16), companies: img(109), sag25: '/images/sag25/hero-25.webp', 'career/culture': culture.hero.img,
 };
 const image = dirSlug ? directions[dirSlug].hero : ogImage[path];
 
@@ -46,7 +50,8 @@ const image = dirSlug ? directions[dirSlug].hero : ogImage[path];
 const intro: Record<string, string> = {
   about: t.about.p1, 'about/history': t.history.p2, 'about/mission': t.mission.subtitle, 'about/team': t.team.text,
   'about/presence': t.presenceIntro.text, directions: t.directionsPage.text, companies: t.companiesPage.text,
-  development: t.development.text, career: t.career.text, news: t.shared.newsBlock.text, sag25: t.sag25.text,
+  development: t.development.text, career: t.career.text,
+  'career/culture': culture.intro.paras.join(' '), 'career/vacancies': t.career.vacanciesText, news: t.shared.newsBlock.text, sag25: t.sag25.text,
   '': `${t.home.about.p1} ${t.home.about.p2}`,
 };
 const raw = dirSlug ? (dirSlug === 'textile' ? t.direction.textile.p1 : t.directionsPage.text) : intro[path];
@@ -58,7 +63,7 @@ const clip = (s: string) => {
 const description = raw ? clip(raw) : undefined;
 
 // Breadcrumb trail for search results: home, the section, then the page itself.
-const parent = path.startsWith('about/') ? 'about' : dirSlug ? 'directions' : null;
+const parent = path.startsWith('about/') ? 'about' : path.startsWith('career/') ? 'career' : dirSlug ? 'directions' : null;
 const crumbs = path === '' ? [] : [
   { name: 'SAG Group', path: '' },
   ...(parent ? [{ name: titles[parent], path: parent }] : []),
@@ -78,6 +83,8 @@ const crumbs = path === '' ? [] : [
   {path === 'companies' && <Companies lang={lang} />}
   {path === 'development' && <Development lang={lang} />}
   {path === 'career' && <Career lang={lang} />}
+  {path === 'career/culture' && <Culture lang={lang} />}
+  {path === 'career/vacancies' && <VacanciesPage lang={lang} />}
   {path === 'contacts' && <Contacts lang={lang} />}
   {path === 'news' && <News lang={lang} />}
   {path === 'sag25' && <Sag25 lang={lang} />}

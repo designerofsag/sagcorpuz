@@ -1,10 +1,12 @@
 import type { APIRoute } from 'astro';
 import { companyIds, directionSlugs, directions, getDict, href, type Lang } from '../data/site';
+import { getCulture } from '../data/culture';
 
 // A plain-text guide to the site for AI assistants (llmstxt.org), built from the same copy as the pages.
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('https://sagcorp.uz');
   const t = getDict('en');
+  const c = getCulture('en');
   const url = (lang: Lang, p: string) => new URL(href(lang, p), base).toString();
   const flat = (s: string) => s.replace(/\[\[|\]\]/g, '').replace(/\s+/g, ' ').trim();
   const companyName = (id: (typeof companyIds)[number]) => t.companies[id].alt;
@@ -37,7 +39,19 @@ export const GET: APIRoute = ({ site }) => {
     `- [Companies](${url('en', 'companies')}): all 14 companies of the group`,
     `- [Development](${url('en', 'development')}): ${flat(t.development.text)}`,
     `- [Career](${url('en', 'career')}): ${flat(t.career.text)}`,
+    `- [Corporate culture](${url('en', 'career/culture')}): ${flat(c.intro.paras.join(' '))}`,
+    `- [Vacancies](${url('en', 'career/vacancies')}): ${flat(t.career.vacanciesText)}`,
     `- [SAG25](${url('en', 'sag25')}): ${flat(t.sag25.text)}`,
+    '',
+    '## Corporate culture',
+    '',
+    `${flat(c.values.text)}`,
+    ...c.values.items.map((v) => `- ${v.title}: ${v.items.map(flat).join('; ')}`),
+    '',
+    `${c.anti.title}: ${flat(c.anti.text)}`,
+    ...c.anti.items.map((v) => `- ${v.title}: ${v.items.map(flat).join('; ')}`),
+    '',
+    `Mission: ${flat(c.mission)}`,
     '',
     '## Other languages',
     '',

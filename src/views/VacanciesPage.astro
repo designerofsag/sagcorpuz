@@ -1,0 +1,17 @@
+---
+import PageHero from '../components/PageHero.astro';
+import Vacancies from '../components/Vacancies.astro';
+import CtaCards from '../components/CtaCards.astro';
+import { getDict, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const c = t.career;
+---
+<PageHero lang={lang} title={c.vacanciesTitle} lead={c.vacanciesText} lead2={c.vacanciesText2} crumbs={[{ label: t.nav.career, path: 'career' }, { label: t.nav.vacancies, path: 'career/vacancies' }]}>
+  <div slot="aside"><a class="btn btn--sand" href="#resume">{c.formTitle}<span class="arr" aria-hidden="true">↓</span></a></div>
+</PageHero>
+
+<Vacancies lang={lang} />
+
+<CtaCards lang={lang} />

@@ -1,0 +1,399 @@
+{
+  "eyebrow": "Kompetensiyalarni rivojlantiriş böyiça qöllanma",
+  "title": "SAG korporativ madaniyati",
+  "hero": {
+    "img": "/images/career/culture/registan.webp",
+    "alt": "Samarqanddagi Registon maydoni"
+  },
+  "intro": {
+    "paras": [
+      "Zamonaviy biznesda korporativ madaniyat — bu şunçaki kiyiniş qoidalariga qöşilgan şiorlar va qoidalar töplami emas.",
+      "Bu kompaniyaning missiyasi va muhitini belgilovçi qadriyatlar, me’yorlar va an’analarni öz içiga olgan murakkab ekotizimdir."
+    ],
+    "fig": {
+      "img": "/images/career/culture/uzbek-women.webp",
+      "cap": "\"Özbek ayollari\" Ben’kov P.P."
+    }
+  },
+  "national": {
+    "title": "Özbekiston milliy madaniyati",
+    "text": "Özbekiston milliy madaniyati — turli tarixiy va madaniy omillar ta’sirida şakllangan an’analar, urf-odatlar va me’yorlarning boy mozaikasidir. Özbekistonda tarbiyali erkaklar va ayollar hayotning ham an’anaviy, ham zamonaviy jihatlarini aks ettiruvçi muayyan me’yor va qadriyatlarga amal qiladilar."
+  },
+  "men": {
+    "title": "Zamonaviy tarbiyali erkaklar",
+    "items": [
+      "Oilaga hurmat: Erkaklar öz oilasiga ğamxörlik qilişi, uning moddiy va hissiy farovonligi uçun mas’ul bölişi kerak.",
+      "Xuşmuomalalik va odob: Erkaklardan, ayniqsa ayollar va keksalarga nisbatan, xuşmuomala va odobli bölişlari kutiladi.",
+      "Ta’lim va öz ustida işlaş: Zamonaviy erkaklar ta’lim olişga va kasbiy rivojlanişga intiladi.",
+      "An’ana va urf-odatlar: Milliy bayramlarni nişonlaş va oilaviy tadbirlarda iştirok etiş kabi madaniy an’analarni hurmat qiliş va ularga rioya qiliş muhim."
+    ],
+    "fig": {
+      "img": "/images/career/culture/tajik-with-bowl.webp",
+      "cap": "\"Piyola tutgan tojik\" Ben’kov P.P."
+    }
+  },
+  "women": {
+    "title": "Zamonaviy tarbiyali ayollar",
+    "items": [
+      "Ta’lim va martaba: Özbekistonda ayollar tobora köproq ta’lim va kasbiy ösiş sari intilmoqda, bu esa jamiyat tomonidan qöllab-quvvatlanadi.",
+      "Oilaviy qadriyatlar: Ayollar an’anaviy ravişda oilada muhim rol öynaydi, oila öçoği va farzandlar tarbiyasi haqida ğamxörlik qiladi.",
+      "An’analarga hurmat: Tarbiyali ayollar madaniy an’analarga rioya qiladi, bayram va urf-odatlarda iştirok etadi.",
+      "Xuşmuomalalik va xayrixohlik: Erkaklar kabi ayollar ham muloqotda xuşmuomala va xayrixoh bölişlari kerak."
+    ],
+    "fig": {
+      "img": "/images/career/culture/girl-with-dutar.webp",
+      "cap": "\"Dutorli qiz\" Ben’kov P.P."
+    }
+  },
+  "forbidden": {
+    "title": "Özbekiston madaniyatida taqiqlangan jihatlar",
+    "items": [
+      "Oilaviy qadriyatlarni buziş: Oilaviy majburiyatlarga e’tiborsizlik yoki an’anaviy rollardan voz keçiş salbiy baholanişi mumkin.",
+      "Kattalarni hurmat qilmaslik: Özbekiston madaniyatida keksalarni, ularning fikri va tajribasini hurmat qiliş muhim.",
+      "Oşkora hurmatsizlik: Qöpol xatti-harakat yoki an’ana va urf-odatlarni oçiqçasiga tanqid qiliş qoralanişga sabab bölişi mumkin.",
+      "Alkogol va giyohvand moddalar: Ba’zi doiralarda alkogol iste’mol qilinişi mumkin bölsa-da, uni haddan taşqari iste’mol qiliş yoki unga qaramlik ijtimoiy jihatdan nomaqbul hisoblanadi.",
+      "Diniy me’yorlarga rioya qilmaslik: Özbekistonning köplab aholisi uçun islom hayotning muhim qismi hisoblanadi, şu bois diniy urf-odatlarga rioya qilmaslik salbiy qabul qilinişi mumkin."
+    ],
+    "note": "Bu me’yorlar mintaqa va ta’lim darajasiga qarab farq qilişi mumkin, biroq umuman olganda ular Özbekiston madaniyatini tuşuniş uçun asos bölib xizmat qiladi."
+  },
+  "interviews": {
+    "title": "SAG egasi va top-menejmenti bilan intervyu",
+    "people": [
+      {
+        "name": "Abdulloev Kamol Talatoviç",
+        "role": "SAG egasi va Boş direktori",
+        "img": "/images/career/culture/interview-1.webp",
+        "qa": [
+          {
+            "q": "SAG xodimining ideal xulq-atvorini qanday tavsiflagan bölardingiz?",
+            "a": "Xodim korporativ madaniyatga rioya qilişi kerak. Öz yönalişida malakali bölişi, öz işini sifatli bajarişi lozim. Vazifalarni öz vaqtida bajarişi kerak. Arazçi bölmasligi, mas’uliyatni his qilişi zarur. Tanqidni qabul qila oliş kerak."
+          },
+          {
+            "q": "Jamoa içida samarali hamkorlik uçun qaysi şaxsiy fazilatlar va kasbiy könikmalar muhim?",
+            "a": "Jamoada işlaş uçun hamma narsani tez örganiş va özgarişlarga moslaşa oliş zarur. Fikrlay oliş, şuningdek doimo innovatsiyalar haqida öylaş kerak."
+          },
+          {
+            "q": "Kompaniyamizning asosini qaysi madaniy qadriyatlar taşkil etadi va ular xodimlarning xulq-atvorida qanday namoyon bölişi kerak?",
+            "a": "Kompaniya qadriyatlari mahsulotlar sifatida, innovatsiyalar şaffofligida, rivojlanişda namoyon böladi. Xodimlarning xulq-atvorida esa — jamoaning professionalligi, hamjihatligi, iş tezligi va sifatida."
+          }
+        ]
+      },
+      {
+        "name": "Abdullaev Jamol Talatoviç",
+        "role": "SAG egasi",
+        "img": "/images/career/culture/interview-2.webp",
+        "qa": [
+          {
+            "q": "SAG xodimining ideal xulq-atvorini qanday tavsiflagan bölardingiz?",
+            "a": "Xulq-atvor muhim, ammo taşqi körinişning ham ahamiyati kam emas. Xodimlar ozoda, saranjom va işbilarmonlik uslubiga mos kiyinişlari lozim. Ozodalik va savlatli körinişga ega böliş — kasbiy qiyofaning bir qismi."
+          },
+          {
+            "q": "Xodimlar boşqa bölimlardagi hamkasblari bilan qanday munosabatda bölişi kerak?",
+            "a": "Hamkasblaringizga hurmat körsating — doimo salomlaşing, xayrixoh muhitni qöllab-quvvatlang. Bu jamoadagi soğlom va samarali muloqotning asosidir."
+          },
+          {
+            "q": "Jamoa içida samarali hamkorlik uçun qaysi şaxsiy fazilatlar va kasbiy könikmalar muhim?",
+            "a": "Xodim maqsadga intiluvçan, taşabbuskor va mas’uliyatni öz zimmasiga olişga tayyor bölişi kerak. Ösişga intiliş va iş jarayonining faol iştirokçisi böliş muhim."
+          }
+        ]
+      },
+      {
+        "name": "Abdullaev Talat Mamatquloviç",
+        "role": "Professor, agronom, Özbekiston Xalq tabobati assotsiatsiyasi a’zosi",
+        "img": "/images/career/culture/interview-3.webp",
+        "qa": [
+          {
+            "q": "SAG xodimining ideal xulq-atvorini qanday tavsiflagan bölardingiz?",
+            "a": "Xodim kompaniyada belgilangan barça qoidalarga rioya qilişi, işga öz vaqtida kelişi, soğlom turmuş tarziga amal qilişi, rahbariyatga böysunişi va har qanday vaziyatda özini töğri tutişi şart."
+          },
+          {
+            "q": "Xodimlar boşqa bölimlardagi hamkasblari bilan qanday munosabatda bölişi kerak? (salomlaşiş, imo-işoralar va h.k.)",
+            "a": "Bir-biriga hurmat körsatiş, jumladan öz taşqi körinişiga e’tibor beriş muhim. Ayollarga örtaça uzunlikdagi kiyim, erkaklarga esa futbolka va iş kiyimi kiyiş tavsiya etiladi."
+          },
+          {
+            "q": "Kompaniya uçun qaysi madaniy xususiyatlar yoki an’analar muhim va ularni xodimlar qöllab-quvvatlaşi kerak?",
+            "a": "Maxfiylikni saqlaş va korporativ ma’lumotlarni kompaniyadan taşqariga çiqarmaslik juda muhim."
+          }
+        ]
+      },
+      {
+        "name": "Davronov Voris",
+        "role": "SAG ijroçi direktori",
+        "img": "/images/career/culture/interview-4.webp",
+        "qa": [
+          {
+            "q": "SAG xodimining ideal xulq-atvorini qanday tavsiflagan bölardingiz?",
+            "a": "Korporativ ma’lumotlarning kompaniya içida saqlanişini ta’minlaş juda muhim. Yoş mutaxassislar öz ustozlariga berilgan bilim va tajriba uçun minnatdorçilik bildirişlari lozim. Şuningdek, barça hamkasblarga hurmat körsatiş muhim."
+          },
+          {
+            "q": "Kompaniya uçun qaysi madaniy xususiyatlar yoki an’analar muhim va ularni xodimlar qöllab-quvvatlaşi kerak?",
+            "a": "Barça bölimlar xodimlari egallab turgan lavozimidan qat’i nazar, hamjihatlik va özaro tuşunişni saqlaşlari kerak. Hamkasblar örtasidagi munosabatlar aka-uka va opa-singillar kabi tenglik tamoyiliga asoslanişi muhim."
+          },
+          {
+            "q": "Tarbiyali insonda xulq-atvorning qanday taşqi belgilari bölişi kerak. Masalan, salomlaşiş va xayrlaşişda odob-axloq qoidalariga rioya qiliş",
+            "a": "Salomlaşiş şakllari suhbatdoşlarning soni va jinsiga boğliq. Guruhga (jinsidan qat’i nazar, ikki yoki undan ortiq kişiga) murojaat qilinganda: Assalomu alaykum şakli qöllaniladi. Bitta erkakka murojaat qilinganda: Assalomu alayka, bitta ayolga murojaat qilinganda esa — Assalomu alayki deyiladi."
+          }
+        ]
+      },
+      {
+        "name": "Xamdamov Muzaffar",
+        "role": "SAG moliya direktori",
+        "img": "/images/career/culture/interview-5.webp",
+        "qa": [
+          {
+            "q": "SAG xodimining ideal xulq-atvorini qanday tavsiflagan bölardingiz?",
+            "a": "Jinsi yoki millatiga köra kamsitiş va nizolardan xoli bölgan özaro hurmat muhitini rivojlantiriş, doimo tabassum va ijobiy kayfiyatni saqlaş zarur. Agar kasbiy masalalarni muhokama qilişda rad javobi olinsa, buni xotirjam va xafa bölmasdan qabul qiliş muhim."
+          },
+          {
+            "q": "Kompaniya uçun qaysi madaniy xususiyatlar yoki an’analar muhim va ularni xodimlar qöllab-quvvatlaşi kerak?",
+            "a": "Kattalarga hurmat bölişi kerak, şuningdek ustozlik, ayniqsa ma’naviy jihatdan, ya’ni kattalar tajribasi kiçiklarga yetkazilişi muhim jihat hisoblanadi."
+          },
+          {
+            "q": "Tarbiyali insonda xulq-atvorning qanday taşqi belgilari bölişi kerak?",
+            "a": "Quyidagi qoidalarga amal qiliş zarur: suhbat davomida telefondan foydalanmaslik, suhbatdoşni u karnay rejimida ekanligi haqida ogohlantiriş, maxfiylikka rioya qiliş. Yiğilişlar paytida muhokamalarga xalaqit bermaslik uçun boşqa xonaga çiqiş kerak."
+          }
+        ]
+      },
+      {
+        "name": "Nasrullaev Jahongir",
+        "role": "SAG Flooring direktori",
+        "img": "/images/career/culture/interview-6.webp",
+        "qa": [
+          {
+            "q": "SAG xodimining ideal xulq-atvorini qanday tavsiflagan bölardingiz?",
+            "a": "Yaxşi xodim öz vazifalariga töliq mas’uliyat bilan yondaşişi, topşiriqlarni vijdonan va belgilangan muddatlarda bajarişi kerak. Işbilarmonlik etikasiga rioya qiliş va soğlom korporativ munosabatlarni saqlaş muhim. Ideal xodim — doimiy rivojlaniş sari intiladigan, yangi imkoniyatlar va kasbiy ösiş uçun oçiq bölgan insondir."
+          },
+          {
+            "q": "Jamoa içida samarali hamkorlik uçun qaysi şaxsiy fazilatlar va kasbiy könikmalar muhim?",
+            "a": "Jamoadagi samarali hamkorlik özaro işonç va umumiy maqsadni bir xil tuşunişga asoslanadi. Uning asosi — jamoa ruhi, işga mas’uliyatli munosabat va vaqtni oqilona boşqara oliş. Aynan şu fazilatlar hamjihat va natijali olğa harakatlaniş imkonini beradi."
+          },
+          {
+            "q": "Tarbiyali insonda xulq-atvorning qanday taşqi belgilari bölişi kerak?",
+            "a": "Tarbiyali inson nizoga bormaydi va masalani konstruktiv hal qilişga harakat qiladi. Bunday xodim öz taşqi körinişiga e’tibor beradi, lavozimi va maqomidan qat’i nazar, barçaga e’tibor va hurmat körsatadi."
+          }
+        ]
+      },
+      {
+        "name": "Xaydarov Zafar",
+        "role": "SAG işlab çiqariş boşliği",
+        "img": "/images/career/culture/interview-7.webp",
+        "qa": [
+          {
+            "q": "SAG işlab çiqariş xodimining ideal xulq-atvorini qanday tavsiflagan bölardingiz?",
+            "a": "Avvalo — vaqtga rioya qiliş. Doimo öz vaqtida keliş kerak. Agar tugallanmagan vazifalar qolgan bölsa, ularni ertaga qoldirib bölmaydi. Bundan taşqari, xavfsizlik texnikasiga rioya qiliş va rivojlanişga intiliş juda muhim — bir joyda turib qolmaslik, istiqbollar haqida öylaş kerak."
+          },
+          {
+            "q": "Xodimlar boşqa sexlardagi hamkasblari bilan qanday munosabatda bölişi kerak?",
+            "a": "Kollektiv — bu raqobat maydoni emas, balki jamoadir. Mas’uliyatni boşqalarga yuklab bölmaydi. Faqat birgalikda harakat qilibgina biz yuzaga keladigan masalalarni samarali hal qila olamiz."
+          },
+          {
+            "q": "Kompaniya uçun qaysi madaniy xususiyatlar yoki an’analar muhim va ularni işlab çiqariş xodimlari qöllab-quvvatlaşi kerak?",
+            "a": "Hurmat hamma narsadan ustun turişi kerak. Yoşi va lavozimidan qat’i nazar, har bir rahbarni hurmat qiliş lozim. Işlab çiqarişda martabasi kattalar işçilar bilan teng bölib qolişi kerak. Manmanlik va «yulduzlik kasalligi»ga yöl qöyib bölmaydi."
+          }
+        ]
+      }
+    ]
+  },
+  "role": {
+    "title": "Madaniyatning biznes uçun ahamiyati",
+    "items": [
+      "Qadriyatlar va missiyani mustahkamlaş: Madaniyat xodimlarga kompaniya uçun qaysi qadriyatlar muhimligini tuşunişga yordam beradi, şuningdek bu qadriyatlarni kundalik işga tatbiq etişga kömaklaşadi. Bu umumiy maqsadlarga yönaltirilgan yagona jamoani şakllantiradi.",
+      "Unumdorlikni oşiriş: Kompaniya madaniyati xodimlarning motivatsiyasi va işga jalb etilganligini oşirişga xizmat qilişi mumkin. Odamlar umumiy qadriyat va maqsadlarni baham körganda, bu odatda kompaniya manfaati yölida işlaş va natijalarga erişişga bölgan istakning kuçayişiga olib keladi.",
+      "Iqtidorlarni jalb qiliş va saqlab qoliş: Kuçli, ijobiy madaniyatga ega kompaniyalar yuqori malakali xodimlarni köproq jalb qiladi va saqlab qoladi. Odamlar sa’y-harakatlari qadrlanadigan va işi ahamiyatga ega bölgan taşkilotda işlaşni xohlaydi.",
+      "Işonç va oçiqlikni yaratiş: Kompaniya madaniyati jamoa içida işonçli munosabatlar örnatilişiga yordam beradi. Bu ayniqsa samarali iş, kommunikatsiya va nizolarni hal qiliş uçun muhim.",
+      "Moslaşuvçanlik va özgarişlarga moslaşiş: Moslaşuvçan madaniyatga ega kompaniyalar bozordagi va içki özgarişlarga osonroq moslaşadi. Yaxşi rivojlangan madaniyat kompaniyaning asosiy tamoyillari bilan aloqani yöqotmagan holda innovatsiyalarni joriy etişga yordam beradi.",
+      "Ijobiy obröy: Madaniyat kompaniyaning taşqi auditoriya — mijozlar, hamkorlar, investorlar nazdidagi obröyiga ham ta’sir qiladi. Kuçli korporativ madaniyatga ega kompaniyalar köpinça barqarorroq va işonçliroq deb qabul qilinadi."
+    ]
+  },
+  "quoteCulture": {
+    "text": "Madaniyat — bu stol futboli emas, işonç maşqlari emas, siyosat emas. Bu ziyofat emas, korporativ piknik emas. Yuqorida sanab ötilganlarning barçasi — madaniyat emas, balki obyektlar va voqealardir. Biroq u şior ham emas. Madaniyat — bu söz emas, amal.",
+    "author": "Jeyson Frid",
+    "role": "Çikagodagi \"37signals\" kompaniyasi asosçisi va prezidenti"
+  },
+  "belong": "Madaniyat insonga özidan kattaroq narsaning — jamoaning bir qismi ekanligini his qilişga yordam beradi.",
+  "guide": {
+    "lead": "Aynan şuning uçun biz xodimlar uçun qadriyatlar va xulq-atvor indikatorlari bayon etilgan, bir neça asosiy maqsadni közlovçi uşbu qöllanmani yaratdik:",
+    "items": [
+      "Qadriyatlarni yagona tuşuniş: Qöllanma barça xodimlarga kompaniyaning asosiy qadriyatlarini tuşuniş va baham körişga yordam beradi, bu esa yagona korporativ madaniyat yaratilişiga xizmat qiladi.",
+      "Xulq-atvor standartlarini belgilaş: Xulq-atvor indikatorlari kompaniya qadriyatlarini amalda qanday röyobga çiqariş mumkinligining aniq misollari bölib xizmat qiladi. Bu xodimlarga ulardan qanday harakat va qarorlar kutilayotganini tuşunişga yordam beradi.",
+      "Kommunikatsiyani yaxşilaş: Qadriyatlar va xulq-atvor standartlarining aniq belgilanişi jamoa içida hamda kompaniyaning turli darajalari örtasida yanada oçiq va samarali kommunikatsiyaga yordam beradi.",
+      "Tanlov va baholaş jarayonini qöllab-quvvatlaş: Qöllanma yangi xodimlarni işga olişda va ularning işini baholaşda foydali bölişi mumkin, çunki u nomzodlar va amaldagi xodimlarning korporativ madaniyatga mosligini baholaş imkonini beruvçi aniq mezonlarni taqdim etadi.",
+      "Motivatsiya va işga jalb etilganlik: Xodimlar öz xulq-atvori kompaniya qadriyatlariga mos kelişini tuşunganda, ular öz işiga nisbatan köproq motivatsiya va qiziqişni his qilişlari mumkin.",
+      "Özgarişlarga barqarorlik: Bozorda yoki kompaniya içida özgarişlar yuz berayotgan şaroitda aniq qadriyatlar va xulq-atvor standartlarining mavjudligi taşkilotning barqarorligi va yönalişini saqlab qolişga yordam beradi.",
+      "Ijobiy imijni şakllantiriş: Aniq qadriyatlar va yuqori xulq-atvor standartlariga ega kompaniyalar köpinça uning içida ham, taşqarisida ham ijobiyroq qabul qilinadi, bu esa mijozlar va iqtidorli xodimlarni jalb qilişga yordam berişi mumkin."
+    ],
+    "outro": "Şunday qilib, qadriyatlar va xulq-atvor indikatorlari tavsiflangan qöllanma madaniyatni şakllantiriş, birlikni saqlaş va kompaniyaning strategik maqsadlariga erişiş uçun muhim vositadir."
+  },
+  "modernFig": {
+    "img": "/images/career/culture/modern-uzbek-painting.webp",
+    "cap": "Zamonaviy özbek rangtasviri"
+  },
+  "definitions": {
+    "title": "Qadriyatlar va missiyaning qabul qilingan ta’riflari",
+    "paras": [
+      "Qadriyatlar — kompaniya amal qiladigan asosiy tamoyillar. Masalan, innovatsiyalar, teng imkoniyatlar, ijtimoiy mas’uliyat va boşqalar.",
+      "Missiya şu qadriyatlarni aks ettiradi va kompaniya nimaga intilişini belgilaydi. U barça xodimlar uçun öziga xos möljal bölib xizmat qiladi, kompaniya maqsadini tuşuniş va bir yönalişda işlaş imkonini beradi."
+    ]
+  },
+  "quoteValues": {
+    "text": "Kompaniya qadriyatlari — uning DNKsi. Bizning qandayligimizni, qaror qabul qilişda nimaga tayanişimizni, qaysi fazilatlar eng yaxşi natijalarga erişiş va olğa intilişga yordam berişini körsatuvçi madaniy kod.",
+    "author": "\"MoyOfis\" kompaniyasi naşri",
+    "role": "2022 y."
+  },
+  "brief": {
+    "title": "Brif",
+    "items": [
+      "2024-yilda SAG kompaniyasi vizual qiyofani yangilaş va brendning bozordagi pozitsiyasini mustahkamlaşga qaratilgan keng kölamli rebrendingni muvaffaqiyatli yakunladi. Yangilangan brend kompaniyaning zamonaviy mohiyati va kelajakka intilişlarini aks ettiradi, şu bilan birga töplangan muvaffaqiyat tarixi bilan vorisiylikni saqlab qoladi.",
+      "Transformatsiya jarayonida korporativ qadriyatlarga alohida e’tibor qaratildi. Puxta tahlildan söng kompaniyaning qadriyatlar poydevorini optimallaştiriş haqida qaror qabul qilindi. Avvalgi oltita qadriyat: sifat, innovatsiyalar, ekologiyaga hissa, professionallik, mas’uliyat, mijozga yönaltirilganlik örniga endi ular törtta, bu esa ularni barça xodimlar uçun esda qolarliroq va tuşunarliroq qiladi. Şuni ta’kidlaş joizki, qadriyatlarning mohiyati va mazmuni özgarmagan — ular faqat yanada jamlangan va tizimli tus olgan.",
+      "Rebrending natijasida kompaniyaning asosiy şiori özgardi — Har bir qadam eng yaxşisi, bu kompaniyaning doimiy takomillaşiş va öz mahsulotlari sifatini yaxşilaşga intilişini ramziy ifodalaydi. U kompaniya qöyadigan har bir qadam — xoh işlanmalarda, xoh mijozlarga xizmat körsatişda, xoh içki boşqaruvda bölsin — eng yaxşi natijaga erişişga qaratilganini ta’kidlaydi."
+    ]
+  },
+  "mission": "Bizning missiyamiz — gilamlarning inson uçun qadri, ahamiyati va haqiqiy örnini namoyon etişdan iborat.",
+  "triptych": [
+    {
+      "img": "/images/career/culture/friends-letter.webp",
+      "cap": "\"Dugonalar. Frontdan xat\" Ben’kov P.P."
+    },
+    {
+      "img": "/images/career/culture/samarkand-bazaar.webp",
+      "cap": "\"Samarqanddagi bozor\" Isupov A.V."
+    },
+    {
+      "img": "/images/career/culture/shah-i-zinda.webp",
+      "cap": "\"Şohi Zindadagi rassomlar\" Ben’kov P.P."
+    }
+  ],
+  "values": {
+    "title": "Bizni birlaştiruvçi biznes-qadriyatlar",
+    "text": "Jamoa ruhi, taşabbuskorlik, mas’uliyat va iştirok etiş — SAG kompaniyalar guruhining barça xodimlari sodiq bölgan qadriyatlar",
+    "items": [
+      {
+        "title": "Jamoa ruhi",
+        "label": "Xulq-atvor indikatorlari",
+        "items": [
+          "Biz munosabatlarga yönaltirilgan kompaniya böliş uçun intilamiz va mijozlar bilan ham hamkasblar bilan bölgani kabi işlaymiz: e’tibor, hurmat va ğamxörlik bilan",
+          "Biz har bir kişining hissasini qadrlaymiz va umumiy maqsadlarga erişiş uçun birgalikdagi işni rağbatlantiramiz",
+          "Biz oçiq muloqot va bilim almaşinuvini qöllab-quvvatlab, işonç muhitini yaratamiz",
+          "Biz birgalikda işlaş uçun qulay va uyğun şaroit yaratamiz, bir-birimizni qöllab-quvvatlaymiz va mijozlarimizga qulaylik va iliqlik ulaşiş uçun qiyinçiliklarni birga yengamiz"
+        ],
+        "fig": {
+          "img": "/images/career/culture/bazaar-alikulov.webp",
+          "cap": "\"Samarqand bozori\" Aliqulov A."
+        }
+      },
+      {
+        "title": "Taşabbuskorlik",
+        "label": "Xulq-atvor indikatorlari",
+        "items": [
+          "Biz doimo eng yangi texnologiyalar va ilğor tajribalar yordamida şinamlik yaratişga intilamiz",
+          "Biz mijozlar tajribasini yaxşilaş uçun zamonaviy texnologiyalarni joriy etamiz",
+          "Biz bozor özgarişlariga moslaşgan holda mahsulotlar va jarayonlarni doimiy takomillaştiramiz",
+          "Biz har bir gilam va mahsulot nafaqat gözallik, balki qulaylik ham baxş etişi, mijozlarimiz hayotida iliqlik va şinamlik muhitini yaratişi uçun yeçimlarimizni doimiy takomillaştiramiz"
+        ],
+        "fig": {
+          "img": "/images/career/culture/khiva-girl.webp",
+          "cap": "\"Xivalik qiz\" Ben’kov P.P."
+        }
+      },
+      {
+        "title": "Mas’uliyat",
+        "label": "Xulq-atvor indikatorlari",
+        "items": [
+          "Biz hamma uçun qulay va xavfsiz makon yaratişga öz hissamizni qöşamiz",
+          "Biz mahsulot va xizmatlarimiz şinamlik va uyğunlik baxş etişi, hayot sifatini yaxşilaşga xizmat qilişi va jamiyat hamda atrof-muhit manfaatlarini hurmat qilgan holda barqaror rivojlaniş tamoyillariga amal qilişi haqida ğamxörlik qilamiz",
+          "Biz ijtimoiy taşabbuslarda faol iştirok etamiz va jamiyat rivojiga hissa qöşamiz",
+          "Biz yuqori sifat va kasbiy etika standartlariga rioya qilamiz"
+        ],
+        "fig": {
+          "img": "/images/career/culture/courtyard.webp",
+          "cap": "\"Hovli\" Ben’kov P.P."
+        }
+      },
+      {
+        "title": "Iştirok etiş",
+        "label": "Xulq-atvor indikatorlari",
+        "items": [
+          "Bizning daxldorligimiz har bir mijoz har bir qadamda ğamxörlik va e’tiborni his qilişida namoyon böladi",
+          "Biz taşabbuskorlikni qöllab-quvvatlaymiz va xodimlarni rivojlaniş va ösişga ilhomlantiramiz",
+          "Biz mijozlarning ehtiyojlariga quloq solamiz va ularning kutganlaridan ham oşib tuşişga intilamiz",
+          "Biz şinamlik va qulaylik makonini yaratayotganimizdan faxrlanamiz va har bir loyihani alohida qilişga intilamiz, toki mijoz eng yaxşi natijaga ega bölsin va biz yaratgan şinamlikdan bahramand bölsin"
+        ],
+        "fig": {
+          "img": "/images/career/culture/girls-playing.webp",
+          "cap": "\"Hovlida öynayotgan qizlar. Samarqand\" Ben’kov P.P."
+        }
+      }
+    ]
+  },
+  "anti": {
+    "title": "Antiqadriyatlar",
+    "text": "SAG’da ma’qullanmaydigan xulq-atvor",
+    "items": [
+      {
+        "title": "Mas’uliyatsizlik",
+        "label": "Salbiy xulq belgilari",
+        "items": [
+          "Özini oqlaşga moyil. \"Kim aybdor bölsa ham, faqat men emas\" pozitsiyasi. Muammolar uçun mas’uliyatni öz zimmasidan soqit qiladi, uni \"tasdiqlanmagan\" hodisalar yoki boşqa odamlarga ağdaradi",
+          "Mas’uliyatdan qoçadi, xatardan qörqiş va qat’iyatsizlik kuzatiladi",
+          "Kutilmagan vaziyatda özining işonçsizligini namoyon etadi",
+          "Qoralanişi mumkin bölgan vaziyatlardan qoçadi"
+        ],
+        "fig": {
+          "img": "/images/career/culture/grape-bazaar.webp",
+          "cap": "\"Uzum bozori\" Ben’kov P.P."
+        }
+      },
+      {
+        "title": "Nizokaşlik",
+        "label": "Salbiy xulq belgilari",
+        "items": [
+          "Boşqalarga nisbatan haddan taşqari tajovuzkorlik, qöpollik, kibr, salbiy his-tuyğularni namoyon etişda özini tuta olmaslikni körsatadi",
+          "Atrofdagilarga bosim ötkaziş va maqsadlarga erişiş vositasi sifatida ğazab va asabiylikdan foydalanadi",
+          "Boşqa odamlarga nisbatan nokonstruktiv tanqid bildiradi",
+          "Ma’lumotlarni manipulyatsiya qiladi, istalgan natijaga erişiş uçun ataylab yolğon ma’lumot beradi"
+        ],
+        "fig": {
+          "img": "/images/career/culture/by-the-pond.webp",
+          "cap": "\"Hovuz böyida\" Ben’kov P.P."
+        }
+      },
+      {
+        "title": "Past kasbiy daraja",
+        "label": "Salbiy xulq belgilari",
+        "items": [
+          "Yetarli darajada kasbiy bilim va könikmalarga ega emas",
+          "Öz kasbiy fazilatlarini takomillaştirişga intilmaydi",
+          "Past darajadagi kasbiy ongni namoyon etadi (faoliyat, vazifalar, vositalar, mehnat natijalarini yetarliça anglamaslik va h.k.)",
+          "Öz kasbiy vazifalarini lozim darajada bajarmaydi"
+        ],
+        "fig": {
+          "img": "/images/career/culture/gur-emir-market.webp",
+          "cap": "\"Samarqand. Gör-Amir qadimiy obidasi yonidagi bozor\" Xayrudinov A.R."
+        }
+      },
+      {
+        "title": "Natijaga yönaltirilmaganlik",
+        "label": "Salbiy xulq belgilari",
+        "items": [
+          "Haddan taşqari ehtiyotkorlik, qat’iyatsizlik, qaror qabul qilişga, \"nuqta qöyiş\"ga tayyor emaslikni namoyon etadi, qabul qilinadigan qaror bilan boğliq har qanday, hatto oqilona xatarlar, yöqotişlar va boşqa odamlarning noroziligidan qoçadi",
+          "Köplab ğoyalarni oxiriga yetkaza olmaydi",
+          "Faoliyatning yakuniy maqsadini körmaydi",
+          "Natija nima ekanligini tuşunmaydi"
+        ],
+        "fig": {
+          "img": "/images/career/culture/hauz-water-carriers.webp",
+          "cap": "\"Suv taşuvçilar bilan hovuz\" Ben’kov P.P."
+        }
+      }
+    ]
+  },
+  "quoteCredo": {
+    "text": "Kredomizdagi asosiy qadriyatlarni raqobat ustunligi sifatida baholaş mumkin, ammo ularning mavjudligi sababi bunda emas. Biz ularga amal qilamiz, çunki ular bizning kimligimizni belgilaydi, va hatto ba’zi vaziyatlarda ular raqobatdagi zaiflikka aylangan taqdirda ham, biz ularga amal qilgan bölardik.",
+    "author": "Ralf Larson",
+    "role": "1989-yildan 2002-yilgaça Johnson & Johnson Boş direktori"
+  },
+  "closingFig": {
+    "img": "/images/career/culture/sher-dor.webp",
+    "cap": "\"Samarqanddagi Registon maydonidagi Şerdor madrasasi\" Korovin K.A."
+  }
+}

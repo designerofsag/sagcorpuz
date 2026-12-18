@@ -1,0 +1,108 @@
+---
+/** Open vacancies with their detail dialogs, and the resume form. Shown on the career page and on its own page. */
+import { getDict, img, type Lang } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const c = getDict(lang).career;
+const vacancyIcons = [42, 43, 50];
+---
+<section class="section" id="vacancies">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2">{c.vacanciesTitle}</h2>
+        <p class="lead">{c.vacanciesText}</p>
+        <p class="muted">{c.vacanciesText2}</p>
+      </div>
+    </div>
+    <div class="grid g3">
+      {c.vacancies.map((v, i) => (
+        <article class="card vac">
+          <div class="card__body">
+            <div class="vac__top">
+              <span class="pill">{v.city}</span>
+              <img src={img(vacancyIcons[i])} alt="" width="64" height="64" loading="lazy" />
+            </div>
+            <h3 class="h3">{v.title}</h3>
+            <p>{v.text}</p>
+            <button class="link vac__btn" type="button" data-open={`vac-${i}`}>{c.vacancyDetails}<span class="arr" aria-hidden="true">→</span></button>
+          </div>
+          <dialog class="vac__dlg" id={`vac-${i}`} data-lenis-prevent>
+            <div class="vac__dlg-in">
+              <span class="pill">{v.city}</span>
+              <h3 class="h3">{v.title}</h3>
+              <p>{v.text}</p>
+              <div class="btn-row">
+                <a class="btn btn--sand" href="#resume" data-close>{c.submit}</a>
+                <button class="btn btn--ghost" type="button" data-close>{c.close}</button>
+              </div>
+            </div>
+          </dialog>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--blue" id="resume">
+  <div class="wrap split">
+    <div class="stack">
+      <h2 class="h2">{c.formTitle}</h2>
+      <p class="lead form-lead">{c.formText}</p>
+    </div>
+    {/* Forma backendga ulanmagan: action manzilini (masalan HR API yoki Telegram bot) shu yerga qo'ying */}
+    <form class="form" action="#" method="post" enctype="multipart/form-data" data-form>
+      <h3 class="h4">{c.formHeading}</h3>
+      <label class="fld"><span>{c.fieldName}</span><input name="name" type="text" autocomplete="name" required /></label>
+      <div class="fld-row">
+        <label class="fld"><span>{c.fieldPhone}</span><input name="phone" type="tel" autocomplete="tel" required /></label>
+        <label class="fld"><span>{c.fieldEmail}</span><input name="email" type="email" autocomplete="email" /></label>
+      </div>
+      <label class="fld fld--file">
+        <span>{c.fieldResume}</span>
+        <input name="resume" type="file" accept="application/pdf" required />
+      </label>
+      <button class="btn btn--sand" type="submit">{c.submit}<span class="arr" aria-hidden="true">→</span></button>
+      <p class="form__note">{c.consent}</p>
+    </form>
+  </div>
+</section>
+
+
+<style>
+  .vac__top { display: flex; justify-content: space-between; align-items: start; }
+  .vac__top img { width: 64px; height: 64px; object-fit: contain; }
+  .vac__btn { border: 0; background-color: transparent; cursor: pointer; padding: 0 0 2px; align-self: start; margin-top: auto; }
+  .vac__dlg { border: 0; border-radius: var(--r-l); padding: 0; max-width: 560px; width: calc(100% - 32px); }
+  .vac__dlg::backdrop { background: rgba(9, 53, 130, 0.55); backdrop-filter: blur(4px); }
+  .vac__dlg-in { padding: 40px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .vac__dlg-in p { color: var(--ink-2); }
+  .form-lead { color: rgba(255,255,255,0.85); }
+  .form { background: #fff; color: var(--ink); border-radius: var(--r-l); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px; }
+  .fld { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: var(--ink-2); flex: 1; }
+  .fld input { height: 52px; border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; font-size: 16px; background: var(--surface-2); transition: border-color var(--t-fast), background-color var(--t-fast); }
+  .fld input:hover { border-color: var(--sand); }
+  .fld input:focus { outline: none; border-color: var(--blue); background: #fff; }
+  .fld--file input { height: auto; padding: 12px 16px; }
+  .fld--file input::file-selector-button { margin-right: 14px; height: 36px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--blue-soft); color: var(--blue); font: inherit; font-weight: 500; cursor: pointer; transition: background-color var(--t-fast); }
+  .fld--file input::file-selector-button:hover { background: var(--blue-tint); }
+  .fld-row { display: flex; gap: 16px; }
+  .form .btn { align-self: flex-start; }
+  .form__note { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 639px) { .fld-row { flex-direction: column; } .form .btn { width: 100%; } }
+</style>
+
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((b) => {
+    b.addEventListener('click', () => (document.getElementById(b.dataset.open!) as HTMLDialogElement)?.showModal());
+  });
+  document.querySelectorAll<HTMLElement>('[data-close]').forEach((b) => {
+    b.addEventListener('click', () => b.closest('dialog')?.close());
+  });
+  document.querySelectorAll('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+  document.querySelector<HTMLFormElement>('[data-form]')?.addEventListener('submit', (e) => {
+    const f = e.currentTarget as HTMLFormElement;
+    if (f.getAttribute('action') === '#') e.preventDefault();
+  });
+</script>

@@ -73,5 +73,5 @@ export const companyLogos: Partial<Record<CompanyId, string>> = {
 export const routes = [
   '', 'about', 'about/history', 'about/mission', 'about/team', 'about/presence', 'about/policies',
   'directions', ...directionSlugs.map((d) => `directions/${d}`),
-  'companies', 'development', 'career', 'contacts', 'news', 'sag25',
+  'companies', 'development', 'career', 'career/culture', 'career/vacancies', 'contacts', 'news', 'sag25',
 ];
