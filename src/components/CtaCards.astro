@@ -45,13 +45,14 @@ const s = t.shared;
   .cta__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform var(--t-slow) var(--ease); }
   .cta:hover .cta__bg { transform: scale(1.03); }
   .cta__body { display: flex; flex-direction: column; gap: 18px; padding: clamp(28px, 3.4vw, 48px); max-width: 560px; }
-  /* The ground matches the cream studio backdrop of the "25" image, so the picture melts into the card. */
-  .cta--sag25 { background: #f6e8df; flex-direction: column; }
-  .cta--sag25 .cta__bg { inset: auto 0 0 0; height: 66%; object-position: 100% 60%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%); }
+  /* The ground is the blue of the SAG press wall in the "25 yoshda" photo, so the picture melts into the card. */
+  .cta--sag25 { background: #05209a; color: #fff; flex-direction: column; }
+  .cta--sag25 .cta__bg { inset: auto 0 0 0; height: 54%; object-position: 50% 100%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%); mask-image: linear-gradient(180deg, transparent 0%, #000 42%); }
   .cta--sag25 .cta__body { justify-content: flex-start; }
   .cta .pill { align-self: flex-start; background: #fff; }
-  .cta--sag25 p { color: var(--ink-2); }
-  .cta--sag25 .h2 { color: var(--blue); }
+  .cta--sag25 p { color: rgba(255, 255, 255, 0.82); }
+  .cta--sag25 .h2 { color: #fff; }
+  .cta--sag25 .link { color: var(--sand); }
   .cta--sag25:hover .link { background-size: 100% 1px; }
   .cta--career { color: #fff; align-items: flex-end; }
   .cta__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,20,45,0.05) 20%, rgba(10,20,45,0.85) 100%); }
@@ -61,7 +62,7 @@ const s = t.shared;
     .ctas__grid { grid-template-columns: 1fr; }
     .cta { min-height: 520px; }
     .cta--sag25 { min-height: 0; }
-    .cta--sag25 .cta__bg { position: relative; order: 2; height: 260px; inset: auto; margin-top: -24px; object-position: 100% 55%; }
+    .cta--sag25 .cta__bg { position: relative; order: 2; height: auto; aspect-ratio: 2 / 1; inset: auto; margin-top: -24px; object-position: 50% 100%; }
     .cta__shade { background: linear-gradient(180deg, rgba(10,20,45,0.25) 0%, rgba(10,20,45,0.92) 55%); }
   }
 </style>
