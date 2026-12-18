@@ -10,7 +10,6 @@ const d = t.direction;
 const meta = directions[slug];
 const isTextile = slug === 'textile';
 const textileImgs = [84, 86, 87, 85];
-const products = isTextile ? d.textile.products : d.placeholderProducts;
 const others = directionSlugs.filter((s) => s !== slug);
 ---
 <PageHero
@@ -36,29 +35,25 @@ const others = directionSlugs.filter((s) => s !== slug);
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="head"><div><h2 class="h2">{d.products}</h2></div></div>
-    <div class="grid g4">
-      {products.map((p, i) => (
-        <article class="card prod">
-          {isTextile ? (
+{/* Product cards only where the final copy exists; the other directions get theirs with the content. */}
+{isTextile && (
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><h2 class="h2">{d.products}</h2></div></div>
+      <div class="grid g4">
+        {d.textile.products.map((p, i) => (
+          <article class="card prod">
             <div class="media ar-4x3 is-zoom"><img src={img(textileImgs[i])} alt="" loading="lazy" /></div>
-          ) : (
-            <div class="prod__ph ar-4x3" style={`background:${meta.tint}`}>
-              {/* Mahsulot rasmi hali yo'q: rasm kelganda shu plitkani almashtiring */}
-              <img src={meta.icon} alt="" width="56" height="56" loading="lazy" />
+            <div class="card__body">
+              <h3 class="h4">{p.title}</h3>
+              <p>{p.text}</p>
             </div>
-          )}
-          <div class="card__body">
-            <h3 class="h4">{p.title}</h3>
-            <p>{p.text}</p>
-          </div>
-        </article>
-      ))}
+          </article>
+        ))}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+)}
 
 <section class="section section--surface section--tight">
   <div class="wrap">
@@ -79,9 +74,6 @@ const others = directionSlugs.filter((s) => s !== slug);
 
 <style>
   .tags { display: flex; gap: 8px; margin-top: 32px; flex-wrap: wrap; }
-  .prod__ph { display: grid; place-items: center; }
-  .prod__ph img { width: 56px; height: 56px; opacity: 0.9; transition: transform var(--t-med) var(--ease); }
-  .prod:hover .prod__ph img { transform: scale(1.06); }
   .prod { transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease); }
   .prod:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(29,29,29,0.35); }
   .others { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }

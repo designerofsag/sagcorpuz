@@ -31,7 +31,7 @@ export function schemaGraph(opts: {
       '@type': 'Organization',
       name: t.companies[id].alt,
       description: t.companies[id].desc,
-      logo: abs(companyLogos[id]),
+      ...(companyLogos[id] ? { logo: abs(companyLogos[id]!) } : {}),
       parentOrganization: { '@id': org },
     })),
   };

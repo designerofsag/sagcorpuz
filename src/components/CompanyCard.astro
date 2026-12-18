@@ -8,7 +8,9 @@ const desc = variant === 'home' && c.homeDesc ? c.homeDesc : c.desc;
 ---
 <article class="card co" id={anchor ? id : undefined}>
   <div class="co__logo">
-    <img src={companyLogos[id]} alt={c.alt} loading="lazy" />
+    {companyLogos[id]
+      ? <img src={companyLogos[id]} alt={c.alt} loading="lazy" />
+      : <span class="co__mark" role="img" aria-label={c.alt}>{c.alt}</span>}
   </div>
   <div class="card__body">
     <h3 class="h4">{c.menu}</h3>
@@ -26,6 +28,7 @@ const desc = variant === 'home' && c.homeDesc ? c.homeDesc : c.desc;
   .co__logo { height: 128px; display: grid; place-items: center; padding: 28px 32px; border-bottom: 1px solid var(--line); background: #fff; }
   .co__logo img { max-height: 64px; max-width: 70%; width: auto; object-fit: contain; transition: transform var(--t-med) var(--ease); }
   .co:hover .co__logo img { transform: scale(1.04); }
+  .co__mark { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--blue); text-align: center; line-height: 1.1; }
   .co .card__body { gap: 10px; }
   .co__site { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: var(--muted); }
   .co__site svg { width: 16px; height: 16px; }

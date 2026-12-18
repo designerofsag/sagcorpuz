@@ -143,7 +143,8 @@ const heading = label ?? { uz: 'SAG Group eksport yönalişlari', ru: 'Эксп�
 
 <style>
   /* --k keeps planes and dots legible when the 1600-unit drawing is shown small (set by the script). */
-  .rmap { --k: 1; margin: 0; }
+  /* A label near the edge may not widen the page on a phone. */
+  .rmap { --k: 1; margin: 0; overflow-x: clip; overflow-clip-margin: 0; }
   .rmap__stage { position: relative; }
   .rmap svg { display: block; width: 100%; height: auto; }
   .rmap__rest { fill: #e8ebf0; stroke: #c3c9d3; stroke-width: 0.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }

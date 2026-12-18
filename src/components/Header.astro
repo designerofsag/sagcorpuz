@@ -51,7 +51,9 @@ const plainLinks = [
         <div class="dd__panel dd__panel--cos">
           {companyIds.map((id) => (
             <a href={L(`companies#${id}`)} class="dd__co">
-              <span class="dd__logo"><img src={companyLogos[id]} alt="" loading="lazy" /></span>
+              <span class="dd__logo">{companyLogos[id]
+                ? <img src={companyLogos[id]} alt="" loading="lazy" />
+                : <b class="dd__mark" aria-hidden="true">{t.companies[id].menu.split(' ').map((w) => w[0]).join('').slice(0, 3)}</b>}</span>
               <span>{t.companies[id].menu}</span>
             </a>
           ))}
@@ -150,6 +152,7 @@ const plainLinks = [
   .dd__co:hover { background: var(--surface); color: var(--blue); }
   .dd__logo { width: 56px; height: 36px; border-radius: 8px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; padding: 4px 6px; flex: none; }
   .dd__logo img { max-height: 100%; width: auto; object-fit: contain; }
+  .dd__mark { font-size: 12px; font-weight: 700; color: var(--blue); letter-spacing: 0.02em; }
   .hdr__right { display: flex; align-items: center; gap: 12px; }
   .lang { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--surface); }
   .lang__a { min-width: 36px; height: 32px; display: grid; place-items: center; border-radius: 8px; font-size: 13px; font-weight: 600; text-transform: uppercase; color: var(--muted); transition: background-color var(--t-fast), color var(--t-fast); }

@@ -11,7 +11,7 @@
     "showSubsections": "Bölimlarni körsatiş:",
     "rights": "Barça huquqlar himoyalangan",
     "futureWord": "KELAJAK",
-    "footerTagline": "SAG darajasi - bu bizni örab turgan barça narsalar bilan munosabatlarning sifati.",
+    "footerTagline": "SAG darajasi — bu bizni örab turgan barça narsalar bilan munosabatlarning sifati.",
     "menu": "Menyu",
     "close": "Yopiş",
     "home": "Boş sahifa",
@@ -41,31 +41,33 @@
     "agriculture": "Agrosanoat"
   },
   "companies": {
-    "sag": { "menu": "SAG", "alt": "SAG", "desc": "Özimizda işlab çiqarilgan gilamlar. Töliq sikl - ipdan tayyor mahsulotgaça butun Özbekiston va xorijda.", "homeDesc": "Ipdan tayyor mahsulotgaça bölgan töliq siklli gilam işlab çiqariş.\n\nMahsulotlarni butun Özbekiston böylab yetkazib beramiz va eksport qilamiz." },
+    "sag": { "menu": "SAG", "alt": "SAG", "desc": "Özimizda işlab çiqarilgan gilamlar. Töliq sikl — ipdan tayyor mahsulotgaça butun Özbekiston va xorijda.", "homeDesc": "Ipdan tayyor mahsulotgaça bölgan töliq siklli gilam işlab çiqariş.\n\nMahsulotlarni butun Özbekiston böylab yetkazib beramiz va eksport qilamiz." },
     "sag-flooring": { "menu": "SAG Flooring", "alt": "SAG Flooring", "desc": "Gilam, taftingli pol qoplamalari va sun’iy maysa — uy, ofis va sport inşootlari uçun yeçimlar." },
     "set": { "menu": "SET", "alt": "SET", "desc": "Töliq siklli töqimaçilik işlab çiqariş. Paxtani qayta işlaşdan tayyor mato va mahsulotlargaça." },
-    "lelit": { "menu": "LELIT", "alt": "LELIT Bedlinen", "desc": "Uy töqimaçilik mahsulotlarining premium liniyasi. Aqlli xaridor uçun sifatni alohida brendda SET." },
+    "lelit": { "menu": "LELIT", "alt": "LELIT", "desc": "Uy töqimaçiligi mahsulotlarining premium liniyasi. Talabçan xaridor uçun alohida brenddagi SET sifati." },
     "bionur-med": { "menu": "Bionur Med", "alt": "Bionur Med", "desc": "Guruhning tibbiy yönalişi. SAG sifat standartlariga asoslangan soğliqni saqlaş sohasidagi zamonaviy yeçimlar." },
     "sis": { "menu": "SIS", "alt": "SIS Sam Irrigation System", "desc": "Qişloq xöjaligi uçun irrigatsiya tizimlari. Markaziy Osiyoda işlaydigan irrigatsiya texnologiyalari." },
     "xiva": { "menu": "XIVA", "alt": "XIVA Gilamlari", "desc": "Özbek gilamçiligining yuragidan gilam işlab çiqariş. Xiva an’analari har bir mahsulotda bor." },
     "jsea": { "menu": "JSEA", "alt": "JSEA", "desc": "Lift uskunalari va vertikal transport. Turar-joy, savdo va sanoat obyektlari uçun yeçimlar." },
-    "maroqand-sifat": { "menu": "Maroqand Sifat", "alt": "Maroqand Klaster", "desc": "Işlab çiqariş klasteri: paxtani qayta işlaş va ip işlab çiqariş. Butun guruhning vertikal integratsiyasi uçun asos." },
-    "sag-logistics": { "menu": "SAG Logistics", "alt": "CASVA", "desc": "Guruhning logistika IT kompaniyasi. Zavodlardan dökonlarga yetkazib beriş. Biznes va xususiy mijozlar uçun yuk taşiş." },
-    "sag-eco-fiber": { "menu": "SAG Eco Fiber", "alt": "Jarkurgan Plastic Recycling", "desc": "Sanoat miqyosida plastmassani qayta işlaş. Yiliga 10+ million kg - SAG Eco Fiber uçun xom aşyo sifatida." },
-    "sag-gardens": { "menu": "SAG Gardens", "alt": "SAG Gardens", "desc": "Agrobiznes guruhi: boğlar va yonğoqçilik. Özbekiston qişloq xöjaligining eksport salohiyati amalda." }
+    "maroqand-sifat": { "menu": "Maroqand Klaster", "alt": "Maroqand Klaster", "desc": "Işlab çiqariş klasteri: paxtani qayta işlaş va ip işlab çiqariş. Butun guruhning vertikal integratsiyasi uçun asos." },
+    "sag-logistics": { "menu": "CASVA", "alt": "CASVA", "desc": "Guruhning logistika IT kompaniyasi. Zavodlardan dökonlarga yetkazib beriş. Biznes va xususiy mijozlar uçun yuk taşiş." },
+    "sag-eco-fiber": { "menu": "Jarkurgan Plastic Recycling", "alt": "Jarkurgan Plastic Recycling", "desc": "Sanoat miqyosida plastmassani qayta işlaş. Yiliga 10+ million kg — SAG Eco Fiber uçun xom aşyo sifatida." },
+    "sag-gardens": { "menu": "SAG Gardens", "alt": "SAG Gardens", "desc": "Guruhning agrobiznesi: boğlar va yonğoqçilik. Özbekiston qişloq xöjaligining eksport salohiyati amalda." },
+    "sag-home-design": { "menu": "SAG Home Design", "alt": "SAG Home Design", "desc": "Guruhning flagman çakana savdo yönalişi. Özbekiston böylab va xorijdagi SAG brendli butiklar tarmoği — mijozlarga xizmat körsatişning yangi standarti." },
+    "uznuts": { "menu": "UZNUTS", "alt": "UZNUTS", "desc": "Yonğoq yetiştiriş va boğdorçilik. Özbekiston qişloq xöjaligining eksport salohiyatini rivojlantiradi." }
   },
   "shared": {
     "directionsBlock": {
       "title": "Yönalişlar",
-      "text": "Olti yönaliş - bitta mantiq. Ularning har biri boşqalarni mustahkamlaydi va sinergiya har qanday individual biznesga qaraganda kuçliroq işlaydigan ekotizimni yaratadi."
+      "text": "Olti yönaliş — bitta mantiq. Ularning har biri boşqalarni mustahkamlaydi va sinergiya har qanday individual biznesga qaraganda kuçliroq işlaydigan ekotizimni yaratadi."
     },
     "companiesBlock": {
       "title": "Kompaniyalar",
-      "text": "Har bir brend ortida haqiqiy işlab çiqariş, kuçli jamoa va sifatli mahsulot turadi. 12 kompaniya resurslar, tajriba va infratuzilmani birlaştirgan yagona tizim sifatida işlaydi."
+      "text": "Har bir brend ortida haqiqiy işlab çiqariş, kuçli jamoa va sifatli mahsulot turadi. 14 kompaniya resurslar, tajriba va infratuzilmani birlaştirgan yagona tizim sifatida işlaydi."
     },
     "newsBlock": {
       "title": "Yangiliklar",
-      "text": "Qanday qilib biz quramiz, amalga oşiramiz va miqyoslaymiz - real vaqtda."
+      "text": "Qanday qilib biz quramiz, amalga oşiramiz va miqyoslaymiz — real vaqtda."
     },
     "sag25Card": {
       "title": "SAG25",
@@ -81,14 +83,14 @@
     },
     "cycleBlock": {
       "quote": "25 yil davomida [[SAG Group]] töliq işlab çiqariş siklini – [[özbek xomaşyosidan]] tortib [[jahon bozorlarigaça]] qurdi.",
-      "p1": "Guruh kompaniyalari töliq işlab çiqariş sikli modeli böyiça işlaydi - xom aşyo va qayta işlaşdan tayyor mahsulot va logistika.",
+      "p1": "Guruh kompaniyalari töliq işlab çiqariş sikli modeli böyiça işlaydi — xom aşyo va qayta işlaşdan tayyor mahsulot va logistikagaça.",
       "p2": "Öz logistikasi, çiqindilarni qayta işlaş, suğoriş texnologiyalari va tibbiyot yönalişi — guruh bozorda real ehtiyoj bor joyda rivojlanadi.",
       "stats": [
         { "value": "25+", "label": "Yildan beri kelajakni bunyod etamiz" },
         { "value": "10k+", "label": "Mutaxassislar" },
-        { "value": "5", "label": "Zavodlar va sanoat majmualari" },
-        { "value": "Eksport", "label": "Dunyoning 10 dan ortiq mamlakatlarida" },
-        { "value": "1 million m²", "label": "Işlab çiqariş hududlar" },
+        { "value": "7", "label": "Zavodlar va sanoat majmualari" },
+        { "value": "Eksport", "label": "Dunyoning 12 ta mamlakatida" },
+        { "value": "1 million m²", "label": "Işlab çiqariş maydonlari" },
         { "value": "Töliq sikl", "label": "Xom aşyodan tayyor mahsulotgaça" }
       ]
     },
@@ -104,7 +106,7 @@
   },
   "home": {
     "heroEyebrow": "Kelajak iqtisodiyotini quruvçi sanoat guruhi",
-    "heroTitle": "Keyingi avlod ekotizimlari",
+    "heroTitle": "Yangi avlod ekotizimi",
     "heroAlt": "SAG Hero",
     "heroBtnAbout": "Guruh haqida",
     "heroBtnDirections": "Biznes sohalari",
@@ -115,13 +117,13 @@
       "stats": [
         { "value": "25+", "label": "Yildan beri kelajakni bunyod etamiz" },
         { "value": "10k+", "label": "Mutaxassislar" },
-        { "value": "12", "label": "Ekotizimdagi kompaniyalar" },
+        { "value": "14", "label": "Ekotizimdagi kompaniyalar" },
         { "value": "6", "label": "Sanoat tarmoqlari" }
       ]
     },
     "infrastructure": {
       "title": "Işlab çiqariş infratuzilmasi",
-      "text": "650 000 m² dan ortiq işlab çiqariş maydonlari. Samarqand, Xiva va Özbekistonning boşqa hududlaridagi zavodlar. 2017-yildan buyon jarayonlarni SAP ERP tizimi muvofiqlaştiradi, 8 moduldan iborat öz sun’iy intellekt infratuzilmamiz esa logistikadan sexlar faoliyatigaça bölgan barça jarayonlarni optimallaştiradi."
+      "text": "1 000 000 m² dan ortiq işlab çiqariş maydonlari. Samarqand, Xiva va Özbekistonning boşqa hududlaridagi zavodlar. 2017-yildan buyon jarayonlarni SAP ERP tizimi muvofiqlaştiradi, 8 moduldan iborat öz sun’iy intellekt infratuzilmamiz esa logistikadan sexlar faoliyatigaça bölgan barça jarayonlarni optimallaştiradi."
     },
     "sustainability": {
       "title": "Barqaror rivojlaniş",
@@ -129,98 +131,98 @@
       "items": [
         { "title": "Ekologiya", "text": "2024-yilda guruh 10 million kg dan ortiq plastikni qayta işladi. Çiqindilar xomaşyoga aylanadi: SAG Eco Fiber materiallarni qayta muomalaga kiritib, atrof-muhitni ifloslanişdan himoya qiladi." },
         { "title": "Ijtimoiy rivojlaniş", "text": "Butun Özbekiston böylab 10 000 dan ortiq iş örni. Ta’lim, martaba ösişi va içki rivojlaniş dasturlari — çunki SAG darajasi odamlardan boşlanadi.", "link": "Batafsil ma’lumot" },
-        { "title": "Boşqaruv", "text": "Şaffof boşqaruv standartlari, ISO 9001 sertifikati va ikki karra SAP xalqaro mukofoti sovrindori." }
+        { "title": "Boşqaruv", "text": "Şaffof boşqaruv standartlari, ISO 9001 sertifikati va ikkita xalqaro SAP mukofoti." }
       ]
     }
   },
   "about": {
     "heroAlt": "SAG Group boş ofisi",
     "title": "SAG guruhi haqida",
-    "p1": "SAG Group 25 yillik tarixga ega bölgan töliq siklli sanoat xoldingidir. Biz 6 ta sohada 12 ta kompaniyani birlaştirganmiz: töqimaçilik, pol qoplamalari, logistika, qayta işlaş, tibbiyot va agrobiznes.",
-    "p2": "Vertikal integratsiya - xom aşyodan tayyor mahsulotgaça - har bir bosqiçda sifatni nazorat qiliş va global darajada işlaş imkonini beradi.",
+    "p1": "SAG Group 25 yillik tarixga ega bölgan töliq siklli sanoat xoldingidir. Biz 6 ta sohada 14 ta kompaniyani birlaştirganmiz: töqimaçilik, pol qoplamalari, logistika, qayta işlaş, tibbiyot va agrobiznes.",
+    "p2": "Vertikal integratsiya — xom aşyodan tayyor mahsulotgaça — har bir bosqiçda sifatni nazorat qiliş va global darajada işlaş imkonini beradi.",
     "export": {
-      "title": "SAG Group mahsulotlari 10 dan ortiq mamlakatlar bozorlarida mavjud",
+      "title": "SAG Group mahsulotlari 12 ta mamlakat bozorlarida mavjud",
       "mapAlt": "SAG Group eksport mavjudligi xaritasi",
-      "text": "SAG Group mahsulotlari Markaziy Osiyo va Rossiyadan Xitoy, Germaniya va AQŞgaça bölgan 10 dan ortiq mamlakatlar bozorlarida mavjud. Casva özining logistikasi va xalqaro hamkorlar tarmoği yetkazib berişni keçiktirmasdan yoki sifatni yöqotmasdan ta’minlaydi."
+      "text": "SAG Group mahsulotlari Markaziy Osiyo va Rossiyadan Xitoy, Germaniya va AQŞgaça bölgan 12 ta mamlakat bozorlarida mavjud. Öz CASVA logistika kompaniyamiz va xalqaro hamkorlar tarmoği mahsulotlarni keçiktirmasdan va sifatini yöqotmasdan yetkazib berişni ta’minlaydi."
     },
     "scale": {
       "title": "Işlab çiqariş kölami",
       "items": [
         { "alt": "SAG Group işlab çiqariş majmuasi", "title": "7 ta zavod va işlab çiqariş majmualari", "text": "Samarqanddan Xivagaça, SAG Group işlab çiqariş butun Özbekiston böylab faoliyat yuritib, ta’minot zanjiri barqarorligini ta’minlaydi." },
         { "alt": "SAG Group işlab çiqariş obyektlari", "title": "1 000 000 m² dan ortiq işlab çiqariş maydoni", "text": "Bu 140 dan ortiq futbol maydoni. Içki bozor va eksport uçun uzluksiz mahsulot işlab çiqarişni ta’minlaydigan kölam." },
-        { "alt": "SAG Group avtomatlaştirilgan liniyalari", "title": "Har bir bosqiçda avtomatlaştiriş va AI", "text": "2017 yildan beri SAP ERP. 2022 yildan 8 modulli AI infratuzilmasi. Şaffoflik va boşqaruv samaradorligi uçun xalqaro SAP mukofotining ikki karra ğolibi." }
+        { "alt": "SAG Group avtomatlaştirilgan liniyalari", "title": "Har bir bosqiçda avtomatlaştiriş va AI", "text": "2017-yildan beri SAP ERP. 2022-yildan 8 modulli AI infratuzilmasi. Şaffoflik va boşqaruv samaradorligi uçun xalqaro SAP mukofotining ikki karra ğolibi." }
       ]
     },
     "video": {
       "alt": "“Zavod 1.7” videosi",
       "title": "“Zavod 1.7” videosi",
-      "subtitle": "Töliq sikl - xom aşyodan tayyor mahsulotgaça",
-      "text": "SAG guruhi guruh içidagi har bir qadamni nazorat qiladi. Paxta va moy - Maroqand Sifat, ip SAG zavodlarida gilamga aylanadi, yetkazib beriş CASVA tomonidan amalga oşiriladi - dökonlarga va 10 dan ortiq mamlakatlarga eksport qilinadi. Vositaçilar yöq. Faqat sifat nazorat ostida."
+      "subtitle": "Töliq sikl — xom aşyodan tayyor mahsulotgaça",
+      "text": "SAG Group har bir bosqiçni guruh içida nazorat qiladi. Paxta va moy — Maroqand Klaster, ip SAG zavodlarida gilamga aylanadi, yetkazib berişni CASVA amalga oşiradi — dökonlarga va 12 ta mamlakatga eksport. Vositaçilar yöq. Faqat nazorat ostidagi sifat."
     }
   },
   "history": {
     "title": "Bir zavoddan sanoat ekotizimiga",
-    "p1": "2000-yilda Samarqandda kiçik töquv sexi işga tuşirildi. Uni heç kim xolding deb atamagan — bu şunçaki gilam işlab çiqaradigan sex edi.",
-    "p2": "Bugun SAG Group — 12 ta kompaniya, 6 ta soha, 10 000 dan ortiq xodim va 10 dan ortiq mamlakatga eksport demakdir. Ammo manzil emas, yöl muhim. Çunki SAG Group ösişining har bir bosqiçi öz vaqtida qabul qilingan qaror va oqilona kiritilgan sarmoyadir.",
+    "p1": "2000-yilda Samarqandda kiçik töquv fabrikasi işga tuşirildi. Uni heç kim xolding deb atamagan — bu şunçaki gilam işlab çiqaradigan fabrika edi.",
+    "p2": "Bugun SAG Group — 14 ta kompaniya, 6 ta soha, 10 000 dan ortiq xodim va 12 ta mamlakatga eksport demakdir. Ammo manzil emas, yöl muhim. Çunki SAG Group ösişining har bir bosqiçi öz vaqtida qabul qilingan qaror va oqilona kiritilgan sarmoyadir.",
     "p3": "Bu bizning tariximiz.",
     "heroAlt": "SAG Group tarixi",
     "timelineTitle": "Rivojlaniş tarixi",
     "timelineText": "SAG Group töqimaçilik va gilam işlab çiqarişdan köp tarmoqli sanoat xoldingigaça bölgan yölni bosib ötdi. 25 yil davomida guruh 7 ta işlab çiqariş majmuasi, öz logistikasi, materiallarni qayta işlaş, agrosanoat va tibbiyot loyihalarini işga tuşirib, har bir böğin umumiy natija uçun işlaydigan ekotizimni yaratdi.",
     "items": [
-      { "alt": "SAG guruhining birinçi töquv ustaxonasi", "title": "2000 yil - Birinçi ustaxona. Birinçi gilam.", "text": "Samarqand. Kiçik töquv fabrikasi - va katta ğoya." },
-      { "alt": "SAG Group işlab çiqarişni kengaytiriş", "title": "Töliq işlab çiqariş - bozor xabarnomalari SAG", "text": "Çiziqlarni kengaytiriş, Yevropa uskunalari, birinçi yirik buyurtmalar." },
-      { "alt": "Töqimaçilik işlab çiqariş SAG Group", "title": "Töqimaçilik asos sifatida - vertikal integratsiyaning tuğilişi", "text": "Öz ip işlab çiqarişi va paxtani qayta işlaş tufayli guruh yetkazib beruvçilarga boğliq bölmay qoladi." },
-      { "alt": "SAG Group işlab çiqariş obyektlari", "title": "Yangi zavodlar - yangi masştab", "text": "650 000 m² dan ortiq işlab çiqariş maydoni. MDHdagi eng yirik gilam işlab çiqariş." },
-      { "alt": "Logistika infratuzilmasi SAG Group", "title": "Casva - guruh nazorati ostidagi logistika", "text": "Zavoddan mijozga öz yetkazib beriş. Heç qanday vositaçilar, keçikişlar yöq." },
-      { "alt": "SAG guruhida SAP ERP ni joriy qiliş", "title": "2017 - SAP ERP. Menejment jahon yetakçilari kabi", "text": "Xalqaro SAP mukofotining ikki karra ğolibi. Har bir darajada şaffoflik va aniqlik." },
-      { "alt": "SAG Group avtomatlaştirilgan işlab çiqariş liniyasi", "title": "2022 yil - Sun’iy intellekt işlab çiqarişga kiradi", "text": "8 ta AI moduli. Omborni boşqarişdan sifatni başorat qilişgaça. SAG yangi standartni örnatadi." }
+      { "alt": "SAG guruhining birinçi töquv ustaxonasi", "title": "2000-yil — Birinçi fabrika. Birinçi gilam.", "text": "Samarqand. Kiçik töquv fabrikasi — va katta ğoya." },
+      { "alt": "SAG Group işlab çiqarişni kengaytiriş", "title": "Töliq işlab çiqariş — bozor SAGni payqaydi", "text": "Liniyalarni kengaytiriş, Yevropa uskunalari, birinçi yirik buyurtmalar." },
+      { "alt": "Töqimaçilik işlab çiqariş SAG Group", "title": "Töqimaçilik asos sifatida — vertikal integratsiyaning tuğilişi", "text": "Öz ip işlab çiqarişi va paxtani qayta işlaş tufayli guruh yetkazib beruvçilarga boğliq bölmay qoladi." },
+      { "alt": "SAG Group işlab çiqariş obyektlari", "title": "Yangi zavodlar — yangi masştab", "text": "650 000 m² dan ortiq işlab çiqariş maydoni. MDHdagi eng yirik gilam işlab çiqariş." },
+      { "alt": "Logistika infratuzilmasi SAG Group", "title": "CASVA — guruh nazorati ostidagi logistika", "text": "Zavoddan mijozga öz yetkazib beriş. Heç qanday vositaçilar, keçikişlar yöq." },
+      { "alt": "SAG guruhida SAP ERP ni joriy qiliş", "title": "2017-yil — SAP ERP. Jahon darajasidagi boşqaruv", "text": "Xalqaro SAP mukofotining ikki karra ğolibi. Har bir darajada şaffoflik va aniqlik." },
+      { "alt": "SAG Group avtomatlaştirilgan işlab çiqariş liniyasi", "title": "2022-yil — Sun’iy intellekt işlab çiqarişga kiradi", "text": "8 ta AI moduli. Omborni boşqarişdan sifatni başorat qilişgaça. SAG yangi standartni örnatadi." }
     ]
   },
   "presenceIntro": {
-    "title": "Global mavjudligi",
+    "title": "Global mavjudlik",
     "label": "Mahsulotlar",
-    "text": "SAG Group mahsulotlari dunyoning 10 dan ortiq mamlakatiga yetkazib beriladi. Brend dökonlari AQŞda faoliyat yuritadi. Guruh Turkiyadagi xalqaro Domotex körgazmalarida qatnaşib, Özbekistonni jahon işlab çiqarişining yangi markazi sifatida namoyiş etadi.",
+    "text": "SAG Group mahsulotlari dunyoning 12 ta mamlakatiga yetkazib beriladi. Brend dökonlari AQŞda faoliyat yuritadi. Guruh Turkiyadagi xalqaro Domotex körgazmalarida qatnaşib, Özbekistonni jahon işlab çiqarişining yangi markazi sifatida namoyiş etadi.",
     "alt": "SAG guruhining global mavjudligi"
   },
   "mission": {
     "heroAlt": "SAG guruhining missiyasi",
     "title": "Biz işlaydigan ekotizim qurmoqdamiz",
-    "subtitle": "Işlab çiqariş, logistika, texnologiya va odamlar - yagona tizimda bitta sifat standarti ostida.",
+    "subtitle": "Işlab çiqariş, logistika, texnologiya va odamlar — yagona tizimda bitta sifat standarti ostida.",
     "values": [
       { "title": "Texnologiya raqobatdoş ustunlik sifatida", "alt": "SAG Group texnologiyalari" },
-      { "title": "Murosasiz sifat - har qadamda", "alt": "Sifat nazorati SAG guruhi" },
+      { "title": "Murosasiz sifat — har qadamda", "alt": "Sifat nazorati SAG guruhi" },
       { "title": "Ekologiya biznes modelining bir qismidir, hisobot beriş emas", "alt": "Ekologiya SAG guruhi" },
-      { "title": "Resurslar işlatiladi - sarflanmaydi", "alt": "SAG Group resurslaridan oqilona foydalaniş" },
+      { "title": "Resurslar işlatiladi — sarflanmaydi", "alt": "SAG Group resurslaridan oqilona foydalaniş" },
       { "title": "Odamlar SAG darajasining asosidir", "alt": "SAG guruhi odamlari" },
-      { "title": "Global ambitsiyalar - Özbek ildizlari", "alt": "Özbek ildizlari SAG Group" }
+      { "title": "Global ambitsiyalar — özbek ildizlari", "alt": "SAG Groupning özbek ildizlari" }
     ],
     "statementLabel": "Missiya",
-    "statement": "SAG Group - Özbekistonning sanoat salohiyatini rivojlantiriş, jahon andozalari darajasidagi mahsulotlar işlab çiqariş va işlab çiqariş, texnologiya va infratuzilma orqali odamlarning hayot sifatini yaxşilaş."
+    "statement": "SAG Group missiyasi — Özbekistonning sanoat salohiyatini rivojlantiriş, jahon darajasidagi mahsulotlar işlab çiqarib, işlab çiqariş, texnologiya va infratuzilma orqali odamlarning hayot sifatini yaxşilaş."
   },
   "presence": {
-    "mapTitle": "SAG Group mahsulotlari 10 dan ortiq mamlakatlar bozorlarida mavjud",
+    "mapTitle": "SAG Group mahsulotlari 12 ta mamlakat bozorlarida mavjud",
     "mapAlt": "SAG Group xalqaro mavjudligi xaritasi",
-    "mapText": "SAG Group mahsulotlari Markaziy Osiyo va Rossiyadan Xitoy hamda AQŞgaça bölgan 10 dan ortiq mamlakat bozorlarida mavjud. Öz Casva logistika kompaniyamiz va xalqaro hamkorlar tarmoği mahsulotlarni keçiktirmasdan va sifatini yöqotmasdan yetkazib berişni ta’minlaydi.",
+    "mapText": "SAG Group mahsulotlari Markaziy Osiyo va Rossiyadan Xitoy hamda AQŞgaça bölgan 12 ta mamlakat bozorlarida mavjud. Öz CASVA logistika kompaniyamiz va xalqaro hamkorlar tarmoği mahsulotlarni keçiktirmasdan va sifatini yöqotmasdan yetkazib berişni ta’minlaydi.",
     "facts": [
-      { "title": "10 dan ortiq mamlakatlar. Haqiqiy eksport", "text": "AQŞ, Rossiya, Xitoy va yana 17 dan ortiq bozor." },
-      { "title": "Özbekiston böylab 4 ta zavod", "text": "Samarqand, Xiva, Toşkent — SAG Group işlab çiqariş quvvatlari mamlakatning asosiy hududlarini qamrab oladi. SAG, SAG Flooring, Xiva va LSEA guruhning zavod bazasini taşkil etadi." },
-      { "title": "Casva - guruh nazorati ostida yetkazib beriş", "text": "Zavoddan dökonga va oçiq bozorga - biznes va xususiy mijozlar uçun yuk taşiş." }
+      { "title": "12 ta mamlakat. Haqiqiy eksport", "text": "AQŞ, Germaniya, Ukraina, Rossiya, Xitoy, Qozoğiston, Qirğiziston, Tojikiston, Turkmaniston, Afğoniston, Ozarbayjon va Armaniston." },
+      { "title": "Özbekiston böylab 7 ta zavod", "text": "Samarqand, Xiva, Toşkent — SAG Group işlab çiqariş quvvatlari mamlakatning asosiy hududlarini qamrab oladi. SAG, SAG Flooring, XIVA va JSEA guruhning zavod bazasini taşkil etadi." },
+      { "title": "CASVA — guruh nazorati ostida yetkazib beriş", "text": "Zavoddan dökonga va oçiq bozorga — biznes va xususiy mijozlar uçun yuk taşiş." }
     ]
   },
   "team": {
-    "title": "Jamoa SAG Group",
-    "text": "SAG guruhining har bir qarori ortida odamlar bor. Muhandislar, texnologlar, menejerlar, logistiklar, agronomlar va şifokorlar - har kuni guruhni içkaridan quradigan 10 000 dan ortiq mutaxassislar.",
+    "title": "SAG Group jamoasi",
+    "text": "SAG guruhining har bir qarori ortida odamlar bor. Muhandislar, texnologlar, menejerlar, logistiklar, agronomlar va şifokorlar — har kuni guruhni içkaridan quradigan 10 000 dan ortiq mutaxassislar.",
     "heroAlt": "SAG guruhi jamoasi",
     "introP1": "SAG Group — işlab çiqariş, infratuzilma va texnologiya yönalişlarini birlaştirgan sanoat kompaniyalari guruhi.",
     "introP2": "Guruh kompaniyalari töqimaçilik, pol qoplamalari, materiallarni qayta işlaş, logistika, tibbiyot va agrosanoat sohalarida faoliyat yuritib, rivojlaniş va işlab çiqarişning yagona ekotizimini şakllantiradi.",
     "leadersTitle": "Rahbariyat",
     "people": [
-      { "name": "Abdulloev Kamol Talatoviç", "role": "Boş direktor", "text": "SAG guruhining strategik rivojlanişini boşqaradi. Uning rahbarligida guruh 6 ta sanoatni birlaştirgan va 10 dan ortiq mamlakatlarga mahsulot eksport qiluvçi 12 ta kompaniyadan iborat diversifikatsiyalangan xoldingga aylandi." },
-      { "name": "Safarov Şukur", "role": "Moliyaviy direktor", "text": "Guruhning moliyaviy barqarorligi va investitsiya strategiyasi uçun javobgardir. Barça 12 kompaniya uçun moliyaviy jarayonlarning şaffofligini va uzoq muddatli rivojlanişni rejalaştirişni ta’minlaydi." },
+      { "name": "Abdulloev Kamol Talatoviç", "role": "Boş direktor", "text": "SAG guruhining strategik rivojlanişini boşqaradi. Uning rahbarligida guruh 6 ta sanoatni birlaştirgan va 12 ta mamlakatga mahsulot eksport qiluvçi 14 ta kompaniyadan iborat diversifikatsiyalangan xoldingga aylandi." },
+      { "name": "Safarov Şukur", "role": "Moliyaviy direktor", "text": "Guruhning moliyaviy barqarorligi va investitsiya strategiyasi uçun javobgardir. Barça 14 kompaniya uçun moliyaviy jarayonlarning şaffofligini va uzoq muddatli rivojlanişni rejalaştirişni ta’minlaydi." },
       { "name": "Abdurasulova Parvina", "role": "HR direktori", "text": "Guruhning HR ekotizimini quradi: 10 000 dan ortiq mutaxassislarni yollaş, rivojlantiriş va saqlab qoliş. SAG darajasi odamlardan boşlanadigan kompaniya içida madaniyatni rivojlantiradi." },
-      { "name": "Volkov Andrey", "role": "SAG uy dizayni direktori", "text": "Guruhning eng yirik çakana biznesiga rahbarlik qiladi. Özbekiston böylab va xorijda SAG brendli butiklar tarmoğini rivojlantirib, sohada mijozlarga xizmat körsatiş standartini şakllantiradi." },
-      { "name": "Nasrullaev Jaxongir", "role": "SAG Flooring direktori", "text": "Gilam, tupli qoplamalar va sun’iy çim işlab çiqarişga rahbarlik qiladi. Uning rahbarligida SAG Flooring guruhning mustaqil işlab çiqariş bölinmasi sifatida rivojlanmoqda." },
-      { "name": "Abdullaev Aminjon", "role": "SET direktori", "text": "Guruhning töqimaçilik fabrikasini boşqaradi. Vertikal integratsiya doirasida - paxtani qayta işlaşdan tayyor mahsulotgaça bölgan gazlama va töqimaçilik mahsulotlari işlab çiqarişni ta’minlaydi." },
+      { "name": "Volkov Andrey", "role": "SAG Home Design direktori", "text": "Guruhning flagman çakana savdo yönalişiga rahbarlik qiladi. Özbekiston böylab va xorijda SAG brendli butiklar tarmoğini rivojlantirib, sohada mijozlarga xizmat körsatiş standartini şakllantiradi." },
+      { "name": "Nasrullaev Jaxongir", "role": "SAG Flooring direktori", "text": "Gilam, taftingli pol qoplamalari va sun’iy maysa işlab çiqarişga rahbarlik qiladi. Uning rahbarligida SAG Flooring guruhning mustaqil işlab çiqariş bölinmasi sifatida rivojlanmoqda." },
+      { "name": "Abdullaev Aminjon", "role": "SET direktori", "text": "Guruhning töqimaçilik fabrikasini boşqaradi. Vertikal integratsiya doirasida — paxtani qayta işlaşdan tayyor mahsulotgaça bölgan gazlama va töqimaçilik mahsulotlari işlab çiqarişni ta’minlaydi." },
       { "name": "Omonov Firdavs", "role": "Xiva gilam fabrikasi direktori", "text": "Özbek gilamçiligining yuragida işlab çiqarişga rahbarlik qiladi. Xiva an’analarini saqlaydi va rivojlantiradi, tarixi va sifati bir-biridan ajralmas mahsulotlar işlab çiqaradi." },
       { "name": "Mamatov San’at", "role": "UZNUTS direktori", "text": "Guruhning agrobiznes yönalişini boşqaradi. Özbekiston qişloq xöjaligining eksport salohiyatini hisobga olgan holda yonğoqçilik va boğdorçilikni rivojlantirmoqda." }
     ]
@@ -237,7 +239,7 @@
     "involved": "Yönalişga jalb qilingan",
     "involvedTextile": "Jalb qilingan kompaniyalar",
     "products": "Mahsulotlar",
-    "placeholderText": "Yakuniy tarkib tasdiqlangandan söng, manzil tavsifi qöşiladi. Blok Figma şablonidan foydalangan holda tizimli töldiruvçi sifatida saqlanadi.",
+    "placeholderText": "Bu yönaliş haqida batafsil ma’lumot tez orada e’lon qilinadi.",
     "placeholderProducts": [
       { "title": "Bölim 1", "text": "Blok tavsifi kontent tasdiqlangandan keyin qöşiladi." },
       { "title": "Bölim 2", "text": "Bu yerda mahsulot, xizmat yoki yönalişning qisqaça tavsifi paydo böladi." },
@@ -254,18 +256,18 @@
     },
     "textile": {
       "tags": ["Töqimaçilik", "Dekorativ töqimaçilik"],
-      "p1": "SAG guruhining töqimaçilik yönalişi ikkita brendni - SET va LELITni birlaştiradi. Paxta “Maroqand Sifat”da qayta işlanadi, ip esa “SET” tekstil fabrikasida mato va tayyor mahsulotga aylanadi. LELIT - bu örtaçadan yuqori sifatni tanlaganlar uçun premium liniya.",
-      "p2": "Guruh içidagi töliq sikl. Keraksiz vositaçilarsiz - har bir bosqiçda faqat sifat nazorati.",
+      "p1": "SAG guruhining töqimaçilik yönalişi ikkita brendni — SET va LELITni birlaştiradi. Paxta “Maroqand Klaster”da qayta işlanadi, ip esa “SET” tekstil fabrikasida mato va tayyor mahsulotga aylanadi. LELIT — bu örtaçadan yuqori sifatni tanlaganlar uçun premium liniya.",
+      "p2": "Guruh içidagi töliq sikl. Keraksiz vositaçilarsiz — har bir bosqiçda faqat sifat nazorati.",
       "products": [
-        { "title": "Bed linen", "text": "Uy, mehmonxona va korporativ mijozlar uçun çoyşablar. Birinçi teginişdan seziladigan sifat." },
-        { "title": "Uy töqimaçilik", "text": "Soçiqlar, körpa-töşaklar, yostiqlar va dekoratsiyalar - uyingizni yanada qulay qiliş uçun hamma narsa." },
-        { "title": "Kiyimlar", "text": "Kundalik va korporativ kiyimlar. Işonçli materiallar, aniq kesilgan, özbek işlab çiqarişi." },
-        { "title": "Matolar", "text": "Tikuvçilik korxonalari va işlab çiqaruvçilar uçun matolar. Keng assortiment - asosiy materiallardan ixtisoslaştirilgan materiallargaça." }
+        { "title": "Yotoq çoyşablari", "text": "Uy, mehmonxona va korporativ mijozlar uçun çoyşablar. Birinçi teginişdan seziladigan sifat." },
+        { "title": "Uy töqimaçiligi", "text": "Soçiqlar, körpa-töşaklar, yostiqlar va dekoratsiyalar — uyingizni yanada qulay qiliş uçun hamma narsa." },
+        { "title": "Kiyimlar", "text": "Kundalik va korporativ kiyimlar. Işonçli materiallar, aniq biçim, özbek işlab çiqarişi." },
+        { "title": "Matolar", "text": "Tikuvçilik korxonalari va işlab çiqaruvçilar uçun matolar. Keng assortiment — asosiy materiallardan ixtisoslaştirilgan materiallargaça." }
       ]
     }
   },
   "companiesPage": {
-    "title": "Kompaniyalar SAG Group",
+    "title": "SAG Group kompaniyalari",
     "text": "Guruh kompaniyalari işlab çiqariş, texnologiya, logistika va infratuzilmani birlaştirgan yagona sanoat ekotizimini taşkil qiladi."
   },
   "development": {
@@ -284,7 +286,7 @@
       "title": "Ekologik taşabbuslar",
       "items": [
         { "title": "Doiraviy iqtisodiyot", "text": "Biz PET plastmassani qayta işlaymiz va uni yuqori sifatli polyester tolaga aylantiramiz, çiqindilarni kamaytiramiz va xom aşyoni işlab çiqariş sikliga qaytaramiz." },
-        { "title": "Qayta tiklanadigan energiya", "text": "Biz işlab çiqariş maydonçalarini asta-sekin quyoş energiyasiga aylantirmoqdamiz, CO₂ çiqindilarini kamaytirmoqdamiz va korxonalarning energiya samaradorligini oşirmoqdamiz." },
+        { "title": "Qayta tiklanadigan energiya", "text": "Biz işlab çiqariş maydonçalarini asta-sekin quyoş energiyasiga ötkazmoqdamiz, CO₂ çiqindilarini kamaytirmoqdamiz va korxonalarning energiya samaradorligini oşirmoqdamiz." },
         { "title": "Resurslardan oqilona foydalaniş", "text": "Zamonaviy suğoriş tizimlari, suvdan samarali foydalaniş va kökalamzorlaştiriş dasturlari ekologik stressni kamaytirişga va qişloq xöjaligini yanada barqaror qilişga yordam beradi." }
       ]
     },
@@ -298,7 +300,7 @@
       "text": "Mehnat xavfsizligining xalqaro standartlariga rioya qilamiz, xodimlar salomatligiga sarmoya kiritamiz va işlab çiqariş xavfsizligi madaniyatini doimiy takomillaştiramiz."
     },
     "regions": {
-      "title": "Rivojlaniş hududlari",
+      "title": "Hududlarni rivojlantiriş",
       "text": "Biz yangi iş örinlari yaratamiz, ta’lim sohasidagi taşabbuslarni qöllab-quvvatlaymiz va hududlarni rivojlantiriş va hayot sifatini yaxşilaşga xizmat qiluvçi loyihalarga sarmoya kiritamiz."
     }
   },
@@ -313,18 +315,18 @@
       { "title": "Iştirok etiş", "text": "Biz xodimlarning kasbiy ösişi, öqitilişi va rivojlanişi, kuçli korporativ madaniyat va hamfikrlar jamoasini yaratiş uçun imkoniyatlar yaratamiz." }
     ],
     "whyTitle": "Nega aynan biz?",
-    "whyText": "SAG Group iqtisodiy ösişni atrof-muhit va odamlarga bölgan ğamxörlik bilan birlaştiradi - töqimaçilikdan agrobiznes va tibbiyotgaça.",
+    "whyText": "SAG Group iqtisodiy ösişni atrof-muhit va odamlarga bölgan ğamxörlik bilan birlaştiradi — töqimaçilikdan agrobiznes va tibbiyotgaça.",
     "benefits": [
       { "title": "Trening", "sub": "va kasbiy rivojlaniş" },
       { "title": "Dasturlar", "sub": "xodimlarni rivojlantiriş" },
       { "title": "Zamonaviy", "sub": "va qulay iş şaroitlari" },
-      { "title": "Korporativ", "sub": "oziq-ovqat" },
+      { "title": "Korporativ", "sub": "ovqatlaniş" },
       { "title": "Bepul transport", "sub": "xodimlar uçun" },
       { "title": "Korporativ tadbirlar", "sub": "va jamoa quriş" }
     ],
     "vacanciesTitle": "Oçiq böş iş örinlari",
     "vacanciesText": "Biz doimo ösib boramiz va iqtidorli mutaxassislarni qidiramiz.",
-    "vacanciesText2": "Quyida joriy lavozimlar röyxati bilan tanişing. Qöşimça ma’lumot oliş va SAG Group bilan martaba sari birinçi qadamni qöyiş uçun mos böş iş örnini tanlang",
+    "vacanciesText2": "Quyida joriy lavozimlar röyxati bilan tanişing. Qöşimça ma’lumot oliş va SAG Group bilan martaba sari birinçi qadamni qöyiş uçun mos böş iş örnini tanlang.",
     "vacancies": [
       { "title": "Jarayon muhandisi", "city": "Toşkent", "text": "Işlab çiqariş jarayonlarini optimallaştiriş va texnologik yeçimlarni amalga oşiriş." },
       { "title": "Logistika menejeri", "city": "Toşkent", "text": "Ta’minot, ombor infratuzilmasi va transport operatsiyalarini muvofiqlaştiriş." },
@@ -369,7 +371,7 @@
     "title": "Yangiliklar"
   },
   "sag25": {
-    "heroAlt": "25 yilligi munosabati bilan SAG guruhining yubiley tarkibi",
+    "heroAlt": "SAG Group 25 yilligi munosabati bilan yaratilgan yubiley kompozitsiyasi",
     "title": "25 yillik yetakçilik",
     "text": "25 yil davomida SAG Group mahalliy işlab çiqaruvçidan xalqaro sanoat guruhiga aylandi. Bizning rivojlaniş tariximiz innovatsiyalar, kuçli jamoa va jamiyat va kelajak avlodlar oldidagi mas’uliyatga asoslangan.",
     "pillars": [
@@ -377,7 +379,7 @@
       { "title": "Jahon tan olinişi", "text": "Biz eksport geografiyamizni kengaytirib, xalqaro bozordagi örnimizni mustahkamlab, jahondagi yetakçi gilam işlab çiqaruvçilardan biriga aylanmoqdamiz." },
       { "title": "Zamonaviy işlab çiqariş", "text": "Umumiy maydoni 1 million m² dan ortiq bölgan yettita yuqori texnologiyali işlab çiqariş maydonçasi işlab çiqarişning har bir bosqiçida barqaror sifat va samaradorlikni ta’minlaydi." },
       { "title": "Salomatlik va ğamxörlik", "text": "Bionur Med orqali biz tibbiyot va ijtimoiy dasturlarni rivojlantirişga, jumladan, 5000 dan ortiq miya falajiga çalingan bolalarni bepul reabilitatsiya qilişga sarmoya kiritamiz." },
-      { "title": "Qişloq xöjaligini rivojlantiriş", "text": "Biz qişloq xöjaligi işlab çiqarişining töliq siklini rivojlantirmoqdamiz - paxta yetiştirişdan tortib, 6 ming gektardan ortiq maydonga ega eng yirik yonğoqzorlarni boşqarişgaça." },
+      { "title": "Qişloq xöjaligini rivojlantiriş", "text": "Biz qişloq xöjaligi işlab çiqarişining töliq siklini rivojlantirmoqdamiz — paxta yetiştirişdan tortib, 6 ming gektardan ortiq maydonga ega eng yirik yonğoqzorlarni boşqarişgaça." },
       { "title": "Ekologik javobgarlik", "text": "Biz PET plastmassani qayta işlaşga, quyoş energiyasi va zamonaviy suğoriş tizimlarini rivojlantirişga, atrof-muhitga ta’sirini kamaytirişga sarmoya kiritamiz." }
     ],
     "achievementsTitle": "25 yillik yutuqlar",

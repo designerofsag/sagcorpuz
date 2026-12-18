@@ -38,21 +38,23 @@ export const directions: Record<
   DirectionSlug,
   { icon: string; hero: string; companies: CompanyId[]; tint: string }
 > = {
-  flooring: { icon: '/images/home/audit/flooring.svg', hero: img(19), companies: ['sag', 'sag-flooring', 'xiva'], tint: '#fdefeb' },
+  flooring: { icon: '/images/home/audit/flooring.svg', hero: img(19), companies: ['sag', 'sag-flooring', 'xiva', 'sag-home-design'], tint: '#fdefeb' },
   textile: { icon: '/images/home/audit/textile.svg', hero: img(88), companies: ['sag', 'sag-flooring', 'set'], tint: '#e9effc' },
   recycling: { icon: '/images/home/audit/recycling.svg', hero: img(24), companies: ['sag-eco-fiber'], tint: '#e6f7ee' },
   logistics: { icon: '/images/home/audit/logistics.svg', hero: img(4), companies: ['jsea', 'sag-logistics'], tint: '#f6f0ea' },
   medicine: { icon: '/images/home/audit/medicine.svg', hero: img(74), companies: ['bionur-med'], tint: '#e7f5fd' },
-  agriculture: { icon: '/images/home/audit/agriculture.svg', hero: img(68), companies: ['sis', 'sag-gardens'], tint: '#e8f4ec' },
+  agriculture: { icon: '/images/home/audit/agriculture.svg', hero: img(68), companies: ['sis', 'sag-gardens', 'uznuts'], tint: '#e8f4ec' },
 };
 
 export const companyIds = [
   'sag', 'sag-flooring', 'set', 'lelit', 'bionur-med', 'sis',
   'xiva', 'jsea', 'maroqand-sifat', 'sag-logistics', 'sag-eco-fiber', 'sag-gardens',
+  'sag-home-design', 'uznuts',
 ] as const;
 export type CompanyId = (typeof companyIds)[number];
 
-export const companyLogos: Record<CompanyId, string> = {
+/** Logo files; a company without one is shown with its name set as a wordmark. */
+export const companyLogos: Partial<Record<CompanyId, string>> = {
   sag: img(60),
   'sag-flooring': img(58),
   set: img(61),
