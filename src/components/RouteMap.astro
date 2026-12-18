@@ -6,12 +6,16 @@
  */
 import { geoPath } from 'd3-geo';
 import { geoMiller } from 'd3-geo-projection';
-import { feature } from 'topojson-client';
+import { feature, mesh } from 'topojson-client';
 import land110 from 'world-atlas/land-110m.json';
+import countries110 from 'world-atlas/countries-110m.json';
 import type { Lang } from '../data/site';
 
-interface Props { lang: Lang; label?: string; }
-const { lang, label } = Astro.props;
+/* `routes`: dashed coastlines (Presence page). `export`: the export markets filled in Samarkand Blue
+   with country names, like the printed export map (About page). */
+interface Props { lang: Lang; label?: string; variant?: 'routes' | 'export'; }
+const { lang, label, variant = 'routes' } = Astro.props;
+const isExport = variant === 'export';
 
 const W = 1600;
 
@@ -30,19 +34,41 @@ const H = Math.ceil(y1 - y0) + 24;
 projection.translate([projection.translate()[0], projection.translate()[1] - y0 + 12]);
 const landD = path(landGeo) ?? '';
 
-type City = { id: string; ll: [number, number]; name: Record<Lang, string> };
-const hub: City = { id: 'tas', ll: [69.24, 41.31], name: { uz: 'Toshkent', ru: 'Ташкент', en: 'Tashkent' } };
-const cities: City[] = [
-  { id: 'usa', ll: [-74.0, 40.71], name: { uz: 'AQSh', ru: 'США', en: 'USA' } },
-  { id: 'rus', ll: [37.62, 55.75], name: { uz: 'Rossiya', ru: 'Россия', en: 'Russia' } },
-  { id: 'jpn', ll: [139.69, 35.69], name: { uz: 'Yaponiya', ru: 'Япония', en: 'Japan' } },
-  { id: 'kaz', ll: [71.43, 51.13], name: { uz: 'Qozog‘iston', ru: 'Казахстан', en: 'Kazakhstan' } },
-  { id: 'kgz', ll: [74.59, 42.87], name: { uz: 'Qirg‘iziston', ru: 'Кыргызстан', en: 'Kyrgyzstan' } },
-  { id: 'tjk', ll: [68.79, 38.56], name: { uz: 'Tojikiston', ru: 'Таджикистан', en: 'Tajikistan' } },
-  { id: 'tkm', ll: [58.38, 37.95], name: { uz: 'Turkmaniston', ru: 'Туркменистан', en: 'Turkmenistan' } },
-];
-
 const r1 = (n: number) => Math.round(n * 10) / 10;
+
+// `iso` is the world-atlas country id; `tag` places the country name on the export map.
+type City = { id: string; iso: string; ll: [number, number]; name: Record<Lang, string>; tag?: { ll: [number, number]; size: number } };
+const hub: City = { id: 'tas', iso: '860', ll: [69.24, 41.31], name: { uz: 'Toshkent', ru: 'Ташкент', en: 'Tashkent' } };
+const catalog: City[] = [
+  { id: 'usa', iso: '840', ll: [-74.0, 40.71], name: { uz: 'AQSh', ru: 'США', en: 'USA' }, tag: { ll: [-99, 39], size: 30 } },
+  { id: 'rus', iso: '643', ll: [37.62, 55.75], name: { uz: 'Rossiya', ru: 'Россия', en: 'Russia' }, tag: { ll: [96, 63], size: 34 } },
+  { id: 'chn', iso: '156', ll: [116.4, 39.9], name: { uz: 'Xitoy', ru: 'Китай', en: 'China' }, tag: { ll: [103, 31], size: 28 } },
+  { id: 'jpn', iso: '392', ll: [139.69, 35.69], name: { uz: 'Yaponiya', ru: 'Япония', en: 'Japan' } },
+  { id: 'kaz', iso: '398', ll: [71.43, 51.13], name: { uz: 'Qozog‘iston', ru: 'Казахстан', en: 'Kazakhstan' }, tag: { ll: [67, 47.6], size: 18 } },
+  { id: 'ukr', iso: '804', ll: [30.52, 50.45], name: { uz: 'Ukraina', ru: 'Украина', en: 'Ukraine' }, tag: { ll: [31.5, 48.6], size: 15 } },
+  { id: 'kgz', iso: '417', ll: [74.59, 42.87], name: { uz: 'Qirg‘iziston', ru: 'Кыргызстан', en: 'Kyrgyzstan' } },
+  { id: 'tjk', iso: '762', ll: [68.79, 38.56], name: { uz: 'Tojikiston', ru: 'Таджикистан', en: 'Tajikistan' } },
+  { id: 'tkm', iso: '795', ll: [58.38, 37.95], name: { uz: 'Turkmaniston', ru: 'Туркменистан', en: 'Turkmenistan' } },
+  { id: 'afg', iso: '004', ll: [69.18, 34.53], name: { uz: 'Afg‘oniston', ru: 'Афганистан', en: 'Afghanistan' } },
+  { id: 'geo', iso: '268', ll: [44.79, 41.72], name: { uz: 'Gruziya', ru: 'Грузия', en: 'Georgia' } },
+  { id: 'aze', iso: '031', ll: [49.87, 40.41], name: { uz: 'Ozarbayjon', ru: 'Азербайджан', en: 'Azerbaijan' } },
+];
+const pick = (ids: string[]) => ids.map((id) => catalog.find((c) => c.id === id)!);
+const cities = isExport
+  ? pick(['usa', 'rus', 'chn', 'kaz', 'ukr', 'kgz', 'tjk', 'tkm', 'afg', 'geo', 'aze'])
+  : pick(['usa', 'rus', 'jpn', 'kaz', 'kgz', 'tjk', 'tkm']);
+
+// Export map layers: the market countries in blue over white land with hairline borders.
+const markets = new Set([hub.iso, ...cities.map((c) => c.iso)]);
+const countryGeoms = (countries110 as any).objects.countries;
+const marketD = isExport
+  ? (feature(countries110 as any, countryGeoms) as any).features.filter((f: any) => markets.has(f.id)).map((f: any) => path(f) ?? '').join('')
+  : '';
+const bordersD = isExport ? path(mesh(countries110 as any, countryGeoms, (a: any, b: any) => a !== b) as any) ?? '' : '';
+const tags = isExport
+  ? cities.filter((c) => c.tag).map((c) => { const [x, y] = projection(c.tag!.ll)!; return { x: r1(x), y: r1(y), size: c.tag!.size, text: c.name[lang] }; })
+  : [];
+
 const [hx, hy] = projection(hub.ll)!;
 
 const routes = cities.map((c) => {
@@ -62,11 +88,14 @@ const routes = cities.map((c) => {
   };
 });
 
+// The export map sits in a half-width column, so its planes are drawn larger to stay readable.
+const planeSize = (short: boolean) => (isExport ? (short ? 22 : 38) : short ? 12 : 20);
+
 const heading = label ?? { uz: 'SAG Group yetkazib berish yo‘nalishlari', ru: 'Направления поставок SAG Group', en: 'SAG Group delivery routes' }[lang];
 ---
-<figure class="rmap" data-route-map>
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="rmap-t">
-    <title id="rmap-t">{heading}: {hub.name[lang]} → {cities.map((c) => c.name[lang]).join(', ')}</title>
+<figure class:list={['rmap', { 'rmap--export': isExport }]} data-route-map>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`rmap-t-${variant}`}>
+    <title id={`rmap-t-${variant}`}>{heading}: {hub.name[lang]} → {cities.map((c) => c.name[lang]).join(', ')}</title>
     <defs>
       <linearGradient id="rmap-fade" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0.7" stop-color="#fff" stop-opacity="0" />
@@ -78,7 +107,17 @@ const heading = label ?? { uz: 'SAG Group yetkazib berish yo‘nalishlari', ru: 
     </defs>
 
     <path class="rmap__land" d={landD} />
-    <rect x="0" y="0" width={W} height={H} fill="url(#rmap-fade)" />
+    {isExport ? (
+      <>
+        <path class="rmap__borders" d={bordersD} />
+        <path class="rmap__market" d={marketD} />
+        <g class="rmap__tags">
+          {tags.map((g) => <text x={g.x} y={g.y} font-size={g.size}>{g.text.toUpperCase()}</text>)}
+        </g>
+      </>
+    ) : (
+      <rect x="0" y="0" width={W} height={H} fill="url(#rmap-fade)" />
+    )}
 
     <g class="rmap__routes">
       {routes.map((r) => <path class="rmap__route" d={r.d} data-route={r.id} />)}
@@ -101,7 +140,7 @@ const heading = label ?? { uz: 'SAG Group yetkazib berish yo‘nalishlari', ru: 
     <g class="rmap__planes">
       {routes.map((r) => (
         <g class="rmap__plane" data-plane={r.id} data-short={r.short ? '' : undefined} opacity="0">
-          <use href="#rmap-plane" x={r.short ? -6 : -10} y={r.short ? -6 : -10} width={r.short ? 12 : 20} height={r.short ? 12 : 20} />
+          <use href="#rmap-plane" x={-planeSize(r.short) / 2} y={-planeSize(r.short) / 2} width={planeSize(r.short)} height={planeSize(r.short)} />
         </g>
       ))}
     </g>
@@ -122,6 +161,15 @@ const heading = label ?? { uz: 'SAG Group yetkazib berish yo‘nalishlari', ru: 
   .rmap__dot--hub { fill: var(--blue); }
   .rmap__pulse { fill: none; stroke: var(--blue); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: rmap-pulse 2.4s var(--ease) infinite; }
   .rmap__plane use { fill: var(--blue); }
+  .rmap--export .rmap__land { fill: #fff; stroke: #e4e4ea; stroke-dasharray: none; }
+  .rmap__borders { fill: none; stroke: #e4e4ea; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+  .rmap__market { fill: var(--blue); stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .rmap__tags text { fill: #fff; font-family: var(--font-display); font-weight: 600; letter-spacing: 0.04em; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  .rmap--export .rmap__route { stroke: var(--sand); stroke-width: 1.6; }
+  .rmap--export .rmap__halo, .rmap--export .rmap__halo--hub { fill: rgba(255, 255, 255, 0.28); }
+  .rmap--export .rmap__dot, .rmap--export .rmap__dot--hub { fill: #fff; }
+  .rmap--export .rmap__pulse { stroke: #fff; }
+  .rmap--export .rmap__plane use { fill: #fff; stroke: var(--blue-deep); stroke-width: 1.4; paint-order: stroke; }
   @keyframes rmap-pulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(3.2); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .rmap__pulse { animation: none; opacity: 0; } }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
