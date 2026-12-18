@@ -41,14 +41,14 @@ export const directions: Record<
   flooring: { icon: '/images/home/audit/flooring.svg', hero: img(19), companies: ['sag', 'sag-flooring', 'xiva', 'sag-home-design'], tint: '#fdefeb' },
   textile: { icon: '/images/home/audit/textile.svg', hero: img(88), companies: ['sag', 'sag-flooring', 'set'], tint: '#e9effc' },
   recycling: { icon: '/images/home/audit/recycling.svg', hero: img(24), companies: ['sag-eco-fiber'], tint: '#e6f7ee' },
-  logistics: { icon: '/images/home/audit/logistics.svg', hero: img(4), companies: ['jsea', 'sag-logistics'], tint: '#f6f0ea' },
+  logistics: { icon: '/images/home/audit/logistics.svg', hero: img(4), companies: ['lsea', 'sag-logistics'], tint: '#f6f0ea' },
   medicine: { icon: '/images/home/audit/medicine.svg', hero: img(74), companies: ['bionur-med'], tint: '#e7f5fd' },
   agriculture: { icon: '/images/home/audit/agriculture.svg', hero: img(68), companies: ['sis', 'sag-gardens', 'uznuts'], tint: '#e8f4ec' },
 };
 
 export const companyIds = [
   'sag', 'sag-flooring', 'set', 'lelit', 'bionur-med', 'sis',
-  'xiva', 'jsea', 'maroqand-sifat', 'sag-logistics', 'sag-eco-fiber', 'sag-gardens',
+  'xiva', 'lsea', 'maroqand-sifat', 'sag-logistics', 'sag-eco-fiber', 'sag-gardens',
   'sag-home-design', 'uznuts',
 ] as const;
 export type CompanyId = (typeof companyIds)[number];
@@ -62,7 +62,7 @@ export const companyLogos: Partial<Record<CompanyId, string>> = {
   'bionur-med': img(52),
   sis: img(62),
   xiva: img(63),
-  jsea: img(55),
+  lsea: img(55),
   'maroqand-sifat': img(57),
   'sag-logistics': img(53),
   'sag-eco-fiber': img(54),

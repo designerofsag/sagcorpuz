@@ -48,7 +48,7 @@
     "bionur-med": { "menu": "Bionur Med", "alt": "Bionur Med", "desc": "Medical direction of the group. Modern solutions in healthcare based on SAG quality standards." },
     "sis": { "menu": "SIS", "alt": "SIS Sam Irrigation System", "desc": "Irrigation systems for the agricultural sector. Irrigation technologies that work in Central Asia." },
     "xiva": { "menu": "XIVA", "alt": "XIVA Gilamlari", "desc": "Carpet production from the heart of Uzbek carpet weaving. The traditions of Khiva are in every product." },
-    "jsea": { "menu": "JSEA", "alt": "JSEA", "desc": "Elevator equipment and vertical transport. Solutions for residential, commercial and industrial facilities." },
+    "lsea": { "menu": "LSEA", "alt": "LSEA", "desc": "Elevator equipment and vertical transport. Solutions for residential, commercial and industrial facilities." },
     "maroqand-sifat": { "menu": "Maroqand Klaster", "alt": "Maroqand Klaster", "desc": "Production cluster: cotton processing and thread production. The basis for vertical integration of the entire group." },
     "sag-logistics": { "menu": "CASVA", "alt": "CASVA", "desc": "Logistics IT company of the group. Delivery from factories to stores. Freight transportation for business and private clients." },
     "sag-eco-fiber": { "menu": "Jarkurgan Plastic Recycling", "alt": "Jarkurgan Plastic Recycling", "desc": "Plastic recycling on an industrial scale. 10+ million kg per year — as raw material for SAG Eco Fiber." },
@@ -205,7 +205,7 @@
     "mapText": "SAG Group products are present in 12 countries, from Central Asia and Russia to China and the USA. Our CASVA logistics company and a network of international partners ensure deliveries without delays or loss of quality.",
     "facts": [
       { "title": "12 countries. Real exports", "text": "USA, Germany, Ukraine, Russia, China, Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Afghanistan, Azerbaijan and Armenia." },
-      { "title": "7 factories across Uzbekistan", "text": "Samarkand, Khiva, Tashkent — SAG Group's production facilities cover key regions of the country. SAG, SAG Flooring, XIVA and JSEA form the group's factory base." },
+      { "title": "7 factories across Uzbekistan", "text": "Samarkand, Khiva, Tashkent — SAG Group's production facilities cover key regions of the country. SAG, SAG Flooring, XIVA and LSEA form the group's factory base." },
       { "title": "CASVA — delivery under group control", "text": "From factory to store and to the open market — freight transport for business and private customers." }
     ]
   },

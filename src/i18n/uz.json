@@ -48,7 +48,7 @@
     "bionur-med": { "menu": "Bionur Med", "alt": "Bionur Med", "desc": "Guruhning tibbiy yönalişi. SAG sifat standartlariga asoslangan soğliqni saqlaş sohasidagi zamonaviy yeçimlar." },
     "sis": { "menu": "SIS", "alt": "SIS Sam Irrigation System", "desc": "Qişloq xöjaligi uçun irrigatsiya tizimlari. Markaziy Osiyoda işlaydigan irrigatsiya texnologiyalari." },
     "xiva": { "menu": "XIVA", "alt": "XIVA Gilamlari", "desc": "Özbek gilamçiligining yuragidan gilam işlab çiqariş. Xiva an’analari har bir mahsulotda bor." },
-    "jsea": { "menu": "JSEA", "alt": "JSEA", "desc": "Lift uskunalari va vertikal transport. Turar-joy, savdo va sanoat obyektlari uçun yeçimlar." },
+    "lsea": { "menu": "LSEA", "alt": "LSEA", "desc": "Lift uskunalari va vertikal transport. Turar-joy, savdo va sanoat obyektlari uçun yeçimlar." },
     "maroqand-sifat": { "menu": "Maroqand Klaster", "alt": "Maroqand Klaster", "desc": "Işlab çiqariş klasteri: paxtani qayta işlaş va ip işlab çiqariş. Butun guruhning vertikal integratsiyasi uçun asos." },
     "sag-logistics": { "menu": "CASVA", "alt": "CASVA", "desc": "Guruhning logistika IT kompaniyasi. Zavodlardan dökonlarga yetkazib beriş. Biznes va xususiy mijozlar uçun yuk taşiş." },
     "sag-eco-fiber": { "menu": "Jarkurgan Plastic Recycling", "alt": "Jarkurgan Plastic Recycling", "desc": "Sanoat miqyosida plastmassani qayta işlaş. Yiliga 10+ million kg — SAG Eco Fiber uçun xom aşyo sifatida." },
@@ -205,7 +205,7 @@
     "mapText": "SAG Group mahsulotlari Markaziy Osiyo va Rossiyadan Xitoy hamda AQŞgaça bölgan 12 ta mamlakat bozorlarida mavjud. Öz CASVA logistika kompaniyamiz va xalqaro hamkorlar tarmoği mahsulotlarni keçiktirmasdan va sifatini yöqotmasdan yetkazib berişni ta’minlaydi.",
     "facts": [
       { "title": "12 ta mamlakat. Haqiqiy eksport", "text": "AQŞ, Germaniya, Ukraina, Rossiya, Xitoy, Qozoğiston, Qirğiziston, Tojikiston, Turkmaniston, Afğoniston, Ozarbayjon va Armaniston." },
-      { "title": "Özbekiston böylab 7 ta zavod", "text": "Samarqand, Xiva, Toşkent — SAG Group işlab çiqariş quvvatlari mamlakatning asosiy hududlarini qamrab oladi. SAG, SAG Flooring, XIVA va JSEA guruhning zavod bazasini taşkil etadi." },
+      { "title": "Özbekiston böylab 7 ta zavod", "text": "Samarqand, Xiva, Toşkent — SAG Group işlab çiqariş quvvatlari mamlakatning asosiy hududlarini qamrab oladi. SAG, SAG Flooring, XIVA va LSEA guruhning zavod bazasini taşkil etadi." },
       { "title": "CASVA — guruh nazorati ostida yetkazib beriş", "text": "Zavoddan dökonga va oçiq bozorga — biznes va xususiy mijozlar uçun yuk taşiş." }
     ]
   },
