@@ -171,7 +171,7 @@ a:hover .media img, .media.is-zoom:hover img, a.card:hover .media img { transfor
 .stats { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .stat { padding: 28px 24px 0 0; }
 .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line); }
-.stat__v { font-family: var(--font-display); font-size: clamp(40px, 4.4vw, 64px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--blue); }
+.stat__v { font-family: var(--font-display); font-size: clamp(40px, 4.4vw, 64px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: rgb(219, 114, 85); }
 .section--blue .stat__v { color: var(--sand); }
 .stat__l { margin-top: 12px; color: var(--ink-2); font-size: 16px; line-height: 1.4; max-width: 220px; }
 .section--blue .stats, .section--blue .stat + .stat { border-color: rgba(198, 179, 163, 0.4); }
